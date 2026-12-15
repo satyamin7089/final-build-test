@@ -170,6 +170,9 @@ function build4u_menu_tree( $location ) {
  * @return string
  */
 function build4u_icon_svg( $name, $size = 20, $class = '' ) {
+	if ( 'whatsapp' === $name ) {
+		return build4u_whatsapp_icon( $size, $class );
+	}
 	$paths = array(
 		'users'   => '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>',
 		'globe'   => '<circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>',
@@ -205,7 +208,7 @@ function build4u_service_icon( $url ) {
 		'crm4u'       => 'users',
 		'website4u'   => 'globe',
 		'seo4u'       => 'search',
-		'whatsapp4u'  => 'message',
+		'whatsapp4u'  => 'whatsapp',
 		'smo4u'       => 'share',
 		'marketing4u' => 'send',
 	);

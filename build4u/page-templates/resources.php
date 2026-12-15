@@ -23,15 +23,6 @@ ob_start();
     <div class="page-hero-glow" aria-hidden="true"></div>
     <div class="container page-hero-grid">
       <div class="page-hero-copy">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
-              <span class="crumb-sep" aria-hidden="true">
-                <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m6 9 6 6 6-6"></path></svg></span></li>
-            <li>
-              <span aria-current="page">Resources</span></li></ol></nav>
         <span class="eyebrow">Free resource</span>
         <h1 class="page-title">
           <span class="ph-word" style="--i: 0;">Free</span> <span class="ph-word" style="--i: 1;">digital</span> <span class="ph-word" style="--i: 2;">presence</span> <span class="ph-word" style="--i: 3;">checklist</span> <span class="ph-word" style="--i: 4;">for</span> <span class="ph-word" style="--i: 5;">SMEs</span></h1>

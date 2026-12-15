@@ -12,6 +12,16 @@
 defined( 'ABSPATH' ) || exit;
 
 build4u_use_page( 'contact' );
+$build4u_selected_industry = isset( $_GET['industry'] ) && is_string( $_GET['industry'] ) ? build4u_industry_name( sanitize_key( wp_unslash( $_GET['industry'] ) ) ) : '';
+$build4u_selected_service = isset( $_GET['service'] ) && is_string( $_GET['service'] ) ? sanitize_key( wp_unslash( $_GET['service'] ) ) : '';
+$build4u_service_options = array(
+	'crm4u' => 'CRM4U – CRM Solution & Integration',
+	'website4u' => 'Website4U – Website Development',
+	'seo4u' => 'SEO4U – Search Engine Optimisation',
+	'whatsapp4u' => 'WhatsApp4U – WhatsApp Business API',
+	'smo4u' => 'SMO4U – Social Media Optimisation',
+	'marketing4u' => 'Marketing4U – Email Marketing',
+);
 get_header();
 ob_start();
 ?>
@@ -23,15 +33,6 @@ ob_start();
     <div class="page-hero-glow" aria-hidden="true"></div>
     <div class="container page-hero-grid">
       <div class="page-hero-copy">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
-              <span class="crumb-sep" aria-hidden="true">
-                <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m6 9 6 6 6-6"></path></svg></span></li>
-            <li>
-              <span aria-current="page">Contact</span></li></ol></nav>
         <span class="eyebrow">Contact</span>
         <h1 class="page-title">
           <span class="ph-word" style="--i: 0;">Let’s</span> <span class="ph-word" style="--i: 1;">talk</span> <span class="ph-word" style="--i: 2;">about</span> <span class="ph-word" style="--i: 3;">your</span> <span class="ph-word" style="--i: 4;">business</span></h1>
@@ -77,8 +78,7 @@ ob_start();
               <li>
                 <a href="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>">
                   <span class="channel-ico">
-                    <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span>
+                    <?php echo build4u_whatsapp_icon( 18 ); ?></span>
                   <span>
                     <strong>WhatsApp4U</strong>
                     <small>Conversations That Convert</small></span></a></li>
@@ -103,8 +103,7 @@ ob_start();
           <div class="channel-list">
             <a class="channel" href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer">
               <span class="channel-ico">
-                <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span>
+                <?php echo build4u_whatsapp_icon( 20 ); ?></span>
               <span>
                 <strong>WhatsApp</strong>
                 <small>Chat with our team</small></span></a>
@@ -133,7 +132,7 @@ ob_start();
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M12 6v6l4 2"></path></svg> Replies within working hours, Monday to Saturday</p></div></div>
       <div class="reveal in" style="transition-delay: 100ms;">
-        <form class="form-card">
+        <form class="form-card" id="enquiry">
           <h2 class="h3">Request consultation</h2>
           <div class="form-grid">
             <div class="field">
@@ -148,16 +147,18 @@ ob_start();
             <div class="field">
               <label for="c-email">Email</label>
               <input id="c-email" type="email" autocomplete="email" placeholder="you@company.com" value=""></div>
+            <?php if ( $build4u_selected_industry ) : ?>
+            <div class="field full">
+              <label for="c-industry">Industry</label>
+              <input id="c-industry" name="industry" value="<?php echo esc_attr( $build4u_selected_industry ); ?>"></div>
+            <?php endif; ?>
             <div class="field full">
               <label for="c-service">Service you are interested in</label>
               <select id="c-service">
                 <option>Not sure yet</option>
-                <option>CRM4U – CRM Solution &amp; Integration</option>
-                <option>Website4U – Website Development</option>
-                <option>SEO4U – Search Engine Optimisation</option>
-                <option>WhatsApp4U – WhatsApp Business API</option>
-                <option>SMO4U – Social Media Optimisation</option>
-                <option>Marketing4U – Email Marketing</option></select></div>
+                <?php foreach ( $build4u_service_options as $build4u_service_slug => $build4u_service_label ) : ?>
+                <option value="<?php echo esc_attr( $build4u_service_label ); ?>"<?php selected( $build4u_selected_service, $build4u_service_slug ); ?>><?php echo esc_html( $build4u_service_label ); ?></option>
+                <?php endforeach; ?></select></div>
             <div class="field">
               <label for="c-method">Preferred contact</label>
               <select id="c-method">
@@ -167,8 +168,7 @@ ob_start();
             <div class="field full">
               <label for="c-message">Message (optional)</label>
               <textarea id="c-message" rows="4" placeholder="Tell us about your goals"></textarea></div></div>
-          <button type="submit" class="btn btn-primary btn-block">Send enquiry on WhatsApp <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+          <button type="submit" class="btn btn-primary btn-block">Send enquiry on WhatsApp <?php echo build4u_whatsapp_icon( 16 ); ?></button>
           <p class="fine">We use these details only to respond to your enquiry.</p></form></div></div></section></main>
 
 <?php

@@ -41,36 +41,36 @@
   function initScrollEffects() {
     const header = $('.site-header'), progress = $('.scroll-progress');
     const actions = $('.mobile-bar'), topButton = $('.bar-top');
-    let lastY = window.scrollY || 0;
-    let visible = false;
-    const setVisible = (next) => {
-      visible = next;
-      [actions, topButton].filter(Boolean).forEach((item) => {
-        item.classList.toggle('is-visible', visible);
-        item.setAttribute('aria-hidden', visible ? 'false' : 'true');
-        item.inert = !visible;
-      });
+    const setTopVisible = (visible) => {
+      if (!topButton) return;
+      topButton.classList.toggle('is-visible', visible);
+      topButton.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      topButton.inert = !visible;
     };
-    setVisible(false);
+    if (actions) {
+      actions.classList.add('is-visible');
+      actions.removeAttribute('aria-hidden');
+      actions.inert = false;
+      const path = window.location.pathname.replace(/\/$/, '');
+      $$('[data-bar-page]', actions).forEach((link) => {
+        const page = link.getAttribute('data-bar-page');
+        if (path === '/' + page || (page === 'services' && path.startsWith('/services/'))) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    setTopVisible(false);
     const update = () => {
       const y = Math.max(0, window.scrollY || 0);
       header?.classList.toggle('scrolled', y > 24);
-      if (progress) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
-      }
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const threshold = 100;
-      if (y < lastY - 1) setVisible(false);
-      else if (y > lastY + 1 && maxScroll > 0 && y >= threshold) setVisible(true);
-      if (y < threshold) setVisible(false);
-      lastY = y;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      setTopVisible(max > 0 && y >= 320);
     };
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
     topButton?.addEventListener('click', () => {
-      setVisible(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     });
     update();
     const items = $$('.reveal, [data-reveal]');
@@ -87,15 +87,30 @@
   function initModal() {
     const modal = $('.modal-bg');
     if (!modal) return;
-    const close = () => { modal.classList.remove('show', 'open'); document.body.classList.remove('modal-open'); };
+    let previousFocus = null;
+    const close = () => {
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('show', 'open'); modal.setAttribute('aria-hidden', 'true'); modal.inert = true;
+      document.body.classList.remove('modal-open'); previousFocus?.focus({ preventScroll: true });
+    };
+    modal.inert = true;
     $$('.modal-x', modal).forEach((button) => button.addEventListener('click', close));
     modal.addEventListener('click', (event) => { if (event.target === modal) close(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close();
+      if (event.key === 'Tab' && modal.classList.contains('open')) {
+        const focusable = $$('button, input, select, a[href]', modal).filter((item) => !item.disabled);
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    });
     $$('.nav-cta-desktop, .hero-ctas .btn, .center-cta .btn, .btn-primary').forEach((button) => {
-      if (button.closest('.modal-bg') || button.matches('a')) return;
+      if (button.closest('.modal-bg') || button.matches('a') || button.type === 'submit') return;
       button.addEventListener('click', () => {
-        modal.classList.add('show', 'open'); document.body.classList.add('modal-open');
-        $('.modal-x', modal)?.focus({ preventScroll: true });
+        previousFocus = button;
+        modal.classList.add('show', 'open'); modal.setAttribute('aria-hidden', 'false'); modal.inert = false;
+        document.body.classList.add('modal-open'); $('.modal-x', modal)?.focus({ preventScroll: true });
       });
     });
     $('form', modal)?.addEventListener('submit', (event) => {
@@ -108,6 +123,52 @@
       close();
     });
   }
+  function initIndustries() {
+    $$('[data-industries]').forEach((section) => {
+      const filters = $$('[data-industry-filter]', section), cards = $$('[data-industry-card]', section);
+      const count = $('[data-industry-results]', section);
+      filters.forEach((button) => button.addEventListener('click', () => {
+        const selected = button.getAttribute('data-industry-filter');
+        filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
+        let shown = 0;
+        cards.forEach((card) => {
+          const match = selected === 'all' || card.getAttribute('data-category') === selected;
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        if (count) count.textContent = selected === 'all' ? 'Showing all ' + shown + ' industries' : 'Showing ' + shown + ' of ' + cards.length + ' industries';
+      }));
+    });
+  }
+  function initCardMotion() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    $$('#industries .industry-card, #home-service-suite .b4u-service-card, .b4u-story-card').forEach((card) => {
+      let frame = 0;
+      const reset = () => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        card.removeAttribute('data-card-motion');
+        ['--card-x', '--card-y', '--card-rx', '--card-ry'].forEach((name) => card.style.removeProperty(name));
+      };
+      card.addEventListener('pointerenter', () => card.setAttribute('data-card-motion', 'true'));
+      card.addEventListener('pointermove', (event) => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+          const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+          card.style.setProperty('--card-x', (x * 100) + '%');
+          card.style.setProperty('--card-y', (y * 100) + '%');
+          card.style.setProperty('--card-rx', ((.5 - y) * 3).toFixed(2) + 'deg');
+          card.style.setProperty('--card-ry', ((x - .5) * 4).toFixed(2) + 'deg');
+        });
+      });
+      card.addEventListener('pointerleave', reset);
+      card.addEventListener('pointercancel', reset);
+    });
+  }
   function initContactForm() {
     const form = $('.form-card'); if (!form) return;
     form.addEventListener('submit', (event) => {
@@ -115,6 +176,7 @@
       const value = (selector) => $(selector, form)?.value.trim() || '';
       const lines = ["Hello Build4U team, I'd like a consultation.",
         'Name: ' + value('#c-name'), value('#c-business') && 'Business: ' + value('#c-business'),
+        value('#c-industry') && 'Industry: ' + value('#c-industry'),
         'Phone: ' + value('#c-phone'), value('#c-email') && 'Email: ' + value('#c-email'),
         'Interested in: ' + (value('#c-service') || 'Not sure yet'),
         'Preferred contact: ' + (value('#c-method') || 'WhatsApp'),
@@ -130,7 +192,7 @@
       window.open('https://wa.me/917007607191?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }));
   }
-  function init() { initTheme(); initDrawer(); initFaqs(); initScrollEffects(); initModal(); initContactForm(); initNewsletter(); }
+  function init() { initTheme(); initDrawer(); initFaqs(); initScrollEffects(); initModal(); initIndustries(); initCardMotion(); initContactForm(); initNewsletter(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
