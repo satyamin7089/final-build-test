@@ -10,10 +10,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-if ( build4u_current_page() ) :
 // Printed compact (no line breaks between tags), as the header is. See header.php.
 ob_start();
 ?>
+<?php if ( build4u_current_page() ) : ?>
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -68,18 +68,19 @@ ob_start();
     </div>
   </div>
 </footer>
-<nav class="mobile-bar" aria-label="Quick actions" aria-hidden="true" inert>
-  <a class="bar-item" href="<?php echo esc_url( home_url( '/services/' ) ); ?>" aria-label="Services" title="Services">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="sr-only">Services</span>
+<?php endif; ?>
+<nav class="mobile-bar is-visible" aria-label="Quick actions">
+  <a class="bar-item" href="<?php echo esc_url( home_url( '/services/' ) ); ?>" aria-label="Services" title="Services" data-bar-page="services">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="bar-label">Services</span>
   </a>
-  <a class="bar-item" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" aria-label="Enquiry" title="Enquiry">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.75h8l4 4V20a1.25 1.25 0 0 1-1.25 1.25h-10.5A1.25 1.25 0 0 1 5 20V5a1.25 1.25 0 0 1 1-1.25Z"/><path d="M14 4v4h4M8 12h7M8 16h7"/></svg><span class="sr-only">Enquiry</span>
+  <a class="bar-item" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" aria-label="Enquiry" title="Enquiry" data-bar-page="contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.75h8l4 4V20a1.25 1.25 0 0 1-1.25 1.25h-10.5A1.25 1.25 0 0 1 5 20V5a1.25 1.25 0 0 1 1-1.25Z"/><path d="M14 4v4h4M8 12h7M8 16h7"/></svg><span class="bar-label">Enquiry</span>
   </a>
   <a class="bar-item" href="tel:+917007607191" aria-label="Phone" title="Phone">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 10 3l2 5-2.25 1.5a15 15 0 0 0 4.75 4.75L16 12l5 2-.5 3c-.25 1.5-1.5 2.5-3 2.5C10.6 19.5 4.5 13.4 4.5 6.5c0-1.5 1-2.75 2.5-3Z"/></svg><span class="sr-only">Phone</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5 10 3l2 5-2.25 1.5a15 15 0 0 0 4.75 4.75L16 12l5 2-.5 3c-.25 1.5-1.5 2.5-3 2.5C10.6 19.5 4.5 13.4 4.5 6.5c0-1.5 1-2.75 2.5-3Z"/></svg><span class="bar-label">Phone</span>
   </a>
   <a class="bar-item bar-whatsapp" aria-label="WhatsApp" title="WhatsApp" href="https://wa.me/917007607191?text=Hello%2C%20I%27d%20like%20to%20discuss%20digital%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7a8.5 8.5 0 1 1 15.6-3.8Z"/><path d="M8.5 9.25c.55 2.55 2.25 4.2 4.85 4.85l1.2-1.15 2.1 1.05c-.2 1.25-1.1 2.1-2.3 2.1-3.2 0-7.4-4.2-7.4-7.4 0-1.2.85-2.1 2.1-2.3l1.05 2.1-1.6.75Z"/></svg><span class="sr-only">WhatsApp</span>
+    <?php echo build4u_whatsapp_icon( 21 ); ?><span class="bar-label">WhatsApp</span>
   </a>
 </nav>
 <button class="bar-top" type="button" aria-label="Back to top" title="Back to top" aria-hidden="true" inert>
@@ -88,6 +89,7 @@ ob_start();
 <div class="scroll-progress" aria-hidden="true">
 </div>
 
+<?php if ( build4u_current_page() ) : ?>
 <div class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="contact-title" aria-hidden="true">
   <div class="modal">
     <button class="modal-x" aria-label="Close"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
@@ -107,16 +109,16 @@ ob_start();
       <div class="field">
         <label for="cservice">Primary objective</label><select id="cservice"><option selected="">Not sure yet</option><option>CRM4U – CRM Solution &amp; Integration</option><option>Website4U – Website Development</option><option>SEO4U – Search Engine Optimisation</option><option>WhatsApp4U – WhatsApp Business API</option><option>SMO4U – Social Media Optimisation</option><option>Marketing4U – Email Marketing</option></select>
       </div>
-      <button type="submit" class="btn btn-primary btn-block">Start live WhatsApp chat <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+      <button type="submit" class="btn btn-primary btn-block">Start live WhatsApp chat <?php echo build4u_whatsapp_icon( 16 ); ?></button>
     </form>
   </div>
 </div>
 </div>
+<?php endif; ?>
 
   
 <?php
 echo build4u_compact( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-endif;
 
 wp_footer();
 ?>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none">
+<defs>
+  <linearGradient id="bg" x1="30" y1="0" x2="450" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#10243d"/><stop offset=".58" stop-color="#0b172b"/><stop offset="1" stop-color="#070f1e"/></linearGradient>
+  <linearGradient id="panel" x1="130" y1="90" x2="295" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#173d58" stop-opacity=".94"/><stop offset=".55" stop-color="#102f49" stop-opacity=".87"/><stop offset="1" stop-color="#10203b" stop-opacity=".98"/></linearGradient>
+  <linearGradient id="stroke" x1="106" y1="82" x2="316" y2="224" gradientUnits="userSpaceOnUse"><stop stop-color="#83f2ff"/><stop offset=".48" stop-color="#35e2da"/><stop offset="1" stop-color="#528cff"/></linearGradient>
+  <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(232 151) rotate(90) scale(144 178)" gradientUnits="userSpaceOnUse"><stop stop-color="#35e2da" stop-opacity=".17"/><stop offset=".62" stop-color="#35e2da" stop-opacity=".045"/><stop offset="1" stop-color="#35e2da" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" stroke="#78bfff" stroke-opacity=".095" stroke-width=".65"/></pattern>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path fill="url(#bg)" d="M0 0h480v300H0z"/><path fill="url(#grid)" d="M0 0h480v300H0z"/><path fill="url(#halo)" d="M0 0h480v300H0z"/>
+<g stroke="#62caff" stroke-opacity=".21" stroke-width="1"><path d="M29 80V53h29m364 0h29v27M29 220v27h29m364 0h29v-27"/><path d="M71 218v13h25m277-158h26v23M87 89h18m251 136h22"/><circle cx="408" cy="75" r="2"/><circle cx="78" cy="226" r="2"/></g>
+<g stroke="#6fa7ff" stroke-opacity=".21" stroke-width="1"><ellipse cx="230" cy="241" rx="132" ry="22"/><path d="M89 242h282M114 229h232m-203 26h174" stroke-dasharray="3 7"/><path d="M83 147h23m261 9h25m-12-12v24"/></g>
+<g stroke="url(#stroke)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+<path d="M190 83h36v41h41v36h-41v41h-36v-41h-41v-36h41z" fill="url(#panel)"/>
+<path d="M202 96h12v41h41v12h-41v40h-12v-40h-41v-12h41z" opacity=".72"/>
+<path d="M124 152h25l13-19 17 43 18-55 19 62 13-31h19m21 0h37" fill="none"/>
+<circle cx="294" cy="152" r="43" opacity=".4"/><path d="M121 208l11 11m-11 0 11-11m163-95 10 10m-10 0 10-10" opacity=".6"/></g>
+<g fill="#8befff"><circle cx="351" cy="89" r="2" opacity=".8"/><circle cx="107" cy="126" r="1.5" opacity=".65"/><circle cx="323" cy="224" r="1.5" opacity=".65"/></g>
+</svg>

@@ -70,10 +70,13 @@ Each page loads its own files, named after the page key:
 - `css/header.css`: header styles (top bar, navigation, dropdown, mobile menu). Loaded on every Build4U page.
 - `css/footer.css`: footer styles (footer columns, newsletter, bottom bar, mobile bar). Loaded on every Build4U page.
 - `css/pages/<key>.css`: styles for one page, for example `css/pages/pricing.css`. Shared rules that the page needs after its own rules are repeated here, so the cascade stays the same as the design.
-- `js/theme.js`: lightweight native interactions for the shared WordPress theme.
+- `css/premium.css`: shared card, industry gallery and fixed quick-action dock enhancements. Loaded after page styles.
+- `js/theme.js`: lightweight native interactions for the shared WordPress theme, including industry filters and card motion.
 - `js/eco-blocks.js`: optional plain JavaScript sections and controls used on selected pages.
 
 To change page content, edit its `page-templates/<key>.php` file. The PHP template is the source of truth; no React hydration or page markup generator is required.
+
+The homepage, Services index, six service detail pages and Solutions use the same 24-industry gallery. Edit its labels, descriptions and categories in `inc/industries.php`; its SVGs are in `assets/industries/`. The shared WhatsApp mark is `build4u_whatsapp_icon()` in `inc/icons.php`. Homepage photographs are bundled locally in `assets/photos/` with source credits in that folder.
 
 ## Editing page content
 

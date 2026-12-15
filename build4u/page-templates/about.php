@@ -23,15 +23,6 @@ ob_start();
     <div class="page-hero-glow" aria-hidden="true"></div>
     <div class="container page-hero-grid">
       <div class="page-hero-copy">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
-              <span class="crumb-sep" aria-hidden="true">
-                <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m6 9 6 6 6-6"></path></svg></span></li>
-            <li>
-              <span aria-current="page">About</span></li></ol></nav>
         <span class="eyebrow">Technology + CRM + Marketing + Automation</span>
         <h1 class="page-title">
           <span class="ph-word" style="--i: 0;">About</span> <span class="ph-word" style="--i: 1;">Build4U</span></h1>
@@ -41,8 +32,7 @@ ob_start();
             <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
           <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." class="btn btn-ghost" target="_blank" rel="noopener noreferrer">WhatsApp us
-            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a></div></div>
+            <?php echo build4u_whatsapp_icon( 16 ); ?></a></div></div>
       <div class="page-aside">
         <div class="banner-dash" role="region" aria-label="Build4U at a glance">
           <div class="bd-window">
@@ -118,8 +108,7 @@ ob_start();
             <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
           <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." class="btn btn-ghost" target="_blank" rel="noopener noreferrer">WhatsApp us
-            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a></div></div></div></section></main>
+            <?php echo build4u_whatsapp_icon( 16 ); ?></a></div></div></div></section></main>
 
 <?php
 echo build4u_compact( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

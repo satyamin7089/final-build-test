@@ -131,17 +131,20 @@ function build4u_head_assets( $data ) {
  * @param string|null $key Page key.
  */
 function build4u_page_css( $key ) {
-	if ( ! $key ) {
-		return;
+	if ( $key ) {
+		$path = get_template_directory() . '/css/pages/' . $key . '.css';
+		if ( file_exists( $path ) ) {
+			$url = get_template_directory_uri() . '/css/pages/' . $key . '.css';
+			printf( "<link rel=\"stylesheet\" href=\"%s\">\n", esc_url( $url . '?v=' . filemtime( $path ) ) );
+		}
 	}
 
-	$path = get_template_directory() . '/css/pages/' . $key . '.css';
-	if ( ! file_exists( $path ) ) {
-		return;
+	// Shared enhancements must follow page styles, which repeat older shell rules.
+	$premium = get_template_directory() . '/css/premium.css';
+	if ( file_exists( $premium ) ) {
+		$url = get_template_directory_uri() . '/css/premium.css';
+		printf( "<link rel=\"stylesheet\" href=\"%s\">\n", esc_url( $url . '?v=' . filemtime( $premium ) ) );
 	}
-
-	$url = get_template_directory_uri() . '/css/pages/' . $key . '.css';
-	printf( "<link rel=\"stylesheet\" href=\"%s\">\n", esc_url( $url . '?v=' . filemtime( $path ) ) );
 }
 
 /**

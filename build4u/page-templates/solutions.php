@@ -23,15 +23,6 @@ ob_start();
     <div class="page-hero-glow" aria-hidden="true"></div>
     <div class="container page-hero-grid">
       <div class="page-hero-copy">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
-              <span class="crumb-sep" aria-hidden="true">
-                <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m6 9 6 6 6-6"></path></svg></span></li>
-            <li>
-              <span aria-current="page">Solutions</span></li></ol></nav>
         <span class="eyebrow">Solutions</span>
         <h1 class="page-title">
           <span class="ph-word" style="--i: 0;">Solutions</span> <span class="ph-word" style="--i: 1;">built</span> <span class="ph-word" style="--i: 2;">around</span> <span class="ph-word" style="--i: 3;">the</span> <span class="ph-word" style="--i: 4;">leads</span> <span class="ph-word" style="--i: 5;">you</span> <span class="ph-word" style="--i: 6;">need</span></h1>
@@ -41,8 +32,7 @@ ob_start();
             <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
           <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." class="btn btn-ghost" target="_blank" rel="noopener noreferrer">WhatsApp us
-            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a></div></div>
+            <?php echo build4u_whatsapp_icon( 16 ); ?></a></div></div>
       <div class="page-aside">
         <div class="banner-dash" role="region" aria-label="Solutions overview">
           <div class="bd-window">
@@ -60,7 +50,7 @@ ob_start();
                 <strong>6</strong></div>
               <div class="bd-tile">
                 <small>Industries</small>
-                <strong>10</strong></div></div>
+                <strong>24</strong></div></div>
             <div class="bd-chart" aria-hidden="true">
               <svg viewBox="0 0 400 120" preserveAspectRatio="none">
                 <defs>
@@ -144,43 +134,7 @@ ob_start();
             <p>Replace stacked market plugins with small, purpose-built code: faster pages, fewer vulnerabilities and a clear update routine.</p>
             <button type="button" class="btn btn-ghost btn-sm">Discuss this goal <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></article></div></div></div></section>
-  <section class="section alt">
-    <div class="container">
-      <div class="reveal in section-head" style="transition-delay: 0ms;">
-        <span class="eyebrow">Industry solutions</span>
-        <h2 class="h2">Industries we work with</h2>
-        <p>Tell us your industry and we will suggest the right combination of services.</p></div>
-      <div class="chip-grid">
-        <button type="button" class="industry">Manufacturing
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-        <button type="button" class="industry">Trading &amp; Distribution
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-        <button type="button" class="industry">Export &amp; Import
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-        <button type="button" class="industry">Professional Services
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-        <button type="button" class="industry">Retail
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-        <button type="button" class="industry">E-commerce
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-        <button type="button" class="industry">Real Estate
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-        <button type="button" class="industry">Education
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-        <button type="button" class="industry">Healthcare
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-        <button type="button" class="industry">Local Businesses
-          <svg class="icon " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div></div></section>
+  <?php build4u_render_industries( 'solutions' ); ?>
   <section class="section">
     <div class="container">
       <div class="reveal in section-head" style="transition-delay: 0ms;">

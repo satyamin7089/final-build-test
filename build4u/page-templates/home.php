@@ -38,8 +38,7 @@ ob_start();
               <path d="m6 9 6 6 6-6"></path></svg></a></div>
         <div class="hero-ctas secondary">
           <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp
-            <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+            <?php echo build4u_whatsapp_icon( 16 ); ?></a>
           <a href="#problems" class="btn btn-line">See the problems we fix
             <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="m6 9 6 6 6-6"></path></svg></a></div>
@@ -194,12 +193,12 @@ ob_start();
         <h2 class="h2" id="home-service-suite-title">Thoughtful details. A stronger experience.</h2>
         <p>From the first impression to the follow-up, each service is designed to make your digital journey feel clear, connected and distinctly yours.</p>
       </div>
-      <!-- Demo photography from Unsplash; replace with approved Build4U imagery when available. -->
+      <!-- Local, optimized demo photography; see assets/photos/README.md for source credits. -->
       <div class="b4u-service-grid">
 
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/crm4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/team-collaboration.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">01</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15v-3m4 3V7m4 8v-5m4 5V4"/></svg></span>
@@ -213,7 +212,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/web-workspace.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">02</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
@@ -227,7 +226,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/seo4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/analytics.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">03</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm6 14 4 4M8 12l2 2 4-4"/></svg></span>
@@ -241,10 +240,10 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/messaging.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">04</span>
-            <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.3-4.4A8 8 0 1 1 20 11.5Z M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
+            <span class="b4u-service-icon-badge" aria-hidden="true"><?php echo build4u_whatsapp_icon( 19 ); ?></span>
           </span>
           <span class="b4u-service-copy">
             <span class="b4u-service-kicker">CUSTOMER CONVERSATIONS</span>
@@ -255,7 +254,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/smo4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/social-media.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">05</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5a2.5 2.5 0 1 0 0 .01M6 12a2.5 2.5 0 1 0 0 .01M18 19a2.5 2.5 0 1 0 0 .01M8.2 10.8l7.5-4.5m-7.5 6.9 7.5 4.5"/></svg></span>
@@ -269,7 +268,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/creative-team.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">06</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a2 2 0 0 1 2-2h3l8-4v16l-8-4H6a2 2 0 0 1-2-2Zm5 2 1.5 5M18 9a4 4 0 0 1 0 6"/></svg></span>
@@ -283,7 +282,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/development.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">07</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></span>
@@ -297,7 +296,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/payments.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">08</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18m-13 5h4"/></svg></span>
@@ -311,7 +310,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/business-team.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">09</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg></span>
@@ -326,6 +325,7 @@ ob_start();
       </div>
     </div>
   </section>
+  <?php build4u_render_industries( 'home' ); ?>
   <section class="marquee-band" aria-label="Our services">
     <div class="marquee">
       <div class="marquee-track">
@@ -516,8 +516,7 @@ ob_start();
           <article class="bento-card svc-card">
             <div>
               <span class="bento-ico">
-                <svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span>
+                <?php echo build4u_whatsapp_icon( 22 ); ?></span>
               <span class="svc-cat">WhatsApp Business API</span>
               <h3 class="h3">WhatsApp4U</h3>
               <p class="svc-short">Conversations That Convert</p>
@@ -1134,7 +1133,7 @@ ob_start();
         <a class="b4u-text-link" href="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>">Explore Website4U <span aria-hidden="true">→</span></a>
       </div>
       <figure class="b4u-image-split-figure">
-        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1600&amp;q=86" alt="A laptop displaying a web design and development workspace" width="1600" height="1120" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/development.webp' ); ?>" alt="A laptop displaying a web design and development workspace" width="1600" height="1120" loading="lazy" decoding="async">
         <span class="b4u-image-split-wash" aria-hidden="true"></span>
         <span class="b4u-image-split-label"><i aria-hidden="true"></i> BUILT FOR THE WAY YOU WORK</span>
         <figcaption>A more considered digital experience</figcaption>
@@ -1152,15 +1151,15 @@ ob_start();
       </div>
       <div class="b4u-story-grid">
         <article class="b4u-story-card">
-          <div class="b4u-story-image"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&amp;fit=crop&amp;w=1000&amp;q=84" alt="A team collaborating around a table" width="1000" height="720" loading="lazy" decoding="async"><span>01 / DISCOVER</span></div>
+          <div class="b4u-story-image"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/team-collaboration.webp' ); ?>" alt="A team collaborating around a table" width="1000" height="720" loading="lazy" decoding="async"><span>01 / DISCOVER</span></div>
           <div class="b4u-story-copy"><h3>Be easy to find.</h3><p>Useful pages help the right people understand what you offer.</p></div>
         </article>
         <article class="b4u-story-card">
-          <div class="b4u-story-image"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=1000&amp;q=84" alt="Colleagues working together on digital tools" width="1000" height="720" loading="lazy" decoding="async"><span>02 / CONNECT</span></div>
+          <div class="b4u-story-image"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/creative-team.webp' ); ?>" alt="Colleagues working together on digital tools" width="1000" height="720" loading="lazy" decoding="async"><span>02 / CONNECT</span></div>
           <div class="b4u-story-copy"><h3>Make it simple to enquire.</h3><p>Keep the path from interest to conversation clear and on-brand.</p></div>
         </article>
         <article class="b4u-story-card">
-          <div class="b4u-story-image"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=1000&amp;q=84" alt="A small business team discussing customer work" width="1000" height="720" loading="lazy" decoding="async"><span>03 / FOLLOW THROUGH</span></div>
+          <div class="b4u-story-image"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/business-team.webp' ); ?>" alt="A small business team discussing customer work" width="1000" height="720" loading="lazy" decoding="async"><span>03 / FOLLOW THROUGH</span></div>
           <div class="b4u-story-copy"><h3>Keep the conversation moving.</h3><p>Give your team the context to respond with care and consistency.</p></div>
         </article>
       </div>
@@ -1292,8 +1291,7 @@ ob_start();
           <ul>
             <li>
               <a href="https://wa.me/917007607191?text=Hello%2C%20I'd%20like%20to%20discuss%20digital%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer">
-                <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> WhatsApp us</a></li>
+                <?php echo build4u_whatsapp_icon( 18 ); ?> WhatsApp us</a></li>
             <li>
               <a href="tel:+917007607191">
                 <svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

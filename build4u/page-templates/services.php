@@ -23,15 +23,6 @@ ob_start();
     <div class="page-hero-glow" aria-hidden="true"></div>
     <div class="container page-hero-grid">
       <div class="page-hero-copy">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
-              <span class="crumb-sep" aria-hidden="true">
-                <svg class="icon " width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="m6 9 6 6 6-6"></path></svg></span></li>
-            <li>
-              <span aria-current="page">Services</span></li></ol></nav>
         <span class="eyebrow">Digital services</span>
         <h1 class="page-title">
           <span class="ph-word" style="--i: 0;">CRM,</span> <span class="ph-word" style="--i: 1;">website,</span> <span class="ph-word" style="--i: 2;">organic</span> <span class="ph-word" style="--i: 3;">search,</span> <span class="ph-word" style="--i: 4;">WhatsApp,</span> <span class="ph-word" style="--i: 5;">social</span> <span class="ph-word" style="--i: 6;">and</span> <span class="ph-word" style="--i: 7;">email,</span> <span class="ph-word" style="--i: 8;">built</span> <span class="ph-word" style="--i: 9;">as</span> <span class="ph-word" style="--i: 10;">one</span> <span class="ph-word" style="--i: 11;">system</span></h1>
@@ -72,8 +63,7 @@ ob_start();
               <path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
           <a href="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>" class="svc-index-row">
             <span class="bento-ico">
-              <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span>
+              <?php echo build4u_whatsapp_icon( 20 ); ?></span>
             <span class="svc-index-text">
               <strong>WhatsApp4U</strong>
               <small>Conversations That Convert</small></span>
@@ -160,8 +150,7 @@ ob_start();
           <article class="bento-card svc-card">
             <div>
               <span class="bento-ico">
-                <svg class="icon " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span>
+                <?php echo build4u_whatsapp_icon( 22 ); ?></span>
               <span class="svc-cat">WhatsApp Business API</span>
               <h3 class="h3">WhatsApp4U</h3>
               <p class="svc-short">Conversations That Convert</p>
@@ -386,6 +375,7 @@ ob_start();
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
             <h3 class="h3">Backups and update routine</h3>
             <p>Scheduled backups, monitored updates and a security review on a fixed cycle, not when something breaks.</p></article></div></div></div></section>
+  <?php build4u_render_industries( 'services' ); ?>
   <section class="section tight">
     <div class="container">
       <div class="reveal in cta" style="transition-delay: 0ms;">
