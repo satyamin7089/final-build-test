@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /services/crm4u/. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/services-crm4u.css. Page script: js/services-crm4u.js.
+ * Page styles: css/pages/services-crm4u.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */

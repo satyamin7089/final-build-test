@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /case-studies/. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/case-studies.css. Page script: js/case-studies.js.
+ * Page styles: css/pages/case-studies.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */

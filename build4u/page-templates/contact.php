@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /contact/. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/contact.css. Page script: js/contact.js.
+ * Page styles: css/pages/contact.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */

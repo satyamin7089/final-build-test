@@ -1,9 +1,8 @@
 /**
  * Interactive ecosystem blocks for the home page.
  *
- * The page itself is rendered by React from the prerendered <main>, so these
- * four sections are appended after the app has mounted and wired up with plain
- * DOM events. Nothing in the existing markup, layout or styling is touched.
+ * The PHP templates already render the page markup. These optional sections
+ * are appended after DOM parsing and wired up with native DOM events.
  */
 (function () {
   'use strict';
@@ -386,9 +385,8 @@
     return true;
   }
 
-  // The markup is prerendered, so <main> already has children before React
-  // hydrates. Wait for the document to finish loading (React has claimed the
-  // tree by then) before appending, then confirm the blocks survived.
+  // The PHP markup is already present when DOMContentLoaded fires; do not wait
+  // for external fonts or images before mounting the interactive sections.
   function afterLoad(callback) {
     var fired = false;
     function fire() {
@@ -398,11 +396,10 @@
         window.requestAnimationFrame(callback);
       });
     }
-    if (document.readyState === 'complete') {
+    if (document.readyState !== 'loading') {
       fire();
     } else {
-      window.addEventListener('load', fire, { once: true });
-      window.setTimeout(fire, 1500);
+      document.addEventListener('DOMContentLoaded', fire, { once: true });
     }
   }
 
@@ -415,7 +412,7 @@
         window.requestAnimationFrame(retry);
       })();
     }
-    // If a late re-render ever drops the appended sections, put them back.
+    // Restore the blocks if another integration changes the DOM later.
     window.setTimeout(function () {
       if (!document.getElementById('build-your-stack')) { mount(); }
     }, 2500);

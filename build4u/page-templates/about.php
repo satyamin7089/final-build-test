@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /about/. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/about.css. Page script: js/about.js.
+ * Page styles: css/pages/about.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */

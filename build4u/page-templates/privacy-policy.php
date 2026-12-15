@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /privacy-policy/. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/privacy-policy.css. Page script: js/privacy-policy.js.
+ * Page styles: css/pages/privacy-policy.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */

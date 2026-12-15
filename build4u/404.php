@@ -1,7 +1,7 @@
 <?php
 /**
  * 404 template: the Build4U 404 page. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/404.css. Page script: js/404.js.
+ * Page styles: css/pages/404.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */
