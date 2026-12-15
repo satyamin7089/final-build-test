@@ -183,7 +183,7 @@ input, select, textarea { font-size: 16px !important; }
 .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
 @media (max-width: 760px) {
-.mobile-bar { position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 1200; display: grid; grid-template-columns: 0.9fr 1fr 1.5fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(var(--bg-rgb),.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+.mobile-bar { position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 1200; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(var(--bg-rgb),.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
 .mobile-bar a, .mobile-bar button { min-height: 46px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; font-size: 14px; white-space: nowrap; }
@@ -198,7 +198,7 @@ input, select, textarea { font-size: 16px !important; }
 .mb-cta { background: var(--accent); color: var(--on-accent); border: 0px; padding: 0px 10px; }
 }
 @media (max-width: 420px) {
-.mobile-bar { grid-template-columns: 1fr 1fr; }
+.mobile-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 420px) {
 .mb-cta { grid-column: span 2; }
@@ -455,7 +455,7 @@ html, body { overflow-x: clip; }
   .mobile-bar .mb-cta { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 }
 
-/* Scroll-aware four-action contact bar. */
+/* Scroll-aware three-action contact bar. */
 .mobile-bar {
   position: fixed;
   left: 50%;
@@ -623,11 +623,11 @@ html, body { overflow-x: clip; }
   .bar-top { display: none; }
 }
 
-/* Keep the four mobile actions on one aligned icon row. */
+/* Keep the three mobile actions on one aligned row. */
 @media (max-width: 760px) {
   .mobile-bar {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
     flex-wrap: nowrap;
     min-height: calc(58px + env(safe-area-inset-bottom, 0px));

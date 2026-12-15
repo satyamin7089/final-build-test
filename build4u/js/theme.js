@@ -50,16 +50,21 @@
   function initScrollEffects() {
     const header = $('.site-header'), progress = $('.scroll-progress');
     const actions = $('.mobile-bar'), topButton = $('.bar-top');
+    let lastY = 0, direction = 0;
     const setTopVisible = (visible) => {
       if (!topButton) return;
       topButton.classList.toggle('is-visible', visible);
       topButton.setAttribute('aria-hidden', visible ? 'false' : 'true');
       topButton.inert = !visible;
     };
+    const setActionsVisible = (visible) => {
+      if (!actions) return;
+      if (!visible && actions.contains(document.activeElement)) document.activeElement.blur();
+      actions.classList.toggle('is-visible', visible);
+      actions.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      actions.inert = !visible;
+    };
     if (actions) {
-      actions.classList.add('is-visible');
-      actions.removeAttribute('aria-hidden');
-      actions.inert = false;
       const path = window.location.pathname.replace(/\/$/, '');
       $$('[data-bar-page]', actions).forEach((link) => {
         const page = link.getAttribute('data-bar-page');
@@ -67,16 +72,21 @@
         else link.removeAttribute('aria-current');
       });
     }
+    setActionsVisible(false);
     setTopVisible(false);
     const update = () => {
       const y = Math.max(0, window.scrollY || 0);
+      if (y !== lastY) direction = y > lastY ? 1 : -1;
+      lastY = y;
       header?.classList.toggle('scrolled', y > 24);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      setActionsVisible(y >= 100 && direction >= 0);
       setTopVisible(max > 0 && y >= 320);
     };
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
+    window.addEventListener('pageshow', update);
     topButton?.addEventListener('click', () => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });

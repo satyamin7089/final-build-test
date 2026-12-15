@@ -1142,6 +1142,23 @@ ob_start();
     </div>
   </section>
 
+  <section id="home-human-side" class="section alt b4u-addition b4u-human-side" aria-labelledby="home-human-title">
+    <div class="container b4u-human-grid">
+      <figure class="b4u-human-figure">
+        <div class="b4u-human-photo"><img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/brand-workshop.webp' ) ); ?>" alt="A creative team sharing ideas with colourful sticky notes in a bright office" width="1100" height="760" loading="lazy" decoding="async"></div>
+        <figcaption class="b4u-human-caption"><span aria-hidden="true">✳</span><span><strong>Built with you.</strong><small>Not just for you.</small></span></figcaption>
+        <span class="b4u-human-photo-label" aria-hidden="true">01 / THE HUMAN SIDE</span>
+      </figure>
+      <div class="b4u-human-copy">
+        <span class="eyebrow"><i aria-hidden="true"></i> More than a website</span>
+        <h2 class="h2" id="home-human-title">Good things happen when we <em>build together.</em></h2>
+        <p>You know your business. We know how to bring it online. We listen, ask better questions and build alongside you, so what we make feels unmistakably yours.</p>
+        <div class="b4u-human-note"><span aria-hidden="true"></span><p><strong>Real people. Clear conversations.</strong><span>No jargon. No disappearing acts.</span></p></div>
+        <a class="b4u-text-link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Tell us what you’re building <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="home-image-stories" class="section alt b4u-addition b4u-image-stories" aria-labelledby="home-image-stories-title">
     <div class="container">
       <div class="section-head">

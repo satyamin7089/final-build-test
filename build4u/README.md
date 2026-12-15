@@ -31,11 +31,11 @@ Native WordPress theme for Build4U. The site’s PHP templates contain the page 
 
 ## Edit content and design
 
-- `page-templates/<key>.php`: page content, sections and links. Text is in these PHP files rather than the WordPress editor. **Edit This Page Template** is also available in the admin bar for an administrator with file-edit access.
-- `header.php` / `footer.php`: shared navigation shell, contact details, WhatsApp, quick-action dock and enquiry modal.
+- `page-templates/<key>.php`: page content, sections and links. Text is in these PHP files rather than the WordPress editor. **Edit This Page Template** is also available in the admin bar for an administrator with file-edit access. The homepage’s `home-human-side` section sits directly below the digital-home split and uses a left photo/right copy layout on desktop.
+- `header.php` / `footer.php`: shared navigation shell, contact details, WhatsApp, three-action dock and enquiry modal. The dock appears after 100px of downward scrolling, hides on upward scrolling, and reappears when scrolling down again; it is centred on desktop and full-width at the bottom on mobile.
 - `inc/menus.php`: built-in navigation and footer links, plus the WordPress menu locations described below.
 - `inc/industries.php`: the 24 industry names, descriptions and categories. The same gallery appears on Home, Services, six service detail pages and Solutions. Industry links carry a sector (and service on detail pages) to the Contact enquiry form.
-- `assets/industries/`: local SVG originals plus PNG and WebP versions. The theme uses WebP with a PNG fallback. Regenerate from repository root with `python tools/generate_industry_art.py` for SVGs, or install `resvg-py` and `Pillow` and run `python tools/generate_industry_art.py --raster` for all three formats.
+- `assets/industries/`: 24 distinct local photographs; the theme uses WebP with a PNG fallback. Sources are listed in `assets/industries/README.md`. Validate the bundled images with `python tools/generate_industry_art.py --check`. To regenerate from originals named by slug, install `Pillow` and run `python tools/generate_industry_art.py --source-dir /path/to/photos`.
 - `assets/photos/`: locally bundled homepage photographs; source credits are in `assets/photos/README.md`.
 - `inc/icons.php`: supplied WhatsApp SVG; the SVG itself responds to hover/focus using `currentColor`.
 - `data/pages.json`: titles, descriptions, schema and asset lists. Use the SEO fields in WordPress to override title, description and schema per page.
