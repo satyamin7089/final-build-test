@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /services/seo4u/. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/services-seo4u.css. Page script: js/services-seo4u.js.
+ * Page styles: css/pages/services-seo4u.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */

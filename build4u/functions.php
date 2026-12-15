@@ -7,9 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BUILD4U_VERSION', '1.1.0' );
+define( 'BUILD4U_VERSION', '1.2.0' );
 
 require_once get_template_directory() . '/inc/pages.php';
+require_once get_template_directory() . '/inc/setup.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/admin-bar.php';
 require_once get_template_directory() . '/inc/menus.php';

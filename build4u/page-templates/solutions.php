@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /solutions/. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/solutions.css. Page script: js/solutions.js.
+ * Page styles: css/pages/solutions.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */

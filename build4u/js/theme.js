@@ -14,13 +14,15 @@
     const openButton = $('.site-header .icon-btn[aria-label="Open menu"]');
     const closeButton = $('.drawer .icon-btn[aria-label="Close menu"]');
     if (!drawer || !backdrop || !openButton) return;
+    drawer.inert = true;
     const close = () => {
+      if (!drawer.classList.contains('open')) return;
       drawer.classList.remove('open'); backdrop.classList.remove('show');
-      drawer.setAttribute('aria-hidden', 'true'); openButton.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true'); drawer.inert = true; openButton.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('drawer-open'); openButton.focus({ preventScroll: true });
     };
     const open = () => {
-      drawer.classList.add('open'); backdrop.classList.add('show');
+      drawer.inert = false; drawer.classList.add('open'); backdrop.classList.add('show');
       drawer.setAttribute('aria-hidden', 'false'); openButton.setAttribute('aria-expanded', 'true');
       document.body.classList.add('drawer-open'); closeButton?.focus({ preventScroll: true });
     };
@@ -29,7 +31,14 @@
     backdrop.addEventListener('click', close);
     drawer.addEventListener('click', (event) => { if (event.target.closest('a')) close(); });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && drawer.classList.contains('open')) close();
+      if (!drawer.classList.contains('open')) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'Tab') {
+        const focusable = $$('button, a[href]', drawer).filter((item) => !item.disabled);
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
     });
   }
   function initFaqs() {
@@ -126,47 +135,16 @@
   function initIndustries() {
     $$('[data-industries]').forEach((section) => {
       const filters = $$('[data-industry-filter]', section), cards = $$('[data-industry-card]', section);
-      const count = $('[data-industry-results]', section);
+      const announcement = $('[data-industry-results]', section);
       filters.forEach((button) => button.addEventListener('click', () => {
         const selected = button.getAttribute('data-industry-filter');
         filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
-        let shown = 0;
         cards.forEach((card) => {
           const match = selected === 'all' || card.getAttribute('data-category') === selected;
           card.hidden = !match;
-          if (match) shown++;
         });
-        if (count) count.textContent = selected === 'all' ? 'Showing all ' + shown + ' industries' : 'Showing ' + shown + ' of ' + cards.length + ' industries';
+        if (announcement) announcement.textContent = selected === 'all' ? 'All industries shown.' : button.textContent.trim() + ' shown.';
       }));
-    });
-  }
-  function initCardMotion() {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
-    $$('#industries .industry-card, #home-service-suite .b4u-service-card, .b4u-story-card').forEach((card) => {
-      let frame = 0;
-      const reset = () => {
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0;
-        card.removeAttribute('data-card-motion');
-        ['--card-x', '--card-y', '--card-rx', '--card-ry'].forEach((name) => card.style.removeProperty(name));
-      };
-      card.addEventListener('pointerenter', () => card.setAttribute('data-card-motion', 'true'));
-      card.addEventListener('pointermove', (event) => {
-        if (event.pointerType && event.pointerType !== 'mouse') return;
-        if (frame) cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => {
-          const rect = card.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-          const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-          card.style.setProperty('--card-x', (x * 100) + '%');
-          card.style.setProperty('--card-y', (y * 100) + '%');
-          card.style.setProperty('--card-rx', ((.5 - y) * 3).toFixed(2) + 'deg');
-          card.style.setProperty('--card-ry', ((x - .5) * 4).toFixed(2) + 'deg');
-        });
-      });
-      card.addEventListener('pointerleave', reset);
-      card.addEventListener('pointercancel', reset);
     });
   }
   function initContactForm() {
@@ -192,7 +170,7 @@
       window.open('https://wa.me/917007607191?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }));
   }
-  function init() { initTheme(); initDrawer(); initFaqs(); initScrollEffects(); initModal(); initIndustries(); initCardMotion(); initContactForm(); initNewsletter(); }
+  function init() { initTheme(); initDrawer(); initFaqs(); initScrollEffects(); initModal(); initIndustries(); initContactForm(); initNewsletter(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();

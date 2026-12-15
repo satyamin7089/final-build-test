@@ -7,7 +7,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The 24 industries shown across the site. Images live in assets/industries/.
+ * The industries shown across the site. Local WebP/PNG images live in assets/industries/.
  *
  * @return array
  */
@@ -78,7 +78,6 @@ function build4u_render_industries( $context = 'home' ) {
 		'consumer' => 'Consumer & lifestyle',
 		'services' => 'Services & technology',
 	);
-	$asset_base = get_template_directory_uri() . '/assets/industries/';
 	?>
 	<section id="industries" class="section b4u-industries" aria-labelledby="industries-title" data-industries>
 		<div class="container">
@@ -88,7 +87,6 @@ function build4u_render_industries( $context = 'home' ) {
 					<h2 class="h2" id="industries-title">Industries we <em>serve.</em></h2>
 					<p><?php echo esc_html( $intro ); ?></p>
 				</div>
-				<div class="industry-count" aria-label="24 industries supported"><strong>24<span>.</span></strong><span>Industries.<br>One connected approach.</span></div>
 			</div>
 			<div class="industry-toolbar">
 				<div class="industry-filters" role="group" aria-label="Filter industries">
@@ -96,7 +94,7 @@ function build4u_render_industries( $context = 'home' ) {
 						<button type="button" class="industry-filter" data-industry-filter="<?php echo esc_attr( $value ); ?>" aria-controls="industry-grid" aria-pressed="<?php echo 'all' === $value ? 'true' : 'false'; ?>"><?php echo esc_html( $label ); ?></button>
 					<?php endforeach; ?>
 				</div>
-				<span class="industry-results" data-industry-results aria-live="polite" aria-atomic="true">Showing all 24 industries</span>
+				<span class="sr-only" data-industry-results aria-live="polite" aria-atomic="true">All industries shown.</span>
 			</div>
 			<div class="industry-grid" id="industry-grid">
 				<?php foreach ( build4u_industries() as $index => $industry ) : ?>
@@ -108,13 +106,15 @@ function build4u_render_industries( $context = 'home' ) {
 					}
 					$url = add_query_arg( $args, home_url( '/contact/' ) ) . '#enquiry';
 					?>
-					<a class="industry-card" href="<?php echo esc_url( $url ); ?>" data-industry-card="<?php echo esc_attr( $slug ); ?>" data-category="<?php echo esc_attr( $category ); ?>" aria-label="<?php echo esc_attr( 'Discuss ' . $name . ' with Build4U' ); ?>">
+					<a class="industry-card" href="<?php echo esc_url( $url ); ?>" data-industry-card="<?php echo esc_attr( $slug ); ?>" data-category="<?php echo esc_attr( $category ); ?>" aria-label="<?php echo esc_attr( 'Discuss ' . $name . ' with Build4U' ); ?>" aria-describedby="industry-description-<?php echo esc_attr( $slug ); ?>">
 						<span class="industry-art">
-							<img src="<?php echo esc_url( $asset_base . $slug . '.svg' ); ?>" alt="" width="480" height="300" loading="lazy" decoding="async">
-							<span class="industry-number" aria-hidden="true">/<?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+							<picture>
+								<source type="image/webp" srcset="<?php echo esc_url( build4u_theme_asset_url( 'assets/industries/' . $slug . '.webp' ) ); ?>">
+								<img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/industries/' . $slug . '.png' ) ); ?>" alt="" width="480" height="300" loading="<?php echo $index < 4 ? 'eager' : 'lazy'; ?>" decoding="async">
+							</picture>
 							<span class="industry-art-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
 						</span>
-						<span class="industry-card-copy"><strong><?php echo esc_html( $name ); ?></strong><span><?php echo esc_html( $description ); ?></span></span>
+						<span class="industry-card-copy"><strong><?php echo esc_html( $name ); ?></strong><span id="industry-description-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $description ); ?></span></span>
 					</a>
 				<?php endforeach; ?>
 			</div>

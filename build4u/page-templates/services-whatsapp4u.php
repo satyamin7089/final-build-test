@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /services/whatsapp4u/. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/services-whatsapp4u.css. Page script: js/services-whatsapp4u.js.
+ * Page styles: css/pages/services-whatsapp4u.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */

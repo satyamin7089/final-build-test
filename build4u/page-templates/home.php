@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/home.css. Page script: js/home.js.
+ * Page styles: css/pages/home.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */
@@ -198,7 +198,7 @@ ob_start();
 
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/crm4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/team-collaboration.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/team-collaboration.webp' ) ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">01</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15v-3m4 3V7m4 8v-5m4 5V4"/></svg></span>
@@ -212,7 +212,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/web-workspace.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/web-workspace.webp' ) ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">02</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
@@ -226,7 +226,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/seo4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/analytics.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/analytics.webp' ) ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">03</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm6 14 4 4M8 12l2 2 4-4"/></svg></span>
@@ -240,7 +240,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/whatsapp4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/messaging.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/messaging.webp' ) ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">04</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><?php echo build4u_whatsapp_icon( 19 ); ?></span>
@@ -254,7 +254,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/smo4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/social-media.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/social-media.webp' ) ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">05</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5a2.5 2.5 0 1 0 0 .01M6 12a2.5 2.5 0 1 0 0 .01M18 19a2.5 2.5 0 1 0 0 .01M8.2 10.8l7.5-4.5m-7.5 6.9 7.5 4.5"/></svg></span>
@@ -268,7 +268,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/services/marketing4u/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/creative-team.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/creative-team.webp' ) ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">06</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a2 2 0 0 1 2-2h3l8-4v16l-8-4H6a2 2 0 0 1-2-2Zm5 2 1.5 5M18 9a4 4 0 0 1 0 6"/></svg></span>
@@ -282,7 +282,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/development.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/development.webp' ) ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">07</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></span>
@@ -296,7 +296,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/payments.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/payments.webp' ) ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">08</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18m-13 5h4"/></svg></span>
@@ -310,7 +310,7 @@ ob_start();
         </a>
         <a class="b4u-service-card" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
           <span class="b4u-service-photo">
-            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/business-team.webp' ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/business-team.webp' ) ); ?>" alt="" width="900" height="620" loading="lazy" decoding="async">
             <span class="b4u-service-photo-shade" aria-hidden="true"></span>
             <span class="b4u-service-number">09</span>
             <span class="b4u-service-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg></span>
@@ -1133,7 +1133,7 @@ ob_start();
         <a class="b4u-text-link" href="<?php echo esc_url( home_url( '/services/website4u/' ) ); ?>">Explore Website4U <span aria-hidden="true">→</span></a>
       </div>
       <figure class="b4u-image-split-figure">
-        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/development.webp' ); ?>" alt="A laptop displaying a web design and development workspace" width="1600" height="1120" loading="lazy" decoding="async">
+        <img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/development.webp' ) ); ?>" alt="A laptop displaying a web design and development workspace" width="1600" height="1120" loading="lazy" decoding="async">
         <span class="b4u-image-split-wash" aria-hidden="true"></span>
         <span class="b4u-image-split-label"><i aria-hidden="true"></i> BUILT FOR THE WAY YOU WORK</span>
         <figcaption>A more considered digital experience</figcaption>
@@ -1151,15 +1151,15 @@ ob_start();
       </div>
       <div class="b4u-story-grid">
         <article class="b4u-story-card">
-          <div class="b4u-story-image"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/team-collaboration.webp' ); ?>" alt="A team collaborating around a table" width="1000" height="720" loading="lazy" decoding="async"><span>01 / DISCOVER</span></div>
+          <div class="b4u-story-image"><img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/team-collaboration.webp' ) ); ?>" alt="A team collaborating around a table" width="1000" height="720" loading="lazy" decoding="async"><span>01 / DISCOVER</span></div>
           <div class="b4u-story-copy"><h3>Be easy to find.</h3><p>Useful pages help the right people understand what you offer.</p></div>
         </article>
         <article class="b4u-story-card">
-          <div class="b4u-story-image"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/creative-team.webp' ); ?>" alt="Colleagues working together on digital tools" width="1000" height="720" loading="lazy" decoding="async"><span>02 / CONNECT</span></div>
+          <div class="b4u-story-image"><img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/creative-team.webp' ) ); ?>" alt="Colleagues working together on digital tools" width="1000" height="720" loading="lazy" decoding="async"><span>02 / CONNECT</span></div>
           <div class="b4u-story-copy"><h3>Make it simple to enquire.</h3><p>Keep the path from interest to conversation clear and on-brand.</p></div>
         </article>
         <article class="b4u-story-card">
-          <div class="b4u-story-image"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/photos/business-team.webp' ); ?>" alt="A small business team discussing customer work" width="1000" height="720" loading="lazy" decoding="async"><span>03 / FOLLOW THROUGH</span></div>
+          <div class="b4u-story-image"><img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/business-team.webp' ) ); ?>" alt="A small business team discussing customer work" width="1000" height="720" loading="lazy" decoding="async"><span>03 / FOLLOW THROUGH</span></div>
           <div class="b4u-story-copy"><h3>Keep the conversation moving.</h3><p>Give your team the context to respond with care and consistency.</p></div>
         </article>
       </div>

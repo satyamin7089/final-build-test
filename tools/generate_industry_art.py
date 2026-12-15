@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the 24 local, theme-coloured industry illustrations (stdlib only)."""
+"""Generate local industry illustrations; --raster also writes PNG/WebP (resvg-py + Pillow)."""
 from pathlib import Path
+import argparse
+import io
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build4u' / 'assets' / 'industries'
@@ -10,7 +12,7 @@ MOTIFS = {
     'manufacturing': '''
 <path d="M103 215V143l52 29v-29l52 29v-32l64 34v41z" fill="url(#panel)"/>
 <path d="M103 215l28 14h140l-0-14M271 215l27-14v-37l-27 10M131 229v-14m27 14v-14m28 14v-14m28 14v-14m28 14v-14"/>
-<path d="M122 190h13v12h-13zm28 0h13v12h-13zm28 0h13v12h-13zm28 0h13v12h-13zm28 0h13v12h-13z" fill="#0b253d"/>
+<path d="M122 190h13v12h-13zm28 0h13v12h-13zm28 0h13v12h-13zm28 0h13v12h-13zm28 0h13v12h-13z" fill="#d9edf7"/>
 <path d="M224 161v-65l18-8 17 8v74m-35-74 18 8 17-8m-17 8v65" fill="url(#panel)"/>
 <path d="M237 79c-12-15 14-22 3-35m11 34c-8-13 17-19 10-32" opacity=".65"/>
 <path d="M297 140v-20h18v-11h23v11h18v37m-59-17h59m-50 10h41m-32 8h23" opacity=".75"/>
@@ -50,7 +52,7 @@ MOTIFS = {
 <path d="M107 228h198m-183 10h66m12 0h33" opacity=".5"/>''',
     'education': '''
 <path d="M109 132l99-45 100 45-100 46z" fill="url(#panel)"/><path d="M143 150v44c34 28 93 28 129 0v-44m-111 9v29m21-20v31m25-27v31m24-34v30m22-42v32"/>
-<path d="M208 133l90 8v49m-6 0h12l5 19h-22z"/><circle cx="208" cy="133" r="4" fill="#73f1ff" stroke="none"/>
+<path d="M208 133l90 8v49m-6 0h12l5 19h-22z"/><circle cx="208" cy="133" r="4" fill="#087e9c" stroke="none"/>
 <path d="M105 215h44m-35 9h53m133-11h42m-28 10h43" opacity=".55"/>''',
     'healthcare': '''
 <path d="M190 83h36v41h41v36h-41v41h-36v-41h-41v-36h41z" fill="url(#panel)"/>
@@ -58,7 +60,7 @@ MOTIFS = {
 <path d="M124 152h25l13-19 17 43 18-55 19 62 13-31h19m21 0h37" fill="none"/>
 <circle cx="294" cy="152" r="43" opacity=".4"/><path d="M121 208l11 11m-11 0 11-11m163-95 10 10m-10 0 10-10" opacity=".6"/>''',
     'local-businesses': '''
-<path d="M251 140c0 41-43 83-43 83s-43-42-43-83a43 43 0 1 1 86 0Z" fill="url(#panel)"/><circle cx="208" cy="139" r="17"/><circle cx="208" cy="139" r="5" fill="#5ce8ff" stroke="none"/>
+<path d="M251 140c0 41-43 83-43 83s-43-42-43-83a43 43 0 1 1 86 0Z" fill="url(#panel)"/><circle cx="208" cy="139" r="17"/><circle cx="208" cy="139" r="5" fill="#087e9c" stroke="none"/>
 <path d="M125 199h-17v-30h32v30m-29-30 13-13 14 13m145 12h29v40h-49v-25m26 25v-18h11v18m-35-40 26-18 26 18" fill="url(#panel)"/>
 <path d="M115 214h40m108 13h48m-138 9h53m11 0h28" opacity=".55"/>''',
     'hospitality-hotels': '''
@@ -78,12 +80,12 @@ MOTIFS = {
     'automotive': '''
 <path d="M110 169l18-43a15 15 0 0 1 14-9h72a15 15 0 0 1 13 8l26 39 24 9a10 10 0 0 1 7 10v22H101v-27a10 10 0 0 1 9-9Z" fill="url(#panel)"/>
 <path d="M127 160l13-30h70a8 8 0 0 1 7 4l17 26zm-21 22h23m124 0h25m-88-8h18m-25 14h44m-69-25v23m-27-56h76"/>
-<circle cx="145" cy="203" r="20" fill="#0a182b"/><circle cx="145" cy="203" r="8"/><circle cx="249" cy="203" r="20" fill="#0a182b"/><circle cx="249" cy="203" r="8"/>
+<circle cx="145" cy="203" r="20" fill="#d9edf7"/><circle cx="145" cy="203" r="8"/><circle cx="249" cy="203" r="20" fill="#d9edf7"/><circle cx="249" cy="203" r="8"/>
 <path d="M93 219h204m-170 11h33m13 0h60" opacity=".5"/>''',
     'logistics-transportation': '''
 <path d="M105 121h98v83h-98zM203 150h43l35 35v19h-78z" fill="url(#panel)"/>
 <path d="M215 160h23l25 25h-48zm-89-23h56m-56 12h43m-43 12h29m-41 43h112m-91 0h2"/>
-<circle cx="140" cy="207" r="16" fill="#0a182b"/><circle cx="140" cy="207" r="6"/><circle cx="247" cy="207" r="16" fill="#0a182b"/><circle cx="247" cy="207" r="6"/>
+<circle cx="140" cy="207" r="16" fill="#d9edf7"/><circle cx="140" cy="207" r="6"/><circle cx="247" cy="207" r="16" fill="#d9edf7"/><circle cx="247" cy="207" r="6"/>
 <path d="M297 139h29m-17 12h31m-42 13h19m-13 14h30" opacity=".7"/><path d="M101 233h184m-151 10h60" opacity=".5"/>''',
     'construction-architecture': '''
 <path d="M165 216V98h61v118m-73 0h127m-105-91h41m-41 21h41m-41 21h41m-41 21h41m-41 21h41" fill="url(#panel)"/>
@@ -92,7 +94,7 @@ MOTIFS = {
 <path d="M128 216v-38h24v38m-13-38v-13m-7 13h15" opacity=".65"/>''',
     'finance-insurance': '''
 <path d="M126 124l82-39 82 39zm0 0h164m-143 12h13v69h-13zm53 0h13v69h-13zm53 0h13v69h-13zm-70 69h100m-112 10h124m-134 10h144" fill="url(#panel)"/>
-<circle cx="208" cy="113" r="5" fill="#73f1ff" stroke="none"/>
+<circle cx="208" cy="113" r="5" fill="#087e9c" stroke="none"/>
 <path d="M276 151v21c0 19 11 33 22 39 11-6 22-20 22-39v-21l-22-8z" fill="url(#panel)"/><path d="M286 176l8 8 15-16"/>
 <path d="M122 163h-13m13 11h-13m13 11h-13" opacity=".6"/>''',
     'legal-services': '''
@@ -129,30 +131,46 @@ MOTIFS = {
 
 
 def frame(motif, index):
-    tint = ('#25d8f5', '#69a6ff', '#35e2da')[index % 3]
+    tint = ('#087e9c', '#2866a8', '#087f78')[index % 3]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none">
 <defs>
-  <linearGradient id="bg" x1="30" y1="0" x2="450" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#10243d"/><stop offset=".58" stop-color="#0b172b"/><stop offset="1" stop-color="#070f1e"/></linearGradient>
-  <linearGradient id="panel" x1="130" y1="90" x2="295" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#173d58" stop-opacity=".94"/><stop offset=".55" stop-color="#102f49" stop-opacity=".87"/><stop offset="1" stop-color="#10203b" stop-opacity=".98"/></linearGradient>
-  <linearGradient id="stroke" x1="106" y1="82" x2="316" y2="224" gradientUnits="userSpaceOnUse"><stop stop-color="#83f2ff"/><stop offset=".48" stop-color="{tint}"/><stop offset="1" stop-color="#528cff"/></linearGradient>
-  <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(232 151) rotate(90) scale(144 178)" gradientUnits="userSpaceOnUse"><stop stop-color="{tint}" stop-opacity=".17"/><stop offset=".62" stop-color="{tint}" stop-opacity=".045"/><stop offset="1" stop-color="{tint}" stop-opacity="0"/></radialGradient>
-  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" stroke="#78bfff" stroke-opacity=".095" stroke-width=".65"/></pattern>
-  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="bg" x1="30" y1="0" x2="450" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#f2f9fd"/><stop offset=".58" stop-color="#e8f4fb"/><stop offset="1" stop-color="#deeff9"/></linearGradient>
+  <linearGradient id="panel" x1="130" y1="90" x2="295" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#d8eff9" stop-opacity=".94"/><stop offset=".55" stop-color="#c4e6f5" stop-opacity=".87"/><stop offset="1" stop-color="#b4dcef" stop-opacity=".98"/></linearGradient>
+  <linearGradient id="stroke" x1="106" y1="82" x2="316" y2="224" gradientUnits="userSpaceOnUse"><stop stop-color="#087e9c"/><stop offset=".48" stop-color="{tint}"/><stop offset="1" stop-color="#2866a8"/></linearGradient>
+  <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(232 151) rotate(90) scale(144 178)" gradientUnits="userSpaceOnUse"><stop stop-color="{tint}" stop-opacity=".15"/><stop offset=".62" stop-color="{tint}" stop-opacity=".04"/><stop offset="1" stop-color="{tint}" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" stroke="#6299b6" stroke-opacity=".15" stroke-width=".65"/></pattern>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.1" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <path fill="url(#bg)" d="M0 0h480v300H0z"/><path fill="url(#grid)" d="M0 0h480v300H0z"/><path fill="url(#halo)" d="M0 0h480v300H0z"/>
-<g stroke="#62caff" stroke-opacity=".21" stroke-width="1"><path d="M29 80V53h29m364 0h29v27M29 220v27h29m364 0h29v-27"/><path d="M71 218v13h25m277-158h26v23M87 89h18m251 136h22"/><circle cx="408" cy="75" r="2"/><circle cx="78" cy="226" r="2"/></g>
-<g stroke="#6fa7ff" stroke-opacity=".21" stroke-width="1"><ellipse cx="230" cy="241" rx="132" ry="22"/><path d="M89 242h282M114 229h232m-203 26h174" stroke-dasharray="3 7"/><path d="M83 147h23m261 9h25m-12-12v24"/></g>
-<g stroke="url(#stroke)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">{motif}</g>
-<g fill="#8befff"><circle cx="351" cy="89" r="2" opacity=".8"/><circle cx="107" cy="126" r="1.5" opacity=".65"/><circle cx="323" cy="224" r="1.5" opacity=".65"/></g>
+<g stroke="#4b8da9" stroke-opacity=".32" stroke-width="1"><path d="M29 80V53h29m364 0h29v27M29 220v27h29m364 0h29v-27"/><path d="M71 218v13h25m277-158h26v23M87 89h18m251 136h22"/><circle cx="408" cy="75" r="2"/><circle cx="78" cy="226" r="2"/></g>
+<g stroke="#4b8da9" stroke-opacity=".32" stroke-width="1"><ellipse cx="230" cy="241" rx="132" ry="22"/><path d="M89 242h282M114 229h232m-203 26h174" stroke-dasharray="3 7"/><path d="M83 147h23m261 9h25m-12-12v24"/></g>
+<g stroke="url(#stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">{motif}</g>
+<g fill="#087e9c"><circle cx="351" cy="89" r="2" opacity=".8"/><circle cx="107" cy="126" r="1.5" opacity=".65"/><circle cx="323" cy="224" r="1.5" opacity=".65"/></g>
 </svg>
 '''
 
 
+def rasterize(svg, slug):
+    import resvg_py
+    from PIL import Image
+
+    png = resvg_py.svg_to_bytes(svg_string=svg, width=640, height=400)
+    image = Image.open(io.BytesIO(png)).convert('RGB')
+    image.save(OUT / f'{slug}.png', format='PNG', optimize=True)
+    image.save(OUT / f'{slug}.webp', format='WEBP', quality=84, method=6)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--raster', action='store_true', help='also generate 640x400 PNG and WebP fallbacks (requires resvg-py and pillow)')
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     for index, (slug, motif) in enumerate(MOTIFS.items()):
-        (OUT / f'{slug}.svg').write_text(frame(motif, index), encoding='utf-8')
-    print(f'Generated {len(MOTIFS)} illustrations in {OUT}')
+        svg = frame(motif, index)
+        (OUT / f'{slug}.svg').write_text(svg, encoding='utf-8')
+        if args.raster:
+            rasterize(svg, slug)
+    print(f'Generated {len(MOTIFS)} illustrations in {OUT}' + (' (SVG, PNG and WebP)' if args.raster else ' (SVG)'))
 
 
 if __name__ == '__main__':

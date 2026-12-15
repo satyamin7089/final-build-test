@@ -4,7 +4,7 @@
  * Template Post Type: page
  *
  * Build4U page template for /pricing/. Header and footer are shared (header.php, footer.php).
- * Page styles: css/pages/pricing.css. Page script: js/pricing.js.
+ * Page styles: css/pages/pricing.css. Shared script: js/theme.js.
  *
  * @package Build4U
  */

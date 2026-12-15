@@ -21,7 +21,7 @@
   align-items: center;
   gap: 9px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 1.7px;
   text-transform: uppercase;
@@ -63,14 +63,14 @@
 }
 .eco-toggle-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .eco-toggle strong { font-size: 14px; font-weight: 800; letter-spacing: -0.1px; }
-.eco-toggle small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.eco-toggle small { font-size: 14px; color: var(--muted); font-weight: 500; }
 .eco-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: .55; flex: 0 0 auto; transition: opacity .25s, background .25s, box-shadow .25s; }
 .eco-toggle[aria-pressed="true"] .eco-dot { background: var(--accent); opacity: 1; box-shadow: 0 0 10px var(--accent); }
 
 .eco-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .eco-ghost {
   font: inherit;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--accent-text);
   padding: 9px 15px;
@@ -93,7 +93,7 @@
 .eco-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .eco-pill {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--accent-text);
   background: rgba(0, 210, 255, 0.1);
@@ -101,11 +101,11 @@
   border-radius: 999px;
   padding: 6px 11px;
 }
-.eco-arrow { color: var(--muted); font-size: 12px; }
+.eco-arrow { color: var(--muted); font-size: 14px; }
 .eco-handoffs { display: grid; gap: 8px; }
-.eco-handoff { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.6; color: var(--text-soft); }
+.eco-handoff { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
 .eco-handoff svg { color: var(--accent-text); flex: 0 0 auto; margin-top: 2px; }
-.eco-empty { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.eco-empty { font-size: 14px; color: var(--muted); line-height: 1.6; }
 .eco-cta { align-self: flex-start; }
 
 /* ---------- 2. Lead-flow demo ---------- */
@@ -117,9 +117,9 @@
   box-shadow: var(--shadow-card);
   transition: box-shadow .3s, transform .3s, background .3s;
 }
-.eco-step b { display: block; font-size: 13.5px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
-.eco-step span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
-.eco-step p { font-size: 12px; line-height: 1.55; color: var(--muted); }
+.eco-step b { display: block; font-size: 14px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+.eco-step span { font-family: var(--font-mono); font-size: 14px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+.eco-step p { font-size: 14px; line-height: 1.55; color: var(--muted); }
 .eco-step.is-on {
   background: rgba(0, 210, 255, 0.08);
   box-shadow: 0 0 0 1px rgba(0, 210, 255, 0.5), var(--glow);
@@ -152,12 +152,12 @@
   box-shadow: 0 0 0 1px var(--line);
   border-radius: 18px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.85;
   color: var(--muted);
   min-height: 132px;
 }
-.eco-console-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; }
+.eco-console-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 14px; letter-spacing: 1.1px; text-transform: uppercase; }
 .eco-console-head .eco-state { color: var(--accent-text); }
 .eco-console p { margin: 0; }
 .eco-console p.is-new { color: var(--text-soft); }
@@ -166,7 +166,7 @@
 .eco-switch { display: inline-flex; gap: 6px; padding: 5px; margin: 0 auto; background: var(--surface); box-shadow: 0 0 0 1px var(--line); border-radius: 999px; }
 .eco-switch button {
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--muted);
   padding: 10px 18px;
@@ -181,16 +181,16 @@
 .eco-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .eco-compare[hidden] { display: none; }
 .eco-item { padding: 22px 20px; background: var(--surface); border-radius: 18px; box-shadow: var(--shadow-card); }
-.eco-item em { display: block; font-family: var(--font-mono); font-style: normal; font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--bad); margin-bottom: 8px; }
+.eco-item em { display: block; font-family: var(--font-mono); font-style: normal; font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--bad); margin-bottom: 8px; }
 .eco-compare.is-good .eco-item em { color: var(--accent-text); }
 .eco-item h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.2px; }
-.eco-item p { font-size: 13px; line-height: 1.65; color: var(--muted); }
+.eco-item p { font-size: 14px; line-height: 1.65; color: var(--muted); }
 
 /* ---------- 4. Estimator ---------- */
 .eco-estimate { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 30px; align-items: start; }
 .eco-field { display: grid; gap: 10px; margin-top: 20px; }
-.eco-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--text-soft); }
-.eco-field-head b { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-text); }
+.eco-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--text-soft); }
+.eco-field-head b { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--accent-text); }
 .eco-field input[type="range"] {
   width: 100%;
   height: 22px;
@@ -202,16 +202,16 @@
 .eco-out-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .eco-bar { height: 10px; border-radius: 999px; background: var(--track); overflow: hidden; }
 .eco-bar i { display: block; height: 100%; width: 20%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), rgba(0, 210, 255, .4)); transition: width .4s var(--ease); }
-.eco-bar-note { font-size: 12px; color: var(--muted); margin-top: -4px; }
+.eco-bar-note { font-size: 14px; color: var(--muted); margin-top: -4px; }
 .eco-out-main { display: grid; gap: 5px; padding-top: 2px; }
 .eco-out-big { font-size: clamp(30px, 4vw, 42px); }
-.eco-out-sub { font-size: 13px; color: var(--muted); }
-.eco-callout { padding: 12px 15px; border-radius: 12px; border-left: 3px solid rgba(0, 210, 255, 0.5); background: rgba(0, 210, 255, 0.08); font-size: 13px; line-height: 1.6; color: var(--text-soft); }
+.eco-out-sub { font-size: 14px; color: var(--muted); }
+.eco-callout { padding: 12px 15px; border-radius: 12px; border-left: 3px solid rgba(0, 210, 255, 0.5); background: rgba(0, 210, 255, 0.08); font-size: 14px; line-height: 1.6; color: var(--text-soft); }
 .eco-callout b { color: var(--text); font-weight: 800; }
-.eco-out-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+.eco-out-label { font-family: var(--font-mono); font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
 .eco-out-value { font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; letter-spacing: -1px; color: var(--text); line-height: 1.1; }
-.eco-out-value small { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
-.eco-fine { margin-top: 16px; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+.eco-out-value small { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.eco-fine { margin-top: 16px; font-size: 14px; line-height: 1.65; color: var(--muted); }
 
 @media (max-width: 1100px) {
   .eco-build, .eco-estimate { grid-template-columns: 1fr; }

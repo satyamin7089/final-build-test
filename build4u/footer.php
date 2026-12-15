@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Printed compact (no line breaks between tags), as the header is. See header.php.
+// Keep template indentation out of the rendered footer.
 ob_start();
 ?>
 <?php if ( build4u_current_page() ) : ?>
@@ -35,24 +35,24 @@ ob_start();
         </ul>
       </div>
       <nav aria-label="Services (footer)">
-        <h2 class="footer-h">
+        <h3 class="footer-h">
           Services
-        </h2>
+        </h3>
         <?php build4u_render_footer_menu( 'footer-services' ); ?></nav>
       <nav aria-label="Company (footer)">
-        <h2 class="footer-h">
+        <h3 class="footer-h">
           Company
-        </h2>
+        </h3>
         <?php build4u_render_footer_menu( 'footer-company' ); ?></nav>
       <nav aria-label="Resources (footer)">
-        <h2 class="footer-h">
+        <h3 class="footer-h">
           Resources
-        </h2>
+        </h3>
         <?php build4u_render_footer_menu( 'footer-resources' ); ?></nav>
       <div class="footer-news">
-        <h2 class="footer-h">
+        <h3 class="footer-h">
           Newsletter
-        </h2>
+        </h3>
         <p class="footer-about">
           Practical notes on CRM, websites, search behaviour and automation.
         </p>

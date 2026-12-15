@@ -161,8 +161,7 @@ function build4u_menu_tree( $location ) {
 }
 
 /**
- * Inline SVG for a service icon. Matches the icon markup React renders, so the
- * prerendered header hydrates without a mismatch.
+ * Inline SVG for navigation and service icons.
  *
  * @param string $name  Icon name: users, globe, search, message, share, send, target, arrow, check, clock.
  * @param int    $size  Width and height in pixels.
@@ -183,6 +182,11 @@ function build4u_icon_svg( $name, $size = 20, $class = '' ) {
 		'target'  => '<circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>',
 		'check'   => '<path d="M20 6 9 17l-5-5"></path>',
 		'clock'   => '<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>',
+		'file'    => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h6"></path>',
+		'tag'     => '<path d="M20 13 11 22 2 13V3h10l8 8a2 2 0 0 1 0 2Z"></path><circle cx="7" cy="8" r="1"></circle>',
+		'play'    => '<circle cx="12" cy="12" r="10"></circle><path d="m10 8 6 4-6 4z"></path>',
+		'info'    => '<circle cx="12" cy="12" r="10"></circle><path d="M12 11v6M12 7h.01"></path>',
+		'mail'    => '<rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path>',
 		'chevron' => '<path d="m6 9 6 6 6-6"></path>',
 		'arrow'   => '<path d="M5 12h14M13 6l6 6-6 6"></path>',
 	);
@@ -252,7 +256,7 @@ function build4u_render_desktop_nav() {
 			echo '<div class="mega-side">';
 			echo '<span class="mega-eyebrow">Not sure where to start?</span>';
 			echo '<p class="mega-note">Get a free CRM and website assessment. We review your forms, leads and search visibility, then tell you what to fix first.</p>';
-			echo '<a href="/contact/" class="mega-cta">Book a free consultation' . build4u_icon_svg( 'arrow', 14 ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<a href="' . esc_url( home_url( '/contact/' ) ) . '" class="mega-cta">Book a free consultation' . build4u_icon_svg( 'arrow', 14 ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<ul class="mega-points"><li>Our own plugins, no bloat</li><li>Forms connect to your CRM</li><li>SEO built on research</li></ul>';
 			echo '</div></div></div>';
 		} else {
@@ -266,8 +270,23 @@ function build4u_render_desktop_nav() {
 }
 
 /**
- * Mobile drawer links. Services is a label with its services under it; the other
- * top-level items are listed under "Explore". Printed inside <nav class="drawer-nav">.
+ * A simple icon for a non-service drawer link.
+ *
+ * @param string $url Link URL.
+ * @return string
+ */
+function build4u_drawer_icon( $url ) {
+	$map = array( 'solutions' => 'target', 'case-studies' => 'check', 'pricing' => 'tag', 'resources' => 'file', 'about' => 'info', 'contact' => 'mail', 'live-demo' => 'play' );
+	foreach ( $map as $slug => $icon ) {
+		if ( false !== strpos( $url, '/' . $slug ) ) {
+			return $icon;
+		}
+	}
+	return 'arrow';
+}
+
+/**
+ * Mobile drawer links: explicit grid cells keep all titles and descriptions aligned.
  */
 function build4u_render_drawer_nav() {
 	$explore = false;
@@ -275,22 +294,36 @@ function build4u_render_drawer_nav() {
 		if ( ! empty( $item['children'] ) ) {
 			printf( '<span class="drawer-label">%s</span>', esc_html( $item['title'] ) );
 			foreach ( $item['children'] as $child ) {
+				$desc = trim( $child['desc'] );
 				printf(
-					'<a href="%1$s" class="drawer-sub">%2$s<!-- --> %3$s</a>',
+					'<a href="%1$s" class="drawer-sub"><span class="drawer-link-icon" aria-hidden="true">%2$s</span><span class="drawer-link-copy"><strong>%3$s</strong>%4$s</span><span class="drawer-link-arrow" aria-hidden="true">%5$s</span></a>',
 					esc_url( $child['url'] ),
+					build4u_icon_svg( build4u_service_icon( $child['url'] ), 22 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					esc_html( $child['title'] ),
-					'' === trim( $child['desc'] ) ? '' : '<small>' . esc_html( $child['desc'] ) . '</small>'
+					'' === $desc ? '' : '<small>' . esc_html( $desc ) . '</small>',
+					build4u_icon_svg( 'chevron', 15 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				);
 			}
 			continue;
 		}
 		if ( ! $explore ) {
-			echo '<span class="drawer-label">Explore</span>';
+			echo '<span class="drawer-label">Quick links</span>';
 			$explore = true;
 		}
-		printf( '<a href="%1$s">%2$s</a>', esc_url( $item['url'] ), esc_html( $item['title'] ) );
+		printf(
+			'<a href="%1$s" class="drawer-link"><span class="drawer-link-icon" aria-hidden="true">%2$s</span><span class="drawer-link-copy"><strong>%3$s</strong></span><span class="drawer-link-arrow" aria-hidden="true">%4$s</span></a>',
+			esc_url( $item['url'] ),
+			build4u_icon_svg( build4u_drawer_icon( $item['url'] ), 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			esc_html( $item['title'] ),
+			build4u_icon_svg( 'chevron', 15 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		);
 	}
-	echo '<a href="/#live-demo">Live demo</a>';
+	printf(
+		'<a href="%1$s" class="drawer-link"><span class="drawer-link-icon" aria-hidden="true">%2$s</span><span class="drawer-link-copy"><strong>Live demo</strong></span><span class="drawer-link-arrow" aria-hidden="true">%3$s</span></a>',
+		esc_url( home_url( '/#live-demo' ) ),
+		build4u_icon_svg( 'play', 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		build4u_icon_svg( 'chevron', 15 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	);
 }
 
 /**
