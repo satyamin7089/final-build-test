@@ -13,3 +13,4 @@ These optimized WebP copies are bundled with the theme so the homepage image car
 | `development.webp` | [Unsplash – Developer typing code on a laptop screen](https://unsplash.com/photos/developer-typing-code-on-a-laptop-screen-xaWYIbNIOdw) |
 | `payments.webp` | [Unsplash – Paying with a credit card at a point of sale](https://unsplash.com/photos/paying-with-a-credit-card-at-a-point-of-sale-QtEAb0t14a8) |
 | `business-team.webp` | [Unsplash – Diverse team collaborates around a table in office](https://unsplash.com/photos/diverse-team-collaborates-around-a-table-in-office-fm4B1xWEIsU) |
+| `brand-workshop.webp` | [Unsplash – Team brainstorming with colorful sticky notes on glass](https://unsplash.com/photos/team-brainstorming-with-colorful-sticky-notes-on-glass-euNzbqwIIUI) |

@@ -69,15 +69,12 @@ ob_start();
   </div>
 </footer>
 <?php endif; ?>
-<nav class="mobile-bar is-visible" aria-label="Quick actions">
+<nav class="mobile-bar" aria-label="Quick actions" aria-hidden="true" inert>
   <a class="bar-item" href="<?php echo esc_url( home_url( '/services/' ) ); ?>" aria-label="Services" title="Services" data-bar-page="services">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="bar-label">Services</span>
   </a>
   <a class="bar-item" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" aria-label="Enquiry" title="Enquiry" data-bar-page="contact">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.75h8l4 4V20a1.25 1.25 0 0 1-1.25 1.25h-10.5A1.25 1.25 0 0 1 5 20V5a1.25 1.25 0 0 1 1-1.25Z"/><path d="M14 4v4h4M8 12h7M8 16h7"/></svg><span class="bar-label">Enquiry</span>
-  </a>
-  <a class="bar-item" href="tel:+917007607191" aria-label="Phone" title="Phone">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5 10 3l2 5-2.25 1.5a15 15 0 0 0 4.75 4.75L16 12l5 2-.5 3c-.25 1.5-1.5 2.5-3 2.5C10.6 19.5 4.5 13.4 4.5 6.5c0-1.5 1-2.75 2.5-3Z"/></svg><span class="bar-label">Phone</span>
   </a>
   <a class="bar-item bar-whatsapp" aria-label="WhatsApp" title="WhatsApp" href="https://wa.me/917007607191?text=Hello%2C%20I%27d%20like%20to%20discuss%20digital%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer">
     <?php echo build4u_whatsapp_icon( 21 ); ?><span class="bar-label">WhatsApp</span>
@@ -109,7 +106,7 @@ ob_start();
       <div class="field">
         <label for="cservice">Primary objective</label><select id="cservice"><option selected="">Not sure yet</option><option>CRM4U – CRM Solution &amp; Integration</option><option>Website4U – Website Development</option><option>SEO4U – Search Engine Optimisation</option><option>WhatsApp4U – WhatsApp Business API</option><option>SMO4U – Social Media Optimisation</option><option>Marketing4U – Email Marketing</option></select>
       </div>
-      <button type="submit" class="btn btn-primary btn-block">Start live WhatsApp chat <?php echo build4u_whatsapp_icon( 16 ); ?></button>
+      <button type="submit" class="btn btn-primary btn-block btn-whatsapp">Start live WhatsApp chat <?php echo build4u_whatsapp_icon( 16 ); ?></button>
     </form>
   </div>
 </div>

@@ -88,7 +88,7 @@ ob_start();
     </div>
     <nav class="drawer-nav" aria-label="Mobile navigation">
       <?php build4u_render_drawer_nav(); ?></nav>
-    <a class="btn btn-primary btn-block" href="https://wa.me/917007607191?text=Hello%2C%20I&#x27;d%20like%20to%20discuss%20digital%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <?php echo build4u_whatsapp_icon( 16 ); ?></a>
+    <a class="btn btn-primary btn-block btn-whatsapp" href="https://wa.me/917007607191?text=Hello%2C%20I&#x27;d%20like%20to%20discuss%20digital%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <?php echo build4u_whatsapp_icon( 16 ); ?></a>
   </aside>
 <?php
 echo build4u_compact( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
