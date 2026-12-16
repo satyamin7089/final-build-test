@@ -1684,3 +1684,47 @@ a.b4u-service-card:focus-visible .b4u-service-action svg { transform: translateX
 .rd .hero-banner-art img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .rd .hero-banner-art { top: 80px; right: -82px; width: 245px; opacity: .11; } }
 @media (prefers-reduced-motion: reduce) { .rd .hero-banner-art { opacity: .13; } }
+
+/* Homepage trust: logo-led partners and certifications, followed by six editable team profiles. */
+html.rd main > .b4u-trust-section { position: relative; isolation: isolate; overflow: hidden; padding: clamp(64px, 7vw, 94px) 0; scroll-margin-top: 100px; }
+html.rd main > #partners.b4u-trust-section { background: #f8fbff; }
+html.rd main > #certifications.b4u-trust-section { background: linear-gradient(135deg, #edf7fc 0%, #f7fbff 100%); }
+html.rd main > #team.b4u-trust-section { background: #fff; }
+.b4u-trust-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
+.b4u-trust-heading > div { min-width: 0; }
+.b4u-trust-kicker { display: inline-flex; align-items: center; gap: 8px; color: #00708f; font-size: 14px; font-weight: 750; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; }
+.b4u-trust-kicker i { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #00a9d8; box-shadow: 0 0 0 4px rgba(0, 169, 216, .12); }
+html.rd main .b4u-trust-heading .h2 { margin: 10px 0 10px; color: #14283e; font-size: clamp(32px, 3.3vw, 42px) !important; line-height: 1.12; letter-spacing: -.035em; }
+.b4u-trust-heading .h2 em { color: #00708f; font-family: var(--font-serif); font-weight: 400; }
+html.rd main .b4u-trust-heading p { max-width: 620px; margin: 0; color: #52677d; font-size: 16px; line-height: 1.65; }
+.b4u-trust-count { display: flex; align-items: center; gap: 11px; flex: 0 0 auto; padding-bottom: 3px; color: #00708f; }
+.b4u-trust-count b { color: #14283e; font-size: 34px; font-weight: 750; line-height: 1; letter-spacing: -.05em; }
+.b4u-trust-count > span { font-size: 11px; font-weight: 750; line-height: 1.35; letter-spacing: .12em; }
+.b4u-logo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.b4u-logo-card { position: relative; display: grid; grid-template-rows: 62px auto; align-items: center; justify-items: center; min-width: 0; min-height: 126px; padding: 17px 12px 16px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px -18px rgba(15, 42, 66, .32); }
+.b4u-certifications .b4u-logo-card { background: rgba(255, 255, 255, .96); }
+.b4u-logo-frame { display: grid; place-items: center; width: 100%; height: 62px; }
+.b4u-logo-frame img { display: block; width: min(128px, 100%); height: auto; object-fit: contain; }
+html.rd main .b4u-logo-card h3 { margin: 8px 0 0; color: #17395f; font-size: 15px !important; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; text-align: center; }
+.b4u-logo-index { position: absolute; top: 10px; right: 12px; color: #7c95ab; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: .08em; }
+html.rd main .b4u-trust-note { margin: 18px 0 0; color: #60758a; font-size: 13px; line-height: 1.5; }
+.b4u-team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.b4u-team-grid > li { min-width: 0; }
+.b4u-team-card { display: flex; flex-direction: column; min-width: 0; height: 100%; overflow: hidden; border: 0; border-radius: 22px; background: #fff; box-shadow: 0 12px 30px -20px rgba(15, 42, 66, .32); transition: transform .22s ease, box-shadow .22s ease; }
+.b4u-team-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -20px rgba(15, 42, 66, .38); }
+.b4u-team-photo { position: relative; aspect-ratio: 1; overflow: hidden; background: #e6f0f6; }
+.b4u-team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.88); }
+.b4u-team-number { position: absolute; top: 14px; left: 14px; padding: 5px 9px; border-radius: 999px; color: #fff; background: rgba(11, 38, 61, .74); font-size: 12px; font-weight: 750; line-height: 1; letter-spacing: .08em; }
+.b4u-team-copy { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; min-width: 0; padding: 20px; }
+html.rd main .b4u-team-copy h3 { margin: 0 0 5px; color: #14283e; font-size: 20px !important; font-weight: 750; line-height: 1.25; letter-spacing: -.02em; }
+html.rd main .b4u-team-copy p { min-height: 21px; margin: 0 0 16px; color: #52677d; font-size: 14px; line-height: 1.5; }
+.b4u-team-socials { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; }
+.b4u-team-socials a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 11px; border-radius: 999px; color: #00708f; background: #edf7fb; font-size: 13px; font-weight: 750; line-height: 1; transition: transform .2s ease, color .2s ease, background .2s ease; }
+.b4u-team-socials a svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.b4u-team-socials a:hover, .b4u-team-socials a:focus-visible { color: #fff; background: #00708f; transform: translateY(-2px); }
+.b4u-team-socials a:focus-visible { outline: 2px solid #00708f; outline-offset: 3px; }
+.b4u-team-email { display: block; margin-top: 9px; color: #60758a; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .b4u-logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .b4u-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { html.rd main > .b4u-trust-section { padding: 60px 0; } .b4u-trust-heading { margin-bottom: 26px; } .b4u-trust-count { display: none; } .b4u-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .b4u-logo-card { min-height: 116px; padding: 15px 10px 13px; } .b4u-logo-frame { height: 55px; } .b4u-logo-frame img { width: min(118px, 100%); } .b4u-team-grid { grid-template-columns: 1fr; gap: 18px; } .b4u-team-copy { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { .b4u-team-card, .b4u-team-socials a { transition: none; } .b4u-team-card:hover, .b4u-team-socials a:hover, .b4u-team-socials a:focus-visible { transform: none; } }

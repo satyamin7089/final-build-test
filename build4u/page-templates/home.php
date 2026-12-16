@@ -1283,6 +1283,8 @@ ob_start();
     </div>
   </section>
 
+  <?php get_template_part( 'template-parts/home-trust' ); ?>
+
   <section id="home-project-cta" class="section b4u-addition b4u-final-cta" aria-labelledby="home-project-cta-title">
     <div class="container">
       <div class="b4u-final-panel">

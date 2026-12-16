@@ -32,6 +32,7 @@ Native WordPress theme for Build4U. The site’s PHP templates contain the page 
 ## Edit content and design
 
 - `page-templates/<key>.php`: page content, sections and links. Text is in these PHP files rather than the WordPress editor. **Edit This Page Template** is also available in the admin bar for an administrator with file-edit access. The homepage’s `home-human-side` section sits directly below the digital-home split and uses a left photo/right copy layout on desktop.
+- `template-parts/home-trust.php`: editable homepage partner/certification labels and six sample team profiles. Replace the placeholder names, LinkedIn URLs and logo marks with approved details before publication; email links currently use the existing Build4U support inbox. The team portraits are illustrative crops from the bundled stock photos in `assets/photos/`.
 - `header.php` / `footer.php`: shared navigation shell, contact details, WhatsApp, three-action dock and enquiry modal. The dock appears after 100px of downward scrolling, hides on upward scrolling, and reappears when scrolling down again; it is centred on desktop and full-width at the bottom on mobile.
 - `inc/menus.php`: built-in navigation and footer links, plus the WordPress menu locations described below.
 - `inc/industries.php`: the 24 industry names, descriptions and categories. The same gallery appears on Home, Services, six service detail pages and Solutions. Industry links carry a sector (and service on detail pages) to the Contact enquiry form.
