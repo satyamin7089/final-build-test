@@ -311,14 +311,11 @@ ob_start();
             <p>We refine templates and flows from real conversation data.</p></div></div></div></div></section>
   <section id="live-demo" class="section featured-demo">
     <div class="demo-glow" aria-hidden="true"></div>
-    <div class="container">
-      <div class="section-head b4u-section-intro">
+    <div class="container split demo-split">
+      <div class="reveal in" style="transition-delay: 0ms;">
         <span class="eyebrow">02 · Live demonstration</span>
         <h2 class="h2">Test how our WhatsApp bot converts incoming leads</h2>
         <p class="lead">Three quick questions qualify a lead and book a consultation in seconds. Try it below: tap an option to start the conversation.</p>
-      </div>
-      <div class="split demo-split">
-      <div class="reveal in" style="transition-delay: 0ms;">
         <ul class="demo-points">
           <li>
             <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -354,16 +351,13 @@ ob_start();
               <button type="button" class="restart">Restart</button></div></div></div>
         <p class="demo-hint">
           <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="m6 9 6 6 6-6"></path></svg> Tap an option to try it</p></div></div></div></section>
+            <path d="m6 9 6 6 6-6"></path></svg> Tap an option to try it</p></div></div></section>
   <section id="faq" class="section">
-    <div class="container">
-      <div class="section-head b4u-section-intro">
+    <div class="container faq-split">
+      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
         <span class="eyebrow">Frequently asked questions</span>
         <h2>WhatsApp4U FAQs</h2>
         <p>Answers about scope, timelines and how we work with you.</p>
-      </div>
-      <div class="faq-split">
-      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
         <div class="faq-contact">
           <h3 class="h3">Still need help? Contact us</h3>
           <ul>
@@ -452,7 +446,7 @@ ob_start();
                 <i></i>
                 <i></i></span></button>
             <div class="faq-a">
-              <div>Meta charges per conversation category, billed by Meta. Setup, automation and management are quoted separately, so you always see which part is which.</div></div></div></div></div></div></div></section>
+              <div>Meta charges per conversation category, billed by Meta. Setup, automation and management are quoted separately, so you always see which part is which.</div></div></div></div></div></div></section>
   <section class="section">
     <div class="container">
       <div class="reveal in section-head" style="transition-delay: 0ms;">

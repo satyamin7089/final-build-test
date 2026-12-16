@@ -82,7 +82,7 @@ function build4u_render_industries( $context = 'home' ) {
 	<section id="industries" class="section b4u-industries" aria-labelledby="industries-title" data-industries>
 		<div class="container">
 			<div class="industry-heading">
-				<div class="industry-heading-copy">
+				<div>
 					<span class="eyebrow"><span class="industry-eyebrow-dot" aria-hidden="true"></span> Built around your business</span>
 					<h2 class="h2" id="industries-title">Industries we <em>serve.</em></h2>
 					<p><?php echo esc_html( $intro ); ?></p>
