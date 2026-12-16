@@ -809,11 +809,14 @@ ob_start();
           <span>Common questions answered</span></div></div></div></section>
   <section id="live-demo" class="section featured-demo">
     <div class="demo-glow" aria-hidden="true"></div>
-    <div class="container split demo-split">
-      <div class="reveal in" style="transition-delay: 0ms;">
+    <div class="container">
+      <div class="section-head b4u-section-intro">
         <span class="eyebrow">02 · Live demonstration</span>
         <h2 class="h2">Test how our WhatsApp bot converts incoming leads</h2>
         <p class="lead">Three quick questions qualify a lead and book a consultation in seconds. Try it below: tap an option to start the conversation.</p>
+      </div>
+      <div class="split demo-split">
+      <div class="reveal in" style="transition-delay: 0ms;">
         <ul class="demo-points">
           <li>
             <svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -849,7 +852,7 @@ ob_start();
               <button type="button" class="restart">Restart</button></div></div></div>
         <p class="demo-hint">
           <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="m6 9 6 6 6-6"></path></svg> Tap an option to try it</p></div></div></section>
+            <path d="m6 9 6 6 6-6"></path></svg> Tap an option to try it</p></div></div></div></section>
   <section id="solutions" class="section">
     <div class="container">
       <div class="reveal in section-head" style="transition-delay: 0ms;">
@@ -1121,11 +1124,14 @@ ob_start();
     </div>
   </section>
   <section id="home-image-split" class="section b4u-addition b4u-image-split" aria-labelledby="home-image-split-title">
-    <div class="container b4u-image-split-grid">
-      <div class="b4u-image-split-copy">
+    <div class="container">
+      <div class="section-head b4u-section-intro">
         <span class="eyebrow">Made for your customers</span>
         <h2 class="h2" id="home-image-split-title">A digital home that feels like your business.</h2>
         <p>Your website is often the first conversation someone has with your brand. Give them a clear welcome, an easy next step and a consistent experience on every screen.</p>
+      </div>
+      <div class="b4u-image-split-grid">
+        <div class="b4u-image-split-copy">
         <ul class="b4u-image-points">
           <li><span aria-hidden="true">01</span><strong>Brand-led design</strong></li>
           <li><span aria-hidden="true">02</span><strong>Thoughtful mobile layouts</strong></li>
@@ -1140,22 +1146,27 @@ ob_start();
         <figcaption>A more considered digital experience</figcaption>
         <div class="b4u-image-float" aria-hidden="true"><span>YOUR BRAND</span><strong>One clear next step.</strong><i></i></div>
       </figure>
+      </div>
     </div>
   </section>
 
   <section id="home-human-side" class="section alt b4u-addition b4u-human-side" aria-labelledby="home-human-title">
-    <div class="container b4u-human-grid">
+    <div class="container">
+      <div class="section-head b4u-section-intro">
+        <span class="eyebrow"><i aria-hidden="true"></i> More than a website</span>
+        <h2 class="h2" id="home-human-title">Good things happen when we <em>build together.</em></h2>
+        <p>You know your business. We know how to bring it online. We listen, ask better questions and build alongside you, so what we make feels unmistakably yours.</p>
+      </div>
+      <div class="b4u-human-grid">
       <figure class="b4u-human-figure">
         <div class="b4u-human-photo"><img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/photos/brand-workshop.webp' ) ); ?>" alt="A creative team sharing ideas with colourful sticky notes in a bright office" width="1100" height="760" loading="lazy" decoding="async"></div>
         <figcaption class="b4u-human-caption"><span aria-hidden="true">✳</span><span><strong>Built with you.</strong><small>Not just for you.</small></span></figcaption>
         <span class="b4u-human-photo-label" aria-hidden="true">01 / THE HUMAN SIDE</span>
       </figure>
       <div class="b4u-human-copy">
-        <span class="eyebrow"><i aria-hidden="true"></i> More than a website</span>
-        <h2 class="h2" id="home-human-title">Good things happen when we <em>build together.</em></h2>
-        <p>You know your business. We know how to bring it online. We listen, ask better questions and build alongside you, so what we make feels unmistakably yours.</p>
         <div class="b4u-human-note"><span aria-hidden="true"></span><p><strong>Real people. Clear conversations.</strong><span>No jargon. No disappearing acts.</span></p></div>
         <a class="b4u-text-link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Tell us what you’re building <span aria-hidden="true">↗</span></a>
+      </div>
       </div>
     </div>
   </section>
@@ -1187,11 +1198,14 @@ ob_start();
 
 
   <section id="home-lead-journey" class="section b4u-addition b4u-journey" aria-labelledby="home-lead-journey-title">
-    <div class="container b4u-journey-layout">
-      <div class="b4u-journey-copy">
+    <div class="container">
+      <div class="section-head b4u-section-intro">
         <span class="eyebrow">One connected journey</span>
         <h2 class="h2" id="home-lead-journey-title">From first click to a real conversation.</h2>
         <p class="b4u-journey-lead">A useful website should do more than look polished. It should make it easy to enquire, keep the context, and help your team know what to do next.</p>
+      </div>
+      <div class="b4u-journey-layout">
+        <div class="b4u-journey-copy">
         <ul class="b4u-journey-points">
           <li><span aria-hidden="true">01</span><div><strong>Make the next step clear</strong><small>Focused pages and forms that feel part of your brand.</small></div></li>
           <li><span aria-hidden="true">02</span><div><strong>Keep the enquiry in context</strong><small>Connect the conversation to the tools your team uses.</small></div></li>
@@ -1210,6 +1224,7 @@ ob_start();
           <div class="b4u-journey-node"><span class="b4u-journey-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4M4 13h4v6H6a2 2 0 0 1-2-2zM12 20h2"/></svg></span><strong>Your team</strong><small>A timely follow-up</small></div>
         </div>
         <div class="b4u-journey-foot"><span class="b4u-journey-check" aria-hidden="true">✓</span><p><strong>One thoughtful system</strong><small>Each connection is scoped to your needs.</small></p><span class="b4u-journey-pulse" aria-hidden="true"></span></div>
+      </div>
       </div>
     </div>
   </section>
@@ -1233,11 +1248,13 @@ ob_start();
 
   <section id="home-integrations" class="section b4u-addition b4u-integrations" aria-labelledby="home-integrations-title">
     <div class="container">
+      <div class="section-head b4u-section-intro">
+        <span class="eyebrow">Your ecosystem</span>
+        <h2 class="h2" id="home-integrations-title">Make your tools work together.</h2>
+        <p>Keep the systems that suit your business. We map the workflow first, then scope only the connections that are useful.</p>
+      </div>
       <div class="b4u-integration-panel">
         <div class="b4u-integration-copy">
-          <span class="eyebrow">Your ecosystem</span>
-          <h2 class="h2" id="home-integrations-title">Make your tools work together.</h2>
-          <p>Keep the systems that suit your business. We map the workflow first, then scope only the connections that are useful.</p>
           <a class="b4u-text-link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Discuss your current setup <span aria-hidden="true">→</span></a>
         </div>
         <div class="b4u-integration-list" aria-label="Common integration categories">
@@ -1252,7 +1269,13 @@ ob_start();
   </section>
 
   <section id="home-case-studies" class="section alt b4u-addition b4u-case-studies" aria-labelledby="home-case-studies-title">
-    <div class="container b4u-proof-layout">
+    <div class="container">
+      <div class="section-head b4u-section-intro">
+        <span class="eyebrow">Proof, with permission</span>
+        <h2 class="h2" id="home-case-studies-title">Good work deserves honest evidence.</h2>
+        <p>We publish case studies only after the client approves the story and the results have been verified. No inflated numbers, no anonymous claims presented as proof.</p>
+      </div>
+      <div class="b4u-proof-layout">
       <div class="b4u-proof-visual" aria-hidden="true">
         <div class="b4u-proof-label"><span></span> HOW WE DOCUMENT THE WORK</div>
         <div class="b4u-proof-route"><div><small>01 / UNDERSTAND</small><strong>The challenge</strong><i></i></div><span></span><div><small>02 / BUILD</small><strong>The approach</strong><i></i></div><span></span><div><small>03 / REVIEW</small><strong>Verified outcomes</strong><i></i></div></div>
@@ -1260,22 +1283,22 @@ ob_start();
         <div class="b4u-proof-caption">A case study framework — not a client result.</div>
       </div>
       <div class="b4u-proof-copy">
-        <span class="eyebrow">Proof, with permission</span>
-        <h2 class="h2" id="home-case-studies-title">Good work deserves honest evidence.</h2>
-        <p>We publish case studies only after the client approves the story and the results have been verified. No inflated numbers, no anonymous claims presented as proof.</p>
         <a class="b4u-proof-link" href="<?php echo esc_url( home_url( '/case-studies/' ) ); ?>">Explore case studies <span aria-hidden="true">↗</span></a>
+      </div>
       </div>
     </div>
   </section>
 
   <section id="home-client-voice" class="section b4u-addition b4u-client-voice" aria-labelledby="home-client-voice-title">
     <div class="container">
+      <div class="section-head b4u-section-intro">
+        <span class="eyebrow">Client voices</span>
+        <h2 class="h2" id="home-client-voice-title">Real words. Shared with permission.</h2>
+        <p>We will add a client testimonial here when the client has approved the exact words and how their name is shown. Until then, this space stays honest.</p>
+      </div>
       <div class="b4u-voice-card">
         <div class="b4u-voice-mark" aria-hidden="true">“</div>
         <div class="b4u-voice-copy">
-          <span class="eyebrow">Client voices</span>
-          <h2 class="h2" id="home-client-voice-title">Real words. Shared with permission.</h2>
-          <p>We will add a client testimonial here when the client has approved the exact words and how their name is shown. Until then, this space stays honest.</p>
           <a class="b4u-text-link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Talk with our team about your project <span aria-hidden="true">→</span></a>
         </div>
         <div class="b4u-voice-seal" aria-label="Testimonials are shared only after client approval"><span>THE BUILD4U PROMISE</span><strong>Client first.</strong><small>Always with approval.</small><i aria-hidden="true">✳</i></div>
@@ -1287,12 +1310,14 @@ ob_start();
 
   <section id="home-project-cta" class="section b4u-addition b4u-final-cta" aria-labelledby="home-project-cta-title">
     <div class="container">
+      <div class="section-head b4u-section-intro">
+        <span class="eyebrow">Make the next step count</span>
+        <h2 class="h2" id="home-project-cta-title">Let’s make your digital journey feel connected.</h2>
+        <p>Tell us what is working, what feels stuck, and where you want your business to go next.</p>
+      </div>
       <div class="b4u-final-panel">
         <div class="b4u-final-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
         <div class="b4u-final-copy">
-          <span class="eyebrow">Make the next step count</span>
-          <h2 class="h2" id="home-project-cta-title">Let’s make your digital journey feel connected.</h2>
-          <p>Tell us what is working, what feels stuck, and where you want your business to go next.</p>
           <a class="b4u-final-link" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Start a conversation <span aria-hidden="true">→</span></a>
         </div>
         <div class="b4u-final-aside"><span>BUILT AROUND YOUR BUSINESS</span><div><i></i><strong>Clear plan</strong></div><div><i></i><strong>Right-sized build</strong></div><div><i></i><strong>Room to grow</strong></div></div>
@@ -1301,11 +1326,14 @@ ob_start();
   </section>
 
   <section id="faq" class="section">
-    <div class="container faq-split">
-      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
+    <div class="container">
+      <div class="section-head b4u-section-intro">
         <span class="eyebrow">Frequently asked questions</span>
         <h2>Got questions? We have answers.</h2>
         <p>Everything about our services, onboarding and how we work with you.</p>
+      </div>
+      <div class="faq-split">
+      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
         <div class="faq-contact">
           <h3 class="h3">Still need help? Contact us</h3>
           <ul>
@@ -1410,7 +1438,7 @@ ob_start();
                 <i></i>
                 <i></i></span></button>
             <div class="faq-a">
-              <div>Book a free CRM and website assessment. We review your website, enquiries and search visibility, then tell you what to fix first, including when a smaller first step makes more sense.</div></div></div></div></div></div></section></main>
+              <div>Book a free CRM and website assessment. We review your website, enquiries and search visibility, then tell you what to fix first, including when a smaller first step makes more sense.</div></div></div></div></div></div></div></section></main>
 
 <?php
 echo build4u_compact( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

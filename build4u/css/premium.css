@@ -1,5 +1,5 @@
 /* Build4U shared polish. Loaded after page CSS so legacy shell rules cannot undo it. */
-:root { --b4u-h1: clamp(40px, 4.6vw, 56px); --b4u-h2: clamp(32px, 3.2vw, 40px); --b4u-h3: clamp(24px, 2.3vw, 28px); --b4u-body: 16px; --b4u-small: 14px; --b4u-card-shadow: 0 6px 18px rgba(15, 42, 66, .10); }
+:root { --b4u-h1: clamp(40px, 4.6vw, 56px); --b4u-h2: clamp(32px, 3.2vw, 40px); --b4u-h3: clamp(24px, 2.3vw, 28px); --b4u-body: 16px; --b4u-small: 14px; --b4u-card-shadow: 0 6px 18px rgba(15, 42, 66, .10); --b4u-hover-shadow: 0 10px 20px -12px rgba(8, 49, 87, .38), 0 3px 8px rgba(8, 49, 87, .12); }
 
 /* WhatsApp controls share a high-contrast hover state, including the filled SVG. */
 .icon-whatsapp { display: inline-block; flex: 0 0 auto; color: #087f49; fill: currentColor !important; stroke: none !important; transition: color .22s ease; }
@@ -93,43 +93,44 @@ html.rd .drawer.open:not(.hero *) { visibility: visible; pointer-events: auto; t
 .b4u-human-caption strong, .b4u-human-caption small { display: block; line-height: 1.3; }
 .b4u-human-caption strong { font-size: 16px; }
 .b4u-human-caption small { margin-top: 2px; color: #a6dbe5; font-size: 14px; }
-.b4u-human-copy { min-width: 0; }
+.b4u-human-copy { display: flex; flex-direction: column; justify-content: center; align-self: stretch; min-width: 0; }
 .b4u-human-copy .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 17px; padding: 0; color: #00708f; font-size: 14px; }
 .b4u-human-copy .eyebrow i { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #008e99; }
-.b4u-human-copy .h2 { max-width: 540px; margin: 0 0 19px; color: #14283e; font-size: var(--b4u-h2); }
-.b4u-human-copy .h2 em { color: #00708f; font-family: var(--font-serif); font-weight: 400; }
-.b4u-human-copy > p { max-width: 520px; margin: 0 0 24px; color: #52677d; font-size: 16px; line-height: 1.75; }
+.b4u-human-copy .h2 { margin: 0 0 19px; color: #14283e; font-size: var(--b4u-h2); }
+.b4u-human-copy .h2 em { color: inherit; font-family: var(--font-serif); font-weight: 400; }
+.b4u-human-copy > p { margin: 0 0 24px; color: #52677d; font-size: 16px; line-height: 1.75; }
 .b4u-human-note { display: flex; align-items: center; gap: 11px; margin: 0 0 24px; padding-left: 13px; border-left: 2px solid #2db3c5; }
 .b4u-human-note > span { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #008e99; }
 .b4u-human-note p { margin: 0; color: #52677d; font-size: 16px; line-height: 1.5; }
 .b4u-human-note strong, .b4u-human-note p > span { display: block; }
 .b4u-human-note strong { color: #14283e; font-weight: 750; }
-.b4u-human-copy .b4u-text-link { color: #00708f; }
+.b4u-human-copy .b4u-text-link { align-self: center; color: #00708f; }
 .b4u-human-copy .b4u-text-link:hover, .b4u-human-copy .b4u-text-link:focus-visible { color: #00566f; }
-@media (max-width: 760px) { .b4u-human-grid { grid-template-columns: 1fr; gap: 33px; } .b4u-human-figure { max-width: 560px; width: 100%; margin: 0 auto 11px; } .b4u-human-photo { aspect-ratio: 1.32; } .b4u-human-copy .h2 { max-width: 510px; } }
+@media (max-width: 760px) { .b4u-human-grid { grid-template-columns: 1fr; gap: 33px; } .b4u-human-figure { max-width: 560px; width: 100%; margin: 0 auto 11px; } .b4u-human-photo { aspect-ratio: 1.32; } }
 @media (max-width: 400px) { .b4u-human-figure::before { inset: 10px -7px -8px 9px; border-radius: 19px 19px 60px 19px; } .b4u-human-photo { border-radius: 19px 19px 60px 19px; } .b4u-human-photo-label { top: 11px; left: 11px; padding: 6px 8px; } .b4u-human-caption { right: 10px; bottom: -13px; padding: 9px 12px; } }
 
 /* Industry gallery: light surfaces, visible imagery and no numerical decorations. */
 .rd main > #industries.b4u-industries, #industries.b4u-industries { position: relative; isolation: isolate; overflow: hidden; padding: clamp(72px, 9vw, 116px) 0; color: #14283e; background: linear-gradient(180deg, #f7fbff 0%, #edf5fb 100%); scroll-margin-top: 96px; }
 #industries.b4u-industries::before, #industries.b4u-industries::after { display: none; }
-#industries .industry-heading { display: flex; align-items: flex-end; gap: 28px; margin-bottom: 32px; }
+#industries .industry-heading { position: relative; display: block; margin-bottom: 32px; }
 #industries .industry-heading > div { min-width: 0; }
 #industries .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 15px; padding: 0; border: 0; border-radius: 0; color: #00708f; background: transparent; font-size: 14px; font-weight: 750; letter-spacing: .12em; }
 #industries .industry-eyebrow-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #0096c7; }
 #industries .h2 { margin: 0 0 13px; color: #14283e; font-size: var(--b4u-h2); font-weight: 800; letter-spacing: -.045em; line-height: 1.12; }
-#industries .h2 em { color: #00708f; font-family: var(--font-serif); font-weight: 400; }
-#industries .industry-heading p { max-width: 560px; margin: 0; color: #52677d; font-size: 16px; line-height: 1.7; }
+#industries .h2 em { color: inherit; font-family: var(--font-serif); font-weight: 400; }
+#industries .industry-heading p { margin: 0; color: #52677d; font-size: 16px; line-height: 1.7; }
 #industries .industry-toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 23px; }
 #industries .industry-filters { display: flex; flex-wrap: wrap; gap: 7px; min-width: 0; }
-#industries .industry-filter { min-height: 40px; padding: 7px 13px; border: 1px solid #d6e5ef !important; border-radius: 999px; color: #52677d; background: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: color .2s ease, border-color .2s ease, background .2s ease; }
-#industries .industry-filter:hover, #industries .industry-filter:focus-visible { color: #00708f; border-color: #66b9d0 !important; outline: 2px solid #00708f; outline-offset: 2px; }
-#industries .industry-filter[aria-pressed="true"] { color: #fff; border-color: #00708f !important; background: #00708f; }
+#industries .industry-filter { min-height: 40px; padding: 7px 13px; border: 0 !important; border-radius: 999px; color: #52677d; background: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: color .2s ease, background .2s ease, transform .22s ease, box-shadow .22s ease; }
+#industries .industry-filter:hover, #industries .industry-filter:focus-visible { color: #00708f; outline: none !important; }
+#industries .industry-filter:focus-visible:not(:hover) { outline: 2px solid #00708f !important; outline-offset: 2px; }
+#industries .industry-filter[aria-pressed="true"] { color: #fff; border: 0 !important; background: #00708f; }
 #industries .industry-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; align-items: stretch; }
-#industries .industry-card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; height: 100%; overflow: hidden; border: 1px solid #d7e5ef; border-color: #d7e5ef !important; border-radius: 18px; color: #14283e; background: #fff; box-shadow: 0 4px 14px rgba(15, 42, 66, .06); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+#industries .industry-card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; height: 100%; overflow: hidden; border: 0 !important; border-radius: 18px; color: #14283e; background: #fff; box-shadow: 0 4px 14px rgba(15, 42, 66, .06); transition: transform .22s ease, box-shadow .22s ease; }
 #industries .industry-card[hidden] { display: none !important; }
 #industries .industry-card::after { display: none !important; }
-#industries .industry-card:hover, #industries .industry-card:focus-visible { border-color: #62abc1 !important; box-shadow: var(--b4u-card-shadow); outline: none; }
-#industries .industry-card:focus-visible { outline: 2px solid #00708f !important; outline-offset: 3px; }
+#industries .industry-card:hover, #industries .industry-card:focus-visible { border: 0 !important; box-shadow: var(--b4u-hover-shadow); outline: none; }
+#industries .industry-card:focus-visible:not(:hover) { outline: 2px solid #00708f !important; outline-offset: 3px; }
 #industries .industry-art { position: relative; display: block; flex: 0 0 auto; width: 100%; aspect-ratio: 8 / 5; overflow: hidden; background: #e8f4fb; border-bottom: 1px solid #dceaf3; }
 #industries .industry-art::after { display: none; }
 #industries .industry-art picture, #industries .industry-art img { display: block; width: 100%; height: 100%; }
@@ -147,18 +148,13 @@ html.rd .drawer.open:not(.hero *) { visibility: visible; pointer-events: auto; t
 #industries .industry-note a svg { transition: transform .2s ease; }
 #industries .industry-note a:hover svg, #industries .industry-note a:focus-visible svg { transform: translateX(2px); }
 @media (max-width: 1000px) { #industries .industry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 760px) { #industries .industry-heading { align-items: flex-start; gap: 15px; margin-bottom: 25px; } #industries .industry-toolbar { align-items: flex-start; margin-bottom: 18px; } #industries .industry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; } }
+@media (max-width: 760px) { #industries .industry-heading { margin-bottom: 25px; } #industries .industry-toolbar { align-items: flex-start; margin-bottom: 18px; } #industries .industry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; } }
 @media (max-width: 410px) { #industries .industry-grid { gap: 9px; } #industries .industry-card { border-radius: 13px; } #industries .industry-card-copy { gap: 5px; padding: 11px 9px 12px; } #industries .industry-card-copy > strong { font-size: 16px; } #industries .industry-card-copy > span { font-size: 14px; } #industries .industry-art-arrow { right: 7px; bottom: 7px; width: 24px; height: 24px; } #industries .industry-art-arrow svg { width: 13px; height: 13px; } }
 
-/* Restrained hover for every card; no tilt, spotlight, zoom or heavy glow. */
-.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg) { --lift: 0px; --rx: 0deg; --ry: 0deg; transform: none !important; transform-style: flat; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease; }
-.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg):hover, .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg):focus-visible { --lift: -2px; transform: translateY(-2px) !important; border-color: #62abc1 !important; box-shadow: var(--b4u-card-shadow) !important; }
-.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg):active { transform: none !important; }
-.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price)::before, .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card)::after { display: none !important; }
+/* Shared card surfaces are lifted by the theme-wide interaction rules below. */
+.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg)::before, .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card)::after { display: none !important; }
 .rd main .b4u-service-card { opacity: 1 !important; animation: none !important; }
 .rd main :is(.industry-art, .b4u-service-photo, .b4u-story-image, .b4u-image-split-figure) img { transform: none !important; filter: none !important; transition: none !important; }
-.rd main :is(.b4u-service-card, .b4u-story-card) { border-color: var(--line) !important; }
-.rd main :is(.b4u-service-card, .b4u-story-card):hover, .rd main :is(.b4u-service-card, .b4u-story-card):focus-visible { border-color: #62abc1 !important; }
 
 /* Shared type scale. The legacy files are also normalised to a 14px minimum. */
 .rd body, body { font-size: var(--b4u-body); }
@@ -194,7 +190,7 @@ html.rd .drawer.open:not(.hero *) { visibility: visible; pointer-events: auto; t
 .rd .footer .news-form .btn { font-size: 14px !important; }
 @media (max-width: 560px) { .rd main .b4u-service-copy strong { font-size: 18px; } .rd main .b4u-service-copy .b4u-service-kicker { font-size: 14px; } .rd main .b4u-service-copy > span:not(.b4u-service-kicker):not(.b4u-service-action) { font-size: 16px; } .rd main .b4u-service-copy .b4u-service-action { font-size: 14px; } .rd main .b4u-journey-node strong { width: auto; } .rd main .b4u-journey-node small { margin-left: auto; } }
 
-@media (prefers-reduced-motion: reduce) { .mobile-bar, .mobile-bar *, .bar-top, #industries *, #industries *::after, .b4u-service-card, .b4u-service-card::after, .b4u-story-card, .b4u-story-card::after, .b4u-image-split-figure > img, .drawer, .drawer * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg):hover, .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg):focus-visible { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .mobile-bar, .mobile-bar *, .bar-top, #industries *, #industries *::after, .b4u-service-card, .b4u-service-card::after, .b4u-story-card, .b4u-story-card::after, .b4u-image-split-figure > img, .drawer, .drawer * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 
 #enquiry { scroll-margin-top: 108px; }
 
@@ -222,19 +218,20 @@ html.rd .drawer.open:not(.hero *) { visibility: visible; pointer-events: auto; t
   html.rd .mega-eyebrow .icon { width: clamp(19px, 1.42vw, 24px); height: clamp(19px, 1.42vw, 24px); color: #008fd0; }
   html.rd .mega-title { position: relative; z-index: 2; margin: 24px 0 0; color: #073b70; font-family: 'Build4U Inter', var(--font-body); font-size: clamp(30px, calc(3.66vw - 17.7px), 44px) !important; font-weight: 750; line-height: 1.08; letter-spacing: -.045em; }
   html.rd .mega-promo .mega-title { white-space: nowrap; letter-spacing: -.055em; }
-  html.rd .mega-title span { color: #05b8e8; background: linear-gradient(100deg, #08c8ed, #06a8e6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  html.rd .mega-title span { color: inherit; background: none; -webkit-text-fill-color: currentColor; }
   html.rd .mega-note { position: relative; z-index: 2; max-width: 250px; margin: 14px 0 0; color: #4d6385; font-size: clamp(14px, 1.07vw, 18px); font-weight: 500; line-height: 1.4; letter-spacing: -.015em; }
   html.rd .nav-menu a.mega-cta { position: relative; z-index: 3; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: clamp(42px, 2.73vw, 46px); margin: 22px 0 0; padding: 0 clamp(16px, 1.07vw, 18px); border: 0; border-radius: 999px; color: #fff; font-size: clamp(14px, .95vw, 16px); font-weight: 750; line-height: 1; letter-spacing: -.025em; white-space: nowrap; box-shadow: none; transition: transform .2s ease, filter .2s ease; }
   html.rd .nav-menu a.mega-explore { margin-top: 20px; padding-right: 21px; padding-left: 21px; background: #063d75; }
   html.rd .nav-menu a.mega-project { background: linear-gradient(105deg, #057ed3, #00c8ef); margin-top: 37px; padding-right: 22px; padding-left: 22px; font-size: clamp(14px, 1.07vw, 18px); }
-  html.rd .nav-menu a.mega-cta:hover, html.rd .nav-menu a.mega-cta:focus-visible { transform: translateY(-2px); filter: brightness(.93); color: #fff; outline: 2px solid #0089d8 !important; outline-offset: 3px; }
+  html.rd .nav-menu a.mega-cta:hover, html.rd .nav-menu a.mega-cta:focus-visible { transform: translateY(calc(-3px / .75)); filter: brightness(.93); color: #fff; box-shadow: var(--b4u-hover-shadow); outline: none !important; }
+  html.rd .nav-menu a.mega-cta:focus-visible:not(:hover) { outline: 2px solid #0089d8 !important; outline-offset: 3px; }
   html.rd .mega-wave { position: absolute; z-index: 0; bottom: -1px; pointer-events: none; }
   html.rd .mega-wave-left { left: 0; width: 100%; height: clamp(88px, 6.8vw, 115px); }
   html.rd .mega-wave-right { right: 0; width: clamp(200px, 14.2vw, 240px); height: clamp(80px, 6.2vw, 105px); }
   html.rd .mega-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.07vw, 18px) clamp(16px, 1.42vw, 24px); align-content: start; padding: clamp(42px, 3.68vw, 62px) clamp(20px, 1.65vw, 28px) clamp(28px, 2vw, 34px) clamp(16px, 1.2vw, 20px); background: #f8fbff; }
   html.rd .nav-menu a.mega-item { display: grid; grid-template-columns: clamp(46px, 3.8vw, 64px) minmax(0, 1fr) 20px; align-items: center; gap: clamp(10px, 1.07vw, 18px); min-height: clamp(86px, 6.64vw, 112px); padding: clamp(12px, 1.07vw, 18px) clamp(14px, 1.2vw, 20px); border: 0 !important; border-radius: 20px; background: linear-gradient(135deg, #f2f8ff, #edf6ff); color: #073b70; box-shadow: none; transform: none; transition: background .22s ease, transform .22s ease, box-shadow .22s ease; }
   /* mega-content is scaled to .75; compensate so the on-screen lift is exactly 3px. */
-  html.rd .nav-menu a.mega-item:hover, html.rd .nav-menu a.mega-item:focus-visible { border: 0 !important; background: #edf7ff; color: #073b70; transform: translateY(calc(-3px / .75)); box-shadow: 0 10px 20px -12px rgba(8, 49, 87, .38), 0 3px 8px rgba(8, 49, 87, .12); outline: none !important; }
+  html.rd .nav-menu a.mega-item:hover, html.rd .nav-menu a.mega-item:focus-visible { border: 0 !important; background: #edf7ff; color: #073b70; transform: translateY(calc(-3px / .75)); box-shadow: var(--b4u-hover-shadow); outline: none !important; }
   html.rd .nav-menu a.mega-item:focus-visible:not(:hover) { outline: 2px solid #0079b8 !important; outline-offset: 3px; }
   html.rd .mega-ico { display: grid; place-items: center; width: clamp(46px, 3.8vw, 64px); height: clamp(46px, 3.8vw, 64px); border: 0; border-radius: 16px; background: linear-gradient(145deg, #e4f5ff, #d3efff); color: #008fd0; box-shadow: none; }
   html.rd .mega-ico .icon { width: clamp(31px, 2.5vw, 42px); height: clamp(31px, 2.5vw, 42px); }
@@ -275,7 +272,8 @@ html.rd .drawer .drawer-nav::-webkit-scrollbar { display: none; }
 html.rd .drawer .drawer-label { display: block; flex: 0 0 auto; margin: clamp(13px, 2.2vh, 18px) 0 clamp(5px, .9vh, 8px); padding: 0 3px; color: #0088e8; font-family: 'Build4U Inter', var(--font-body); font-size: clamp(9px, 2.5vw, 11px) !important; font-weight: 750; line-height: 1.2; letter-spacing: .13em; text-transform: uppercase; }
 html.rd .drawer .drawer-label:nth-of-type(2) { margin-top: clamp(12px, 1.8vh, 16px); }
 html.rd .drawer .drawer-nav > a, html.rd .drawer .drawer-nav > button { display: grid !important; flex: 0 0 auto; grid-template-columns: clamp(28px, 8vw, 34px) minmax(0, 1fr) 16px; align-items: center; gap: clamp(18px, 5.2vw, 22px); width: 100%; min-width: 0; min-height: clamp(40px, 6.1vh, 48px); margin: 0; padding: 3px 4px 3px 7px !important; border: 0 !important; border-radius: 10px; color: #17395f; background: transparent; font-size: clamp(11px, 3.15vw, 13px) !important; font-weight: 700; text-align: left; transform: none !important; transition: background .18s ease, color .18s ease; }
-html.rd .drawer .drawer-nav > a:hover, html.rd .drawer .drawer-nav > a:focus-visible, html.rd .drawer .drawer-nav > button:hover, html.rd .drawer .drawer-nav > button:focus-visible { color: #0078c8; background: #eef8ff; outline: 2px solid #8edcf4 !important; outline-offset: -2px; }
+html.rd .drawer .drawer-nav > a:hover, html.rd .drawer .drawer-nav > a:focus-visible, html.rd .drawer .drawer-nav > button:hover, html.rd .drawer .drawer-nav > button:focus-visible { color: #0078c8; background: #eef8ff; outline: none !important; }
+html.rd .drawer .drawer-nav > a:focus-visible:not(:hover), html.rd .drawer .drawer-nav > button:focus-visible:not(:hover) { outline: 2px solid #8edcf4 !important; outline-offset: -2px; }
 html.rd .drawer .drawer-link-icon { grid-column: 1; grid-row: 1; display: grid; place-items: center; width: clamp(28px, 8vw, 34px); height: clamp(28px, 8vw, 34px); border: 0; border-radius: 9px; color: #03a5ed; background: #e8f6ff; }
 html.rd .drawer .drawer-link-icon svg { width: clamp(17px, 4.8vw, 21px); height: clamp(17px, 4.8vw, 21px); }
 html.rd .drawer .drawer-link-copy { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-width: 0; text-align: left; }
@@ -284,7 +282,7 @@ html.rd .drawer .drawer-link-copy small { display: block; margin: 0 !important; 
 html.rd .drawer .drawer-link-arrow { grid-column: 3; grid-row: 1; display: grid; place-items: center; width: 16px; height: 16px; color: #008be8; }
 html.rd .drawer .drawer-link-arrow svg { width: 13px; height: 13px; transform: none; }
 html.rd .drawer .drawer-nav > .drawer-sub .drawer-link-icon, html.rd .drawer .drawer-nav > .drawer-sub .drawer-link-arrow { color: #008fd0; }
-html.rd .drawer .drawer-nav > a.drawer-sub:hover, html.rd .drawer .drawer-nav > a.drawer-sub:focus-visible { transform: translateY(-3px) !important; box-shadow: 0 8px 16px -12px rgba(8, 49, 87, .34), 0 3px 6px rgba(8, 49, 87, .10); outline: none !important; }
+html.rd .drawer .drawer-nav > a.drawer-sub:hover, html.rd .drawer .drawer-nav > a.drawer-sub:focus-visible { transform: translateY(-3px) !important; box-shadow: var(--b4u-hover-shadow); outline: none !important; }
 html.rd .drawer .drawer-nav > a.drawer-sub:focus-visible:not(:hover) { outline: 2px solid #0089d8 !important; outline-offset: -2px; }
 html.rd .drawer .drawer-nav > .drawer-link { min-height: clamp(27px, 4vh, 31px); gap: 4px; padding-top: 1px !important; padding-bottom: 1px !important; }
 html.rd .drawer .drawer-nav > .drawer-link .drawer-link-icon { width: clamp(25px, 7vw, 30px); height: clamp(20px, 3.2vh, 26px); border-radius: 0; color: #233e68; background: transparent; }
@@ -301,10 +299,12 @@ html.rd .drawer-help-copy small { margin-top: 3px; color: #4c6b8b; font-size: cl
 html.rd .drawer .drawer-chat { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: clamp(80px, 21vw, 90px); min-height: clamp(27px, 4.2vh, 34px); padding: 0 9px; border-radius: 999px; color: #fff; background: linear-gradient(105deg, #067ed3, #00c8ef); font-size: clamp(10px, 2.8vw, 12px); font-weight: 750; line-height: 1; white-space: nowrap; transition: background .2s ease, transform .2s ease; }
 html.rd .drawer .drawer-chat .icon { width: 12px; height: 12px; }
 html.rd .drawer a.drawer-chat[href*="wa.me"]:not(.btn):not(.bar-item) { color: #fff; }
-html.rd .drawer .drawer-chat:hover, html.rd .drawer .drawer-chat:focus-visible, html.rd .drawer a.drawer-chat[href*="wa.me"]:not(.btn):not(.bar-item):hover, html.rd .drawer a.drawer-chat[href*="wa.me"]:not(.btn):not(.bar-item):focus-visible { color: #fff; background: #075e43; transform: translateY(-1px); outline: 2px solid #087f49 !important; outline-offset: 2px; }
+html.rd .drawer .drawer-chat:hover, html.rd .drawer .drawer-chat:focus-visible, html.rd .drawer a.drawer-chat[href*="wa.me"]:not(.btn):not(.bar-item):hover, html.rd .drawer a.drawer-chat[href*="wa.me"]:not(.btn):not(.bar-item):focus-visible { color: #fff; background: #075e43 !important; transform: translateY(-3px); box-shadow: var(--b4u-hover-shadow); outline: none !important; }
+html.rd .drawer .drawer-chat:focus-visible:not(:hover) { outline: 2px solid #087f49 !important; outline-offset: 2px; }
 html.rd .drawer-start { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: clamp(34px, 5.3vh, 44px); padding: 0 14px; border-radius: 999px; color: #fff; background: linear-gradient(105deg, #0674cf, #00c8ef); font-size: clamp(11px, 3.1vw, 14px); font-weight: 750; line-height: 1; letter-spacing: -.01em; box-shadow: 0 6px 16px rgba(0, 150, 220, .28); transition: transform .2s ease, filter .2s ease; }
 html.rd .drawer-start .icon { width: clamp(16px, 4.5vw, 20px); height: clamp(16px, 4.5vw, 20px); }
-html.rd .drawer-start:hover, html.rd .drawer-start:focus-visible { color: #fff; filter: brightness(.94); transform: translateY(-1px); outline: 2px solid #0089d8 !important; outline-offset: 2px; }
+html.rd .drawer-start:hover, html.rd .drawer-start:focus-visible { color: #fff; filter: brightness(.94); transform: translateY(-3px); box-shadow: var(--b4u-hover-shadow); outline: none !important; }
+html.rd .drawer-start:focus-visible:not(:hover) { outline: 2px solid #0089d8 !important; outline-offset: 2px; }
 
 /* Shared official wordmark; the parent links provide an accessible name. */
 html.rd .logo .brand-logo { display: block; width: clamp(133px, 12vw, 155px); height: auto; max-width: none; object-fit: contain; }
@@ -314,3 +314,104 @@ html.rd .footer-logo .brand-logo { width: clamp(142px, 13vw, 168px); }
 html.rd .drawer:not(.hero *) { border: 0 !important; }
 @media (max-width: 480px) { html.rd .site-header .logo .brand-logo { width: 130px; } }
 @media (max-height: 740px) { html.rd .drawer .drawer-nav > .drawer-sub { min-height: clamp(39px, 5.8vh, 45px); } }
+
+/* Theme-wide section introductions. The measure follows the available container, not a fixed pixel cap. */
+html.rd main .section-head {
+  display: flex; flex-direction: column; align-items: center; width: 70%; max-width: none !important;
+  margin: 0 auto clamp(32px, 4vw, 56px) !important; text-align: center;
+}
+html.rd main .section-head > :is(h2, .h2) {
+  display: block; width: 100%; max-width: none !important; margin: 0 0 16px !important; padding: 0 !important;
+  text-align: center; text-wrap: balance; font-weight: 800;
+}
+html.rd main .section-head > :is(h2, .h2)::after { display: none; }
+html.rd main .section-head > p {
+  width: 100%; max-width: none !important; margin: 0 auto !important; color: var(--muted); line-height: 1.7; text-align: center;
+}
+html.rd main .section-head > .eyebrow { margin: 0 0 18px !important; }
+html.rd main .section-head > .eyebrow::before { flex: 0 0 8px; }
+html.rd main .b4u-section-intro { margin-bottom: clamp(32px, 4vw, 52px) !important; }
+
+/* The trust/industry headings use custom wrappers; their count remains decorative and out of the text flow. */
+html.rd main .b4u-trust-heading { position: relative; display: block; text-align: center; }
+html.rd main .b4u-trust-heading-copy { width: 70%; margin-inline: auto; text-align: center; }
+html.rd main .b4u-trust-heading-copy .h2 { width: 100%; max-width: none; text-align: center; text-wrap: balance; }
+html.rd main .b4u-trust-heading-copy p { width: 100%; max-width: none; margin-inline: auto; text-align: center; }
+html.rd main .b4u-trust-count { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+html.rd main #industries .industry-heading-copy { width: 70%; margin-inline: auto; text-align: center; }
+html.rd main #industries .industry-heading-copy .h2, html.rd main #industries .industry-heading-copy p { width: 100%; max-width: none; text-align: center; }
+html.rd main #industries .industry-heading-copy .h2 { text-wrap: balance; }
+
+/* Hero copy remains beside its visual, but its heading and supporting copy are centered in that available column. */
+html.rd main .hero-copy, html.rd main .page-hero-copy { min-width: 0; width: 100%; max-width: none !important; text-align: center; }
+html.rd main .hero-copy :is(h1, .hero-title), html.rd main .page-hero-copy :is(h1, .page-title) { width: 100%; max-width: none !important; margin-inline: auto; text-align: center; text-wrap: balance; }
+html.rd main .hero-copy > .hero-desc, html.rd main .page-hero-copy > .lead { width: 100%; max-width: none !important; margin-inline: auto; text-align: center; }
+html.rd main .hero-copy .hero-ctas, html.rd main .page-hero-copy .hero-ctas { justify-content: center; }
+html.rd main .hero-copy .trust-list { margin-inline: auto; }
+
+/* Other main headings (detail, CTA, notice and contact panels) share the same treatment. */
+html.rd main .detail-block { width: 100%; max-width: none; text-align: center; }
+html.rd main .detail-block > :is(h2, .detail-lead) { width: 70%; max-width: none; margin-inline: auto; text-align: center; text-wrap: balance; }
+html.rd main .detail-block > .detail-lead { margin-top: 12px; }
+html.rd main .detail-points { text-align: left; }
+html.rd main .detail-cta { justify-content: center; }
+html.rd main .cta { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+html.rd main .cta > div:first-child { width: 70%; max-width: none; }
+html.rd main .cta h2, html.rd main .cta p { width: 100%; max-width: none; margin-inline: auto; text-align: center; text-wrap: balance; }
+html.rd main .cta-actions { justify-content: center; }
+html.rd main .notice { justify-content: center; text-align: center; }
+html.rd main .notice > div { width: 70%; max-width: none; }
+html.rd main .notice h2, html.rd main .notice p { width: 100%; max-width: none; margin-inline: auto; text-align: center; text-wrap: balance; }
+html.rd main .contact-info > .eyebrow, html.rd main .contact-info > h2, html.rd main .form-card > h2 { display: table; margin-inline: auto; text-align: center; text-wrap: balance; }
+html.rd main .faq-contact { margin-top: 0; }
+html.rd main .faq-contact h3 { text-align: center; }
+html.rd main .b4u-trust-note, html.rd main .b4u-integration-foot { text-align: center; }
+html.rd main .faq-aside > .btn { justify-self: center; }
+html.rd main .b4u-human-copy, html.rd main .b4u-proof-copy, html.rd main .b4u-integration-copy, html.rd main .b4u-voice-copy, html.rd main .b4u-final-copy { text-align: center; }
+html.rd main .b4u-human-note { justify-content: center; }
+
+/* One colour for heading text, including legacy accent spans and the navigation title. */
+html.rd :is(h1, h2, h3, h4, h5, h6, .h2, .h3, .hero-title, .page-title, .mega-title) :is(em, strong, span, b, i) { color: inherit !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+
+/* Consistent 3px lift and a restrained shadow. No border emphasis on hover. */
+html.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg, .benefit, .faq, .b4u-logo-card, .b4u-team-card, .count-tile, .b4u-voice-card, .b4u-final-panel, .crm-panel, .aside-card, .score-card, .check-item, .channel, .b4u-integration-list > div) {
+  --lift: 0px; --rx: 0deg; --ry: 0deg; transform: none !important; transform-style: flat; border: 0 !important;
+  box-shadow: var(--b4u-card-shadow) !important; transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
+}
+html.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg, .benefit, .faq, .b4u-logo-card, .b4u-team-card, .count-tile, .b4u-voice-card, .b4u-final-panel, .crm-panel, .aside-card, .score-card, .check-item, .channel, .b4u-integration-list > div):is(:hover, :focus-visible) {
+  --lift: -3px; transform: translateY(-3px) !important; border: 0 !important; box-shadow: var(--b4u-hover-shadow) !important; outline: none !important;
+}
+html.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg, .benefit, .faq, .b4u-logo-card, .b4u-team-card, .count-tile, .b4u-voice-card, .b4u-final-panel, .crm-panel, .aside-card, .score-card, .check-item, .channel, .b4u-integration-list > div):focus-visible:not(:hover) { outline: 2px solid #00708f !important; outline-offset: 3px; }
+html.rd main .faq:focus-within { outline: none; }
+html.rd main .faq:has(.faq-q:focus-visible) { outline: 2px solid #00708f !important; outline-offset: 3px; }
+html.rd main .faq-q:focus-visible { outline: none !important; }
+html.rd main .check-item.on { background: rgba(0, 150, 199, .10); }
+html.rd main .b4u-service-icon-badge { transition: color .22s ease, background .22s ease; }
+html.rd main a.b4u-service-card:hover .b4u-service-icon-badge, html.rd main a.b4u-service-card:focus-visible .b4u-service-icon-badge { transform: none !important; box-shadow: none; }
+
+html.rd button:not(.faq-q):not(.bar-top):not(.float-badge), html.rd .btn, html.rd .nav-demo, html.rd .icon-btn, html.rd .chat-option, html.rd .industry, html.rd .industry-filter, html.rd .tab, html.rd .b4u-team-socials a, html.rd .faq-contact li a, html.rd .svc-index-row {
+  border: 0 !important; transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
+}
+html.rd button:not(.faq-q):not(.bar-top):not(.float-badge):is(:hover, :focus-visible), html.rd .btn:is(:hover, :focus-visible), html.rd .nav-demo:is(:hover, :focus-visible), html.rd .icon-btn:is(:hover, :focus-visible), html.rd .chat-option:is(:hover, :focus-visible), html.rd .industry:is(:hover, :focus-visible), html.rd .industry-filter:is(:hover, :focus-visible), html.rd .tab:is(:hover, :focus-visible), html.rd .b4u-team-socials a:is(:hover, :focus-visible), html.rd .faq-contact li a:is(:hover, :focus-visible), html.rd .svc-index-row:is(:hover, :focus-visible), html.rd .drawer-chat:is(:hover, :focus-visible), html.rd .drawer-start:is(:hover, :focus-visible), html.rd .bar-item:is(:hover, :focus-visible), html.rd .bar-top.is-visible:is(:hover, :focus-visible), html.rd .to-top.show:is(:hover, :focus-visible) {
+  transform: translateY(-3px) !important; box-shadow: var(--b4u-hover-shadow) !important; outline: none !important;
+}
+html.rd .float-badge.bottom:is(:hover, :focus-visible) { animation: none; transform: translateY(-3px) !important; box-shadow: var(--b4u-hover-shadow) !important; outline: none !important; }
+html.rd button:not(.faq-q):not(.bar-top):not(.float-badge):focus-visible:not(:hover), html.rd .btn:focus-visible:not(:hover), html.rd .nav-demo:focus-visible:not(:hover), html.rd .icon-btn:focus-visible:not(:hover), html.rd .chat-option:focus-visible:not(:hover), html.rd .industry:focus-visible:not(:hover), html.rd .tab:focus-visible:not(:hover), html.rd .b4u-team-socials a:focus-visible:not(:hover), html.rd .faq-contact li a:focus-visible:not(:hover), html.rd .svc-index-row:focus-visible:not(:hover), html.rd .bar-item:focus-visible:not(:hover), html.rd .bar-top.is-visible:focus-visible:not(:hover), html.rd .to-top.show:focus-visible:not(:hover) { outline: 2px solid #00708f !important; outline-offset: 3px; }
+html.rd a[href*="wa.me"]:focus-visible:not(:hover), html.rd button:has(.icon-whatsapp):focus-visible:not(:hover) { outline-color: #087f49 !important; }
+html.rd .drawer .drawer-nav > a, html.rd .drawer .drawer-nav > button { transition: transform .22s ease, box-shadow .22s ease, background .18s ease, color .18s ease; }
+html.rd .drawer .drawer-nav > a:is(:hover, :focus-visible), html.rd .drawer .drawer-nav > button:is(:hover, :focus-visible) { transform: translateY(-3px) !important; box-shadow: var(--b4u-hover-shadow) !important; outline: none !important; }
+html.rd .drawer .drawer-nav > a:focus-visible:not(:hover), html.rd .drawer .drawer-nav > button:focus-visible:not(:hover) { outline: 2px solid #0089d8 !important; outline-offset: -2px; }
+html.rd .mobile-bar .bar-item { transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease; }
+html.rd .mobile-bar .bar-item:is(:hover, :focus-visible) { outline: none !important; }
+html.rd .mobile-bar .bar-item:focus-visible:not(:hover) { outline: 2px solid #55e6ff !important; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  html.rd main .section-head, html.rd main .b4u-trust-heading-copy, html.rd main #industries .industry-heading-copy, html.rd main .detail-block > :is(h2, .detail-lead), html.rd main .cta > div:first-child, html.rd main .notice > div { width: 100%; }
+  html.rd main .section-head { margin-bottom: 32px !important; }
+  html.rd main .b4u-section-intro { margin-bottom: 30px !important; }
+  html.rd main .b4u-trust-count { display: none; }
+  html.rd main .b4u-human-note { padding-left: 0; border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg, .benefit, .faq, .b4u-logo-card, .b4u-team-card, .count-tile, .b4u-voice-card, .b4u-final-panel, .crm-panel, .aside-card, .score-card, .check-item, .channel, .b4u-integration-list > div):is(:hover, :focus-visible), html.rd button:not(.faq-q):not(.bar-top):not(.float-badge):is(:hover, :focus-visible), html.rd .btn:is(:hover, :focus-visible), html.rd .nav-demo:is(:hover, :focus-visible), html.rd .icon-btn:is(:hover, :focus-visible), html.rd .chat-option:is(:hover, :focus-visible), html.rd .industry:is(:hover, :focus-visible), html.rd .industry-filter:is(:hover, :focus-visible), html.rd .tab:is(:hover, :focus-visible), html.rd .b4u-team-socials a:is(:hover, :focus-visible), html.rd .faq-contact li a:is(:hover, :focus-visible), html.rd .svc-index-row:is(:hover, :focus-visible), html.rd .drawer-chat:is(:hover, :focus-visible), html.rd .drawer-start:is(:hover, :focus-visible), html.rd .bar-item:is(:hover, :focus-visible), html.rd .bar-top.is-visible:is(:hover, :focus-visible), html.rd .to-top.show:is(:hover, :focus-visible), html.rd .drawer .drawer-nav > a:is(:hover, :focus-visible), html.rd .drawer .drawer-nav > button:is(:hover, :focus-visible), html.rd .float-badge.bottom:is(:hover, :focus-visible) { transform: none !important; }
+}

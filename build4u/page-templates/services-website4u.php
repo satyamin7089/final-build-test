@@ -346,11 +346,14 @@ ob_start();
             <h3>Optimisation</h3>
             <p>We review real data and refine pages, speed and conversion points.</p></div></div></div></div></section>
   <section id="faq" class="section">
-    <div class="container faq-split">
-      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
+    <div class="container">
+      <div class="section-head b4u-section-intro">
         <span class="eyebrow">Frequently asked questions</span>
         <h2>Website4U FAQs</h2>
         <p>Answers about scope, timelines and how we work with you.</p>
+      </div>
+      <div class="faq-split">
+      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
         <div class="faq-contact">
           <h3 class="h3">Still need help? Contact us</h3>
           <ul>
@@ -439,7 +442,7 @@ ob_start();
                 <i></i>
                 <i></i></span></button>
             <div class="faq-a">
-              <div>Timelines depend on pages, content readiness and integrations. We agree a schedule with milestones in the proposal, and you approve each phase.</div></div></div></div></div></div></section>
+              <div>Timelines depend on pages, content readiness and integrations. We agree a schedule with milestones in the proposal, and you approve each phase.</div></div></div></div></div></div></div></section>
   <section class="section">
     <div class="container">
       <div class="reveal in section-head" style="transition-delay: 0ms;">

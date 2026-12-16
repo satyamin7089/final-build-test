@@ -317,11 +317,14 @@ ob_start();
             <h3>Optimise</h3>
             <p>We review source performance monthly and tighten routing and follow-up.</p></div></div></div></div></section>
   <section id="faq" class="section">
-    <div class="container faq-split">
-      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
+    <div class="container">
+      <div class="section-head b4u-section-intro">
         <span class="eyebrow">Frequently asked questions</span>
         <h2>CRM4U FAQs</h2>
         <p>Answers about scope, timelines and how we work with you.</p>
+      </div>
+      <div class="faq-split">
+      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
         <div class="faq-contact">
           <h3 class="h3">Still need help? Contact us</h3>
           <ul>
@@ -410,7 +413,7 @@ ob_start();
                 <i></i>
                 <i></i></span></button>
             <div class="faq-a">
-              <div>No. We develop our own forms and connection code. Market plugins carry features you do not need, extra scripts and a long history of vulnerabilities. Our code does only what your business needs.</div></div></div></div></div></div></section>
+              <div>No. We develop our own forms and connection code. Market plugins carry features you do not need, extra scripts and a long history of vulnerabilities. Our code does only what your business needs.</div></div></div></div></div></div></div></section>
   <section class="section">
     <div class="container">
       <div class="reveal in section-head" style="transition-delay: 0ms;">
