@@ -202,6 +202,111 @@ function build4u_icon_svg( $name, $size = 20, $class = '' ) {
 }
 
 /**
+ * Icons used by the reference navigation. Solid marks are deliberately separate
+ * from the generic outline icons so the desktop and mobile treatments can differ.
+ *
+ * @param string $name  Icon name.
+ * @param int    $size  Width and height in pixels.
+ * @param string $class Extra class names.
+ * @return string
+ */
+function build4u_navigation_icon( $name, $size = 24, $class = '' ) {
+	$shapes = array(
+		'code'      => '<path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>',
+		'globe-solid' => '<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M2 12h20M12 2c-3 3-4 6-4 10s1 7 4 10c3-3 4-6 4-10s-1-7-4-10Z" fill="none" stroke="#f1f8ff" stroke-width="1.65"/>',
+		'search-solid' => '<circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>',
+		'whatsapp-solid' => '<path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z" fill="currentColor"/><path d="M8.1 6.8c.2-.3.4-.4.7-.4h.6c.2 0 .3.1.4.3l1 2.2c.1.2.1.4 0 .6l-.7.8c-.1.2-.1.3 0 .5.6 1.1 1.5 2 2.7 2.6.2.1.4.1.5-.1l.9-1c.2-.2.4-.3.6-.2l2.2 1c.2.1.3.2.3.4 0 .3 0 .7-.1 1-.4 1-1.1 1.5-2.2 1.4-3.1-.4-6.6-3.9-7.3-6.9-.2-.8 0-1.6.4-2.2Z" fill="#f1f8ff"/>',
+		'whatsapp-outline' => '<path d="M20.5 11.7a8.4 8.4 0 0 1-8.4 8.4 8.3 8.3 0 0 1-3.8-.9L4 20.4l1.2-4.1a8.4 8.4 0 1 1 15.3-4.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5c.2-.3.4-.4.6-.4h.5c.1 0 .3.1.3.2l.8 1.8c.1.2.1.3 0 .5l-.6.7c.5 1 1.3 1.7 2.3 2.2l.7-.8c.1-.1.3-.2.5-.1l1.8.8c.2.1.3.2.3.4 0 .3 0 .6-.1.8-.3.8-1 1.2-1.8 1.1-2.5-.3-5.3-3.1-5.8-5.5-.2-.6 0-1.2.3-1.7Z" fill="currentColor"/>',
+		'share-solid' => '<path d="m6 12 12-7M6 12l12 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="5" cy="12" r="3.4" fill="currentColor"/><circle cx="18" cy="4.5" r="3.4" fill="currentColor"/><circle cx="18" cy="19.5" r="3.4" fill="currentColor"/>',
+		'chart'     => '<path d="M3 15h4v6H3zm7-5h4v11h-4zm7-4h4v15h-4z" fill="currentColor"/><path d="m3 10 7-6 4 3 6-5m-4 0h4v4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+		'bolt'      => '<path d="M13.2 2 4 13h6l-.7 9 10-13h-6l.9-7Z" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/>',
+		'badge'     => '<path d="m12 1 11 11-11 11L1 12 12 1Z" fill="currentColor"/><path d="m8 12 3 3 5-6" fill="none" stroke="#f1f8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+		'check-circle' => '<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12 3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+		'rocket'    => '<path d="M14.2 3.6C17 2 20 2 22 2c0 2 0 5-1.6 7.8-1.2 2.1-3 3.8-5.4 5.2l-4-4c1.4-2.4 3.1-4.2 5.2-5.4Z" fill="currentColor"/><path d="m10.6 9.5-4.8.7L3 13l4.8.8m6.7-.6-.7 4.8L11 21l-.8-4.8M6.2 16.2l-2 2m3.5-.5-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="6.5" r="1.6" fill="#fff"/>',
+		'headset'   => '<path d="M3 13v-2a9 9 0 0 1 18 0v2M5 12H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Zm14 0h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2ZM20 18c0 2-2 3-5 3h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 21h3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+		'moon'      => '<path d="M20.8 14.1A8.8 8.8 0 0 1 9.9 3.2 8.8 8.8 0 1 0 20.8 14.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'sun'       => '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+		'grid'      => '<rect x="3" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+		'clipboard' => '<rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="2" width="6" height="4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12h6m-6 4h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+		'tag'       => '<path d="M20 13 11 22 2 13V3h10l8 8a2 2 0 0 1 0 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="8" r="1.3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+		'file'      => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+		'mail'      => '<rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'megaphone' => '<path d="M3 10v4l5 1 10 4V5L8 9l-5 1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8 15 1 5h3l-1-4M21 9v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+		'arrow'     => '<path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+		'chevron-right' => '<path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+	);
+	$shape = isset( $shapes[ $name ] ) ? $shapes[ $name ] : '';
+	if ( '' === $shape ) {
+		return build4u_icon_svg( $name, $size, $class );
+	}
+	return sprintf( '<svg class="icon%s" width="%2$d" height="%2$d" viewBox="0 0 24 24" aria-hidden="true" focusable="false">%3$s</svg>', '' === $class ? '' : ' ' . esc_attr( $class ), absint( $size ), $shape );
+}
+
+/**
+ * The service slug, when a menu link points to one of the six core services.
+ *
+ * @param string $url Service URL.
+ * @return string
+ */
+function build4u_service_slug( $url ) {
+	foreach ( array( 'crm4u', 'website4u', 'seo4u', 'whatsapp4u', 'smo4u', 'marketing4u' ) as $slug ) {
+		if ( false !== strpos( $url, '/' . $slug . '/' ) || false !== strpos( $url, '/' . $slug ) ) {
+			return $slug;
+		}
+	}
+	return '';
+}
+
+/**
+ * Desktop copy from the supplied reference; custom menu descriptions still win.
+ *
+ * @param array $child Menu item.
+ * @return string
+ */
+function build4u_desktop_service_description( $child ) {
+	$desktop = array(
+		'crm4u' => 'Smart CRM Solutions for Your Business',
+		'website4u' => 'Modern, Fast & Responsive Websites',
+		'seo4u' => 'Rank Higher, Get More Traffic',
+		'whatsapp4u' => 'Automate Conversations and Engage Customers',
+		'smo4u' => 'Grow Your Social Presence',
+		'marketing4u' => 'Data-Driven Digital Marketing',
+	);
+	$fallback = array(
+		'crm4u' => 'Every Lead in One Pipeline',
+		'website4u' => 'Fast, Secure, Connected Websites',
+		'seo4u' => 'Rank on Real Search Behaviour',
+		'whatsapp4u' => 'Conversations That Convert',
+		'smo4u' => 'Organic Social, Automated',
+		'marketing4u' => 'Follow-Up That Never Forgets',
+	);
+	$slug = build4u_service_slug( $child['url'] );
+	$desc = trim( $child['desc'] );
+	if ( $slug && isset( $desktop[ $slug ] ) && ( '' === $desc || $desc === $fallback[ $slug ] ) ) {
+		return $desktop[ $slug ];
+	}
+	return $desc;
+}
+
+/**
+ * Escape desktop copy while keeping the supplied reference line breaks.
+ *
+ * @param string $description Service description.
+ * @return string
+ */
+function build4u_desktop_description_markup( $description ) {
+	$lines = array(
+		'Smart CRM Solutions for Your Business' => array( 'Smart CRM Solutions for', 'Your Business' ),
+		'Modern, Fast & Responsive Websites' => array( 'Modern, Fast & Responsive', 'Websites' ),
+		'Automate Conversations and Engage Customers' => array( 'Automate Conversations', 'and Engage Customers' ),
+	);
+	if ( ! isset( $lines[ $description ] ) ) {
+		return esc_html( $description );
+	}
+	return implode( '<br>', array_map( 'esc_html', $lines[ $description ] ) );
+}
+
+/**
  * Breadcrumb-style helper: the icon name for a service URL.
  *
  * @param string $url Service URL.
@@ -226,39 +331,31 @@ function build4u_service_icon( $url ) {
 }
 
 /**
- * Desktop navigation links: the Services mega menu and the plain links.
+ * Stable ID shared by a desktop trigger and its panel.
+ *
+ * @param array $item Menu item.
+ * @return string
+ */
+function build4u_menu_panel_id( $item ) {
+	return 'build4u-' . sanitize_title( $item['title'] ) . '-menu';
+}
+
+/**
+ * Desktop navigation links: the Services trigger and the plain links.
  * Printed inside <nav class="nav-links">.
  */
 function build4u_render_desktop_nav() {
 	foreach ( build4u_menu_tree( 'primary' ) as $item ) {
 		if ( ! empty( $item['children'] ) ) {
-			echo '<div class="nav-dd">';
+			echo '<div class="nav-dd" data-services-menu>';
 			printf(
-				'<a href="%1$s" class="nav-link nav-link-dd">%2$s %3$s</a>',
+				'<a href="%1$s" class="nav-link nav-link-dd" data-menu-trigger aria-haspopup="true" aria-expanded="false" aria-controls="%2$s">%3$s %4$s</a>',
 				esc_url( $item['url'] ),
+				esc_attr( build4u_menu_panel_id( $item ) ),
 				esc_html( $item['title'] ),
 				build4u_icon_svg( 'chevron', 14 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			);
-			echo '<div class="nav-menu mega-panel"><div class="mega-grid">';
-			foreach ( $item['children'] as $child ) {
-				$desc = trim( $child['desc'] );
-				echo '<a href="' . esc_url( $child['url'] ) . '" class="mega-item">';
-				echo '<span class="mega-ico">' . build4u_icon_svg( build4u_service_icon( $child['url'] ), 20 ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo '<span class="mega-txt"><strong>' . esc_html( $child['title'] ) . '</strong>';
-				if ( '' !== $desc ) {
-					echo '<small>' . esc_html( $desc ) . '</small>';
-				}
-				echo '</span>';
-				echo build4u_icon_svg( 'arrow', 14, 'mega-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo '</a>';
-			}
 			echo '</div>';
-			echo '<div class="mega-side">';
-			echo '<span class="mega-eyebrow">Not sure where to start?</span>';
-			echo '<p class="mega-note">Get a free CRM and website assessment. We review your forms, leads and search visibility, then tell you what to fix first.</p>';
-			echo '<a href="' . esc_url( home_url( '/contact/' ) ) . '" class="mega-cta">Book a free consultation' . build4u_icon_svg( 'arrow', 14 ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<ul class="mega-points"><li>Our own plugins, no bloat</li><li>Forms connect to your CRM</li><li>SEO built on research</li></ul>';
-			echo '</div></div></div>';
 		} else {
 			printf(
 				'<a href="%1$s" class="nav-link">%2$s</a>',
@@ -270,13 +367,57 @@ function build4u_render_desktop_nav() {
 }
 
 /**
+ * Render mega panels directly under the header so the pill's backdrop filter
+ * cannot become their containing block. Triggers and panels share aria-controls.
+ */
+function build4u_render_desktop_panels() {
+	foreach ( build4u_menu_tree( 'primary' ) as $item ) {
+		if ( empty( $item['children'] ) ) {
+			continue;
+		}
+		$panel_id = build4u_menu_panel_id( $item );
+		printf( '<div id="%s" class="nav-menu mega-panel" role="region" aria-label="%s" aria-hidden="true" inert>', esc_attr( $panel_id ), esc_attr( $item['title'] ) );
+		echo '<div class="mega-promo">';
+		echo '<span class="mega-eyebrow">' . build4u_navigation_icon( 'bolt', 24 ) . 'Our Services</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<h2 class="mega-title">Build Smarter.<br><span>Grow Faster.</span></h2>';
+		echo '<p class="mega-note">End-to-end digital solutions to scale your business with innovation and trust.</p>';
+		echo '<a href="' . esc_url( $item['url'] ) . '" class="mega-cta mega-explore">Explore Our Services ' . build4u_navigation_icon( 'arrow', 19 ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<svg class="mega-wave mega-wave-left" viewBox="0 0 370 115" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="mega-left-wave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08baf0"/><stop offset="1" stop-color="#8edcff"/></linearGradient></defs><path d="M0 35C55 42 100 78 145 100c65 30 145 18 225 15v28H0Z" fill="#89dfff" opacity=".68"/><path d="M0 42C45 48 80 70 120 90c65 32 155 25 250 25v28H0Z" fill="url(#mega-left-wave)"/></svg>';
+		echo '</div><div class="mega-grid">';
+		$solid = array( 'crm4u' => 'code', 'website4u' => 'globe-solid', 'seo4u' => 'search-solid', 'whatsapp4u' => 'whatsapp-solid', 'smo4u' => 'share-solid', 'marketing4u' => 'chart' );
+		foreach ( $item['children'] as $child ) {
+			$slug = build4u_service_slug( $child['url'] );
+			$icon = isset( $solid[ $slug ] ) ? $solid[ $slug ] : build4u_service_icon( $child['url'] );
+			$desc = build4u_desktop_service_description( $child );
+			echo '<a href="' . esc_url( $child['url'] ) . '" class="mega-item">';
+			echo '<span class="mega-ico">' . build4u_navigation_icon( $icon, 42 ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<span class="mega-txt"><strong>' . esc_html( $child['title'] ) . '</strong> ';
+			if ( '' !== $desc ) {
+				echo '<small>' . build4u_desktop_description_markup( $desc ) . '</small>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			echo '</span>';
+			echo '<span class="mega-arrow">' . build4u_navigation_icon( 'arrow', 18 ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '</a>';
+		}
+		echo '</div><div class="mega-side">';
+		echo '<span class="mega-eyebrow">' . build4u_navigation_icon( 'badge', 24 ) . 'Why Choose Build4U?</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<h2 class="mega-title mega-side-title">Your <span>Growth</span><br>Our Priority</h2>';
+		echo '<ul class="mega-points"><li>' . build4u_navigation_icon( 'check-circle', 19 ) . 'Scalable &amp; Reliable Solutions</li><li>' . build4u_navigation_icon( 'check-circle', 19 ) . 'Expert Team Support</li><li>' . build4u_navigation_icon( 'check-circle', 19 ) . '24/7 Assistance</li></ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<a href="' . esc_url( home_url( '/contact/' ) ) . '" class="mega-cta mega-project">Start Your Project ' . build4u_navigation_icon( 'arrow', 20 ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<img class="mega-art" src="' . esc_url( build4u_theme_asset_url( 'assets/navigation/growth.png' ) ) . '" width="286" height="310" alt="" decoding="async">';
+		echo '<svg class="mega-wave mega-wave-right" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="mega-right-wave" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#039ee8"/><stop offset="1" stop-color="#16c7f1"/></linearGradient></defs><path d="M0 120C110 115 180 90 260 65c60-18 105-20 140-40v95H0Z" fill="#8edfff" opacity=".72"/><path d="M0 120C100 120 180 85 240 70c65-18 110-24 160-42v92H0Z" fill="url(#mega-right-wave)"/></svg>';
+		echo '</div></div>';
+	}
+}
+
+/**
  * A simple icon for a non-service drawer link.
  *
  * @param string $url Link URL.
  * @return string
  */
 function build4u_drawer_icon( $url ) {
-	$map = array( 'solutions' => 'target', 'case-studies' => 'check', 'pricing' => 'tag', 'resources' => 'file', 'about' => 'info', 'contact' => 'mail', 'live-demo' => 'play' );
+	$map = array( 'solutions' => 'grid', 'case-studies' => 'clipboard', 'pricing' => 'tag', 'resources' => 'file', 'about' => 'info', 'contact' => 'mail', 'live-demo' => 'play' );
 	foreach ( $map as $slug => $icon ) {
 		if ( false !== strpos( $url, '/' . $slug ) ) {
 			return $icon;
@@ -292,38 +433,41 @@ function build4u_render_drawer_nav() {
 	$explore = false;
 	foreach ( build4u_menu_tree( 'primary' ) as $item ) {
 		if ( ! empty( $item['children'] ) ) {
-			printf( '<span class="drawer-label">%s</span>', esc_html( $item['title'] ) );
+			printf( '<span class="drawer-label">%s</span>', esc_html( 'Our Services' ) );
 			foreach ( $item['children'] as $child ) {
 				$desc = trim( $child['desc'] );
+				$slug = build4u_service_slug( $child['url'] );
+				$icon = build4u_service_icon( $child['url'] );
+				if ( 'whatsapp4u' === $slug ) { $icon = 'whatsapp-outline'; }
+				if ( 'marketing4u' === $slug ) { $icon = 'megaphone'; }
 				printf(
 					'<a href="%1$s" class="drawer-sub"><span class="drawer-link-icon" aria-hidden="true">%2$s</span><span class="drawer-link-copy"><strong>%3$s</strong>%4$s</span><span class="drawer-link-arrow" aria-hidden="true">%5$s</span></a>',
 					esc_url( $child['url'] ),
-					build4u_icon_svg( build4u_service_icon( $child['url'] ), 22 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					build4u_navigation_icon( $icon, 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					esc_html( $child['title'] ),
-					'' === $desc ? '' : '<small>' . esc_html( $desc ) . '</small>',
-					build4u_icon_svg( 'chevron', 15 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					'' === $desc ? '' : ' <small>' . esc_html( $desc ) . '</small>',
+					build4u_navigation_icon( 'chevron-right', 13 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				);
 			}
 			continue;
 		}
+		if ( false !== strpos( $item['url'], '/about' ) || false !== strpos( $item['url'], '/#live-demo' ) ) {
+			continue;
+		}
 		if ( ! $explore ) {
-			echo '<span class="drawer-label">Quick links</span>';
+			echo '<span class="drawer-label">Quick Links</span>';
+			echo '<button type="button" class="drawer-link drawer-theme" aria-pressed="false" aria-label="Dark Mode"><span class="drawer-link-icon" aria-hidden="true">' . build4u_navigation_icon( 'moon', 20, 'drawer-moon' ) . build4u_navigation_icon( 'sun', 20, 'drawer-sun' ) . '</span><span class="drawer-link-copy"><strong>Dark Mode</strong></span><span class="drawer-link-arrow" aria-hidden="true"></span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			$explore = true;
 		}
+		$title = 'contact us' === strtolower( $item['title'] ) ? 'Contact Us' : $item['title'];
 		printf(
 			'<a href="%1$s" class="drawer-link"><span class="drawer-link-icon" aria-hidden="true">%2$s</span><span class="drawer-link-copy"><strong>%3$s</strong></span><span class="drawer-link-arrow" aria-hidden="true">%4$s</span></a>',
 			esc_url( $item['url'] ),
-			build4u_icon_svg( build4u_drawer_icon( $item['url'] ), 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			esc_html( $item['title'] ),
-			build4u_icon_svg( 'chevron', 15 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			build4u_navigation_icon( build4u_drawer_icon( $item['url'] ), 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			esc_html( $title ),
+			build4u_navigation_icon( 'chevron-right', 13 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		);
 	}
-	printf(
-		'<a href="%1$s" class="drawer-link"><span class="drawer-link-icon" aria-hidden="true">%2$s</span><span class="drawer-link-copy"><strong>Live demo</strong></span><span class="drawer-link-arrow" aria-hidden="true">%3$s</span></a>',
-		esc_url( home_url( '/#live-demo' ) ),
-		build4u_icon_svg( 'play', 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		build4u_icon_svg( 'chevron', 15 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	);
 }
 
 /**

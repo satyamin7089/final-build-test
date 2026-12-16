@@ -5,9 +5,74 @@
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 
   function initTheme() {
-    document.documentElement.setAttribute('data-theme', 'light');
-    try { localStorage.removeItem('build4u-theme'); } catch (error) {}
-    $$('.theme-toggle').forEach((button) => button.remove());
+    const buttons = $$('.drawer-theme, .theme-toggle');
+    let theme = 'light';
+    try { if (localStorage.getItem('build4u-theme') === 'dark') theme = 'dark'; } catch (error) {}
+    const apply = (value) => {
+      document.documentElement.setAttribute('data-theme', value);
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(value === 'dark')));
+    };
+    apply(theme);
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      apply(theme);
+      try { localStorage.setItem('build4u-theme', theme); } catch (error) {}
+    }));
+  }
+  function initDesktopMenu() {
+    $$('[data-services-menu]').forEach((menu) => {
+      const trigger = $('[data-menu-trigger]', menu), panel = document.getElementById(trigger?.getAttribute('aria-controls') || '');
+      const header = menu.closest('.site-header');
+      if (!trigger || !panel || !header) return;
+      let dismissed = false, closeTimer;
+      const setOpen = (open) => {
+        clearTimeout(closeTimer);
+        menu.classList.toggle('is-open', open);
+        panel.classList.toggle('is-open', open);
+        header.classList.toggle('menu-open', !!$('.nav-dd.is-open', header));
+        trigger.setAttribute('aria-expanded', String(open));
+        panel.setAttribute('aria-hidden', String(!open));
+        panel.inert = !open;
+      };
+      const scheduleClose = () => {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => {
+          if (!menu.matches(':hover') && !panel.matches(':hover') && !menu.contains(document.activeElement) && !panel.contains(document.activeElement)) setOpen(false);
+        }, 160);
+      };
+      setOpen(false);
+      [menu, panel].forEach((area) => {
+        area.addEventListener('pointerenter', () => { if (window.matchMedia('(min-width: 1181px)').matches && !dismissed) { menu.classList.remove('is-dismissed'); panel.classList.remove('is-dismissed'); setOpen(true); } });
+        area.addEventListener('pointerleave', () => { if (!menu.contains(document.activeElement) && !panel.contains(document.activeElement)) { dismissed = false; menu.classList.remove('is-dismissed'); panel.classList.remove('is-dismissed'); } scheduleClose(); });
+        area.addEventListener('focusin', () => { if (!dismissed) setOpen(true); });
+        area.addEventListener('focusout', (event) => { if (!menu.contains(event.relatedTarget) && !panel.contains(event.relatedTarget)) scheduleClose(); });
+      });
+      trigger.addEventListener('keydown', (event) => {
+        const links = $$('a[href], button:not([disabled])', panel);
+        if ((event.key === 'ArrowDown' || (event.key === 'Tab' && !event.shiftKey)) && menu.classList.contains('is-open') && links.length) {
+          event.preventDefault(); links[0].focus({ preventScroll: true });
+        } else if (event.key === 'ArrowUp' && menu.classList.contains('is-open') && links.length) {
+          event.preventDefault(); links[links.length - 1].focus({ preventScroll: true });
+        }
+      });
+      panel.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') return;
+        const links = $$('a[href], button:not([disabled])', panel);
+        if (event.shiftKey && document.activeElement === links[0]) { event.preventDefault(); trigger.focus({ preventScroll: true }); }
+        else if (!event.shiftKey && document.activeElement === links[links.length - 1]) {
+          const next = menu.nextElementSibling?.matches('a, button') ? menu.nextElementSibling : $('.nav-actions a, .nav-actions button', header);
+          if (next) { event.preventDefault(); next.focus({ preventScroll: true }); }
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !menu.classList.contains('is-open')) return;
+        const panelHadFocus = panel.contains(document.activeElement);
+        dismissed = true; menu.classList.add('is-dismissed'); panel.classList.add('is-dismissed'); setOpen(false);
+        if (panelHadFocus) trigger.focus({ preventScroll: true });
+      });
+      trigger.addEventListener('blur', () => { if (!panel.contains(document.activeElement)) { dismissed = false; menu.classList.remove('is-dismissed'); panel.classList.remove('is-dismissed'); } });
+      window.addEventListener('resize', () => { if (!window.matchMedia('(min-width: 1181px)').matches) setOpen(false); }, { passive: true });
+    });
   }
   function initDrawer() {
     const drawer = $('.drawer'), backdrop = $('.drawer-backdrop');
@@ -180,7 +245,7 @@
       window.open('https://wa.me/917007607191?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }));
   }
-  function init() { initTheme(); initDrawer(); initFaqs(); initScrollEffects(); initModal(); initIndustries(); initContactForm(); initNewsletter(); }
+  function init() { initTheme(); initDesktopMenu(); initDrawer(); initFaqs(); initScrollEffects(); initModal(); initIndustries(); initContactForm(); initNewsletter(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
