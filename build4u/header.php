@@ -28,6 +28,8 @@ $build4u_desc  = build4u_seo_description( $build4u_data );
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="<?php echo esc_url( build4u_theme_asset_url( 'assets/brand/icon.png' ) ); ?>">
 
 <title><?php echo esc_html( $build4u_title ); ?></title>
 <?php if ( '' !== $build4u_desc ) : ?>
@@ -72,7 +74,7 @@ ob_start();
   </div>
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="Build4U home"><span class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#0b1322"></rect><rect x="10" y="27" width="6" height="11" rx="3" fill="#00d2ff" opacity="0.4"></rect><rect x="18" y="21" width="6" height="17" rx="3" fill="#00d2ff" opacity="0.65"></rect><rect x="26" y="15" width="6" height="23" rx="3" fill="#00d2ff" opacity="0.85"></rect><rect x="34" y="8" width="6" height="30" rx="3" fill="#00d2ff"></rect></svg></span>Build4U</a>
+      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="Build4U home"><?php echo build4u_brand_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
       <nav class="nav-links" aria-label="Primary">
         <?php build4u_render_desktop_nav(); ?></nav>
       <div class="nav-actions">
@@ -85,7 +87,7 @@ ob_start();
   </div>
   <aside id="build4u-drawer" class="drawer" aria-hidden="true" aria-label="Mobile menu" data-lenis-prevent="true" inert>
     <div class="drawer-head">
-      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="Build4U home"><span class="logo-mark"><img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/navigation/logo.png' ) ); ?>" width="33" height="34" alt="" decoding="async"></span>Build4U</a><button type="button" class="icon-btn" aria-label="Close menu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="Build4U home"><?php echo build4u_brand_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a><button type="button" class="icon-btn" aria-label="Close menu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
     </div>
     <div class="drawer-promo"><span class="drawer-promo-icon"><?php echo build4u_navigation_icon( 'rocket', 29 ); ?></span><span><strong>Build Smarter. Grow Faster.</strong><small>End-to-end digital solutions for your business.</small></span></div>
     <nav class="drawer-nav" aria-label="Mobile navigation">

@@ -20,6 +20,7 @@ ob_start();
     <div class="hero-spotlight" aria-hidden="true"></div>
     <div class="hero-glow a" aria-hidden="true"></div>
     <div class="hero-glow b" aria-hidden="true"></div>
+    <picture class="hero-banner-art" aria-hidden="true"><source srcset="<?php echo esc_url( build4u_theme_asset_url( 'assets/home/growth-background.webp' ) ); ?>" type="image/webp"><img src="<?php echo esc_url( build4u_theme_asset_url( 'assets/home/growth-background.png' ) ); ?>" width="285" height="365" alt="" decoding="async"></picture>
     <div class="container hero-grid">
       <div class="hero-copy">
         <span class="hero-kicker">
