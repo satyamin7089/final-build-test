@@ -23,7 +23,7 @@ $build4u_logo = build4u_theme_asset_url( 'assets/brand/logo.png' );
 <section id="partners" class="section b4u-trust-section b4u-partners" aria-labelledby="partners-title" data-home-section="partners">
   <div class="container">
     <div class="b4u-trust-heading">
-      <div><span class="b4u-trust-kicker"><i aria-hidden="true"></i> Better, together</span><h2 class="h2" id="partners-title">Trusted <em>Partners</em></h2><p>Good work grows through the right connections.</p></div>
+      <div class="b4u-trust-heading-copy"><span class="b4u-trust-kicker"><i aria-hidden="true"></i> Better, together</span><h2 class="h2" id="partners-title">Trusted <em>Partners</em></h2><p>Good work grows through the right connections.</p></div>
       <span class="b4u-trust-count" aria-hidden="true"><b>06</b><span>PARTNER<br>LOGOS</span></span>
     </div>
     <ul class="b4u-logo-grid" aria-label="Partner logo placeholders">
@@ -38,7 +38,7 @@ $build4u_logo = build4u_theme_asset_url( 'assets/brand/logo.png' );
 <section id="certifications" class="section b4u-trust-section b4u-certifications" aria-labelledby="certifications-title" data-home-section="certifications">
   <div class="container">
     <div class="b4u-trust-heading">
-      <div><span class="b4u-trust-kicker"><i aria-hidden="true"></i> Standards that matter</span><h2 class="h2" id="certifications-title">Certified</h2><p>A place for verified credentials and recognized standards.</p></div>
+      <div class="b4u-trust-heading-copy"><span class="b4u-trust-kicker"><i aria-hidden="true"></i> Standards that matter</span><h2 class="h2" id="certifications-title">Certified</h2><p>A place for verified credentials and recognized standards.</p></div>
       <span class="b4u-trust-count" aria-hidden="true"><b>06</b><span>CERTIFICATION<br>LOGOS</span></span>
     </div>
     <ul class="b4u-logo-grid" aria-label="Certification logo placeholders">
@@ -53,7 +53,7 @@ $build4u_logo = build4u_theme_asset_url( 'assets/brand/logo.png' );
 <section id="team" class="section b4u-trust-section b4u-team" aria-labelledby="team-title" data-home-section="team">
   <div class="container">
     <div class="b4u-trust-heading">
-      <div><span class="b4u-trust-kicker"><i aria-hidden="true"></i> The people behind the work</span><h2 class="h2" id="team-title">Our <em>Team</em></h2><p>Clear thinkers, careful builders and people who care about the details.</p></div>
+      <div class="b4u-trust-heading-copy"><span class="b4u-trust-kicker"><i aria-hidden="true"></i> The people behind the work</span><h2 class="h2" id="team-title">Our <em>Team</em></h2><p>Clear thinkers, careful builders and people who care about the details.</p></div>
       <span class="b4u-trust-count" aria-hidden="true"><b>06</b><span>TEAM<br>MEMBERS</span></span>
     </div>
     <ul class="b4u-team-grid" aria-label="Team member placeholders">

@@ -314,11 +314,14 @@ ob_start();
             <h3>Review</h3>
             <p>We review performance monthly and refine the calendar.</p></div></div></div></div></section>
   <section id="faq" class="section">
-    <div class="container faq-split">
-      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
+    <div class="container">
+      <div class="section-head b4u-section-intro">
         <span class="eyebrow">Frequently asked questions</span>
         <h2>SMO4U FAQs</h2>
         <p>Answers about scope, timelines and how we work with you.</p>
+      </div>
+      <div class="faq-split">
+      <div class="reveal in faq-aside" style="transition-delay: 0ms;">
         <div class="faq-contact">
           <h3 class="h3">Still need help? Contact us</h3>
           <ul>
@@ -407,7 +410,7 @@ ob_start();
                 <i></i>
                 <i></i></span></button>
             <div class="faq-a">
-              <div>Consistency and automation are visible in the first month. Enquiry growth depends on your offer and audience, so we review it monthly rather than promise a date.</div></div></div></div></div></div></section>
+              <div>Consistency and automation are visible in the first month. Enquiry growth depends on your offer and audience, so we review it monthly rather than promise a date.</div></div></div></div></div></div></div></section>
   <section class="section">
     <div class="container">
       <div class="reveal in section-head" style="transition-delay: 0ms;">
