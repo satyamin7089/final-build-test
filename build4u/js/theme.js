@@ -4,20 +4,9 @@
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 
-  function initTheme() {
-    const buttons = $$('.drawer-theme, .theme-toggle');
-    let theme = 'light';
-    try { if (localStorage.getItem('build4u-theme') === 'dark') theme = 'dark'; } catch (error) {}
-    const apply = (value) => {
-      document.documentElement.setAttribute('data-theme', value);
-      buttons.forEach((button) => button.setAttribute('aria-pressed', String(value === 'dark')));
-    };
-    apply(theme);
-    buttons.forEach((button) => button.addEventListener('click', () => {
-      theme = theme === 'dark' ? 'light' : 'dark';
-      apply(theme);
-      try { localStorage.setItem('build4u-theme', theme); } catch (error) {}
-    }));
+  function clearLegacyThemePreference() {
+    document.documentElement.setAttribute('data-theme', 'light');
+    try { localStorage.removeItem('build4u-theme'); } catch (error) {}
   }
   function initDesktopMenu() {
     $$('[data-services-menu]').forEach((menu) => {
@@ -245,7 +234,7 @@
       window.open('https://wa.me/917007607191?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
     }));
   }
-  function init() { initTheme(); initDesktopMenu(); initDrawer(); initFaqs(); initScrollEffects(); initModal(); initIndustries(); initContactForm(); initNewsletter(); }
+  function init() { clearLegacyThemePreference(); initDesktopMenu(); initDrawer(); initFaqs(); initScrollEffects(); initModal(); initIndustries(); initContactForm(); initNewsletter(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();

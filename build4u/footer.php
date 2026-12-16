@@ -18,7 +18,7 @@ ob_start();
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo footer-logo" aria-label="Build4U home"><span class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#0b1322"></rect><rect x="10" y="27" width="6" height="11" rx="3" fill="#00d2ff" opacity="0.4"></rect><rect x="18" y="21" width="6" height="17" rx="3" fill="#00d2ff" opacity="0.65"></rect><rect x="26" y="15" width="6" height="23" rx="3" fill="#00d2ff" opacity="0.85"></rect><rect x="34" y="8" width="6" height="30" rx="3" fill="#00d2ff"></rect></svg></span>Build4U</a>
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo footer-logo" aria-label="Build4U home"><?php echo build4u_brand_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
         <p class="footer-about">
           We provide the CRM solution and connect it to your website, then build the website, search visibility, WhatsApp, social presence and follow-up that feed it.
         </p>

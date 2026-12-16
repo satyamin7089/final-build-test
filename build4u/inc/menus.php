@@ -224,8 +224,6 @@ function build4u_navigation_icon( $name, $size = 24, $class = '' ) {
 		'check-circle' => '<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12 3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 		'rocket'    => '<path d="M14.2 3.6C17 2 20 2 22 2c0 2 0 5-1.6 7.8-1.2 2.1-3 3.8-5.4 5.2l-4-4c1.4-2.4 3.1-4.2 5.2-5.4Z" fill="currentColor"/><path d="m10.6 9.5-4.8.7L3 13l4.8.8m6.7-.6-.7 4.8L11 21l-.8-4.8M6.2 16.2l-2 2m3.5-.5-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="6.5" r="1.6" fill="#fff"/>',
 		'headset'   => '<path d="M3 13v-2a9 9 0 0 1 18 0v2M5 12H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Zm14 0h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2ZM20 18c0 2-2 3-5 3h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 21h3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
-		'moon'      => '<path d="M20.8 14.1A8.8 8.8 0 0 1 9.9 3.2 8.8 8.8 0 1 0 20.8 14.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-		'sun'       => '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 		'grid'      => '<rect x="3" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 		'clipboard' => '<rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="2" width="6" height="4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 12h6m-6 4h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 		'tag'       => '<path d="M20 13 11 22 2 13V3h10l8 8a2 2 0 0 1 0 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="8" r="1.3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
@@ -377,7 +375,7 @@ function build4u_render_desktop_panels() {
 		}
 		$panel_id = build4u_menu_panel_id( $item );
 		printf( '<div id="%s" class="nav-menu mega-panel" role="region" aria-label="%s" aria-hidden="true" inert>', esc_attr( $panel_id ), esc_attr( $item['title'] ) );
-		echo '<div class="mega-promo">';
+		echo '<div class="mega-content"><div class="mega-promo">';
 		echo '<span class="mega-eyebrow">' . build4u_navigation_icon( 'bolt', 24 ) . 'Our Services</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<h2 class="mega-title">Build Smarter.<br><span>Grow Faster.</span></h2>';
 		echo '<p class="mega-note">End-to-end digital solutions to scale your business with innovation and trust.</p>';
@@ -406,8 +404,21 @@ function build4u_render_desktop_panels() {
 		echo '<a href="' . esc_url( home_url( '/contact/' ) ) . '" class="mega-cta mega-project">Start Your Project ' . build4u_navigation_icon( 'arrow', 20 ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<img class="mega-art" src="' . esc_url( build4u_theme_asset_url( 'assets/navigation/growth.png' ) ) . '" width="286" height="310" alt="" decoding="async">';
 		echo '<svg class="mega-wave mega-wave-right" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="mega-right-wave" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#039ee8"/><stop offset="1" stop-color="#16c7f1"/></linearGradient></defs><path d="M0 120C110 115 180 90 260 65c60-18 105-20 140-40v95H0Z" fill="#8edfff" opacity=".72"/><path d="M0 120C100 120 180 85 240 70c65-18 110-24 160-42v92H0Z" fill="url(#mega-right-wave)"/></svg>';
-		echo '</div></div>';
+		echo '</div></div></div>';
 	}
+}
+
+/**
+ * The supplied Build4U wordmark, shared by the header, drawer and footer.
+ * The surrounding link provides the accessible name.
+ *
+ * @return string
+ */
+function build4u_brand_logo() {
+	return sprintf(
+		'<img class="brand-logo" src="%s" width="253" height="60" alt="" decoding="async">',
+		esc_url( build4u_theme_asset_url( 'assets/brand/logo.png' ) )
+	);
 }
 
 /**
@@ -456,7 +467,6 @@ function build4u_render_drawer_nav() {
 		}
 		if ( ! $explore ) {
 			echo '<span class="drawer-label">Quick Links</span>';
-			echo '<button type="button" class="drawer-link drawer-theme" aria-pressed="false" aria-label="Dark Mode"><span class="drawer-link-icon" aria-hidden="true">' . build4u_navigation_icon( 'moon', 20, 'drawer-moon' ) . build4u_navigation_icon( 'sun', 20, 'drawer-sun' ) . '</span><span class="drawer-link-copy"><strong>Dark Mode</strong></span><span class="drawer-link-arrow" aria-hidden="true"></span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			$explore = true;
 		}
 		$title = 'contact us' === strtolower( $item['title'] ) ? 'Contact Us' : $item['title'];
