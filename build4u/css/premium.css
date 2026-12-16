@@ -1,5 +1,5 @@
 /* Build4U shared polish. Loaded after page CSS so legacy shell rules cannot undo it. */
-:root { --b4u-h1: clamp(40px, 4.6vw, 56px); --b4u-h2: clamp(32px, 3.2vw, 40px); --b4u-h3: clamp(24px, 2.3vw, 28px); --b4u-body: 16px; --b4u-small: 14px; --b4u-card-shadow: 0 6px 18px rgba(15, 42, 66, .10); }
+:root { --b4u-h1: clamp(40px, 4.6vw, 56px); --b4u-h2: clamp(32px, 3.2vw, 40px); --b4u-h3: clamp(24px, 2.3vw, 28px); --b4u-body: 16px; --b4u-small: 14px; --b4u-card-shadow: 0 14px 30px rgba(15, 42, 66, .18), 0 4px 10px rgba(15, 42, 66, .10); --b4u-control-shadow: 0 8px 18px rgba(15, 42, 66, .16), 0 3px 6px rgba(15, 42, 66, .10); }
 
 /* WhatsApp controls share a high-contrast hover state, including the filled SVG. */
 .icon-whatsapp { display: inline-block; flex: 0 0 auto; color: #087f49; fill: currentColor !important; stroke: none !important; transition: color .22s ease; }
@@ -122,13 +122,14 @@ html.rd .drawer.open:not(.hero *) { visibility: visible; pointer-events: auto; t
 #industries .industry-toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 23px; }
 #industries .industry-filters { display: flex; flex-wrap: wrap; gap: 7px; min-width: 0; }
 #industries .industry-filter { min-height: 40px; padding: 7px 13px; border: 1px solid #d6e5ef !important; border-radius: 999px; color: #52677d; background: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: color .2s ease, border-color .2s ease, background .2s ease; }
-#industries .industry-filter:hover, #industries .industry-filter:focus-visible { color: #00708f; border-color: #66b9d0 !important; outline: 2px solid #00708f; outline-offset: 2px; }
+#industries .industry-filter:hover, #industries .industry-filter:focus-visible { color: #00708f; border-color: #d6e5ef !important; }
 #industries .industry-filter[aria-pressed="true"] { color: #fff; border-color: #00708f !important; background: #00708f; }
+#industries .industry-filter:focus-visible { outline: 2px solid #00708f; outline-offset: 2px; }
 #industries .industry-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; align-items: stretch; }
 #industries .industry-card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; height: 100%; overflow: hidden; border: 1px solid #d7e5ef; border-color: #d7e5ef !important; border-radius: 18px; color: #14283e; background: #fff; box-shadow: 0 4px 14px rgba(15, 42, 66, .06); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
 #industries .industry-card[hidden] { display: none !important; }
 #industries .industry-card::after { display: none !important; }
-#industries .industry-card:hover, #industries .industry-card:focus-visible { border-color: #62abc1 !important; box-shadow: var(--b4u-card-shadow); outline: none; }
+#industries .industry-card:hover, #industries .industry-card:focus-visible { border-color: #d7e5ef !important; box-shadow: var(--b4u-card-shadow); outline: none; }
 #industries .industry-card:focus-visible { outline: 2px solid #00708f !important; outline-offset: 3px; }
 #industries .industry-art { position: relative; display: block; flex: 0 0 auto; width: 100%; aspect-ratio: 8 / 5; overflow: hidden; background: #e8f4fb; border-bottom: 1px solid #dceaf3; }
 #industries .industry-art::after { display: none; }
@@ -150,15 +151,69 @@ html.rd .drawer.open:not(.hero *) { visibility: visible; pointer-events: auto; t
 @media (max-width: 760px) { #industries .industry-heading { align-items: flex-start; gap: 15px; margin-bottom: 25px; } #industries .industry-toolbar { align-items: flex-start; margin-bottom: 18px; } #industries .industry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; } }
 @media (max-width: 410px) { #industries .industry-grid { gap: 9px; } #industries .industry-card { border-radius: 13px; } #industries .industry-card-copy { gap: 5px; padding: 11px 9px 12px; } #industries .industry-card-copy > strong { font-size: 16px; } #industries .industry-card-copy > span { font-size: 14px; } #industries .industry-art-arrow { right: 7px; bottom: 7px; width: 24px; height: 24px; } #industries .industry-art-arrow svg { width: 13px; height: 13px; } }
 
-/* Restrained hover for every card; no tilt, spotlight, zoom or heavy glow. */
-.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg) { --lift: 0px; --rx: 0deg; --ry: 0deg; transform: none !important; transform-style: flat; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease; }
-.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg):hover, .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg):focus-visible { --lift: -2px; transform: translateY(-2px) !important; border-color: #62abc1 !important; box-shadow: var(--b4u-card-shadow) !important; }
-.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .contact-card, .contact-card-lg):active { transform: none !important; }
+/* A quiet 3D rise: movement and a grounded shadow, never a border or spotlight on hover. */
+.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .benefit, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .b4u-team-card, .b4u-logo-card, .contact-card, .contact-card-lg, .faq) { --lift: 0px; --rx: 0deg; --ry: 0deg; transform: none !important; transform-style: flat; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .benefit, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .b4u-team-card, .b4u-logo-card, .contact-card, .contact-card-lg, .faq):is(:hover, :focus-visible) { --lift: -6px; transform: translateY(-6px) !important; border-color: var(--b4u-rest-border, transparent) !important; box-shadow: var(--b4u-card-shadow) !important; }
+.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .benefit, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .b4u-team-card, .b4u-logo-card, .contact-card, .contact-card-lg, .faq):active { --lift: -2px; transform: translateY(-2px) !important; }
 .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price)::before, .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card)::after { display: none !important; }
 .rd main .b4u-service-card { opacity: 1 !important; animation: none !important; }
 .rd main :is(.industry-art, .b4u-service-photo, .b4u-story-image, .b4u-image-split-figure) img { transform: none !important; filter: none !important; transition: none !important; }
-.rd main :is(.b4u-service-card, .b4u-story-card) { border-color: var(--line) !important; }
-.rd main :is(.b4u-service-card, .b4u-story-card):hover, .rd main :is(.b4u-service-card, .b4u-story-card):focus-visible { border-color: #62abc1 !important; }
+.rd main :is(.b4u-service-card, .b4u-story-card) { --b4u-rest-border: var(--line); border-color: var(--line) !important; }
+.rd main .industry-card { --b4u-rest-border: #d7e5ef; }
+.rd main .eco-step.is-on { transform: translateY(-3px) !important; }
+.rd main .eco-step.is-on:is(:hover, :focus-visible) { transform: translateY(-6px) !important; }
+.rd main .faq:focus-within { box-shadow: var(--b4u-card-shadow) !important; }
+.rd main .faq:has(.faq-q:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+.rd main .faq:has(.faq-q:focus-visible):not(:hover) { transform: translateY(-4px) !important; }
+.rd main .faq-q:focus-visible { outline: none !important; box-shadow: none !important; }
+
+html.rd :is(.btn, .nav-demo, .icon-btn, .bar-item, .bar-top, .drawer-chat, .drawer-start, .mega-cta, .industry-filter, .eco-ghost, .eco-run, .eco-switch button, .chat-option, .tab, .b4u-team-socials a, .faq-contact li a, .modal-x, .svc-index-row, .channel, .contact-panel-list a, .marquee-pill) { transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease; }
+html.rd :is(.btn, .nav-demo, .icon-btn, .bar-item, .bar-top, .drawer-chat, .drawer-start, .mega-cta, .industry-filter, .eco-ghost, .eco-run, .eco-switch button, .chat-option, .tab, .b4u-team-socials a, .faq-contact li a, .modal-x, .svc-index-row, .channel, .contact-panel-list a, .marquee-pill):is(:hover, :focus-visible):not(:disabled) { transform: translateY(-3px) !important; box-shadow: var(--b4u-control-shadow) !important; }
+html.rd :is(.btn, .nav-demo, .icon-btn, .bar-item, .bar-top, .drawer-chat, .drawer-start, .mega-cta, .industry-filter, .eco-ghost, .eco-run, .eco-switch button, .chat-option, .tab, .b4u-team-socials a, .faq-contact li a, .modal-x, .svc-index-row, .channel, .contact-panel-list a, .marquee-pill):active:not(:disabled) { transform: translateY(-1px) !important; }
+html.rd .hero .btn-ghost:is(:hover, :focus-visible) { border-color: rgba(0, 210, 255, .45) !important; }
+html.rd .hero .btn-line:is(:hover, :focus-visible) { border-color: var(--line) !important; }
+html.rd .eco-toggle:hover:not(:focus-visible):not([aria-pressed="true"]) { outline-color: var(--line); }
+html.rd .eco-toggle:hover[aria-pressed="true"] { outline-color: rgba(0, 210, 255, .6); }
+html.rd .eco-ghost:hover:not(:focus-visible) { outline-color: rgba(0, 210, 255, .3); }
+html.rd :is(.btn, .nav-demo, .icon-btn, .bar-item, .bar-top, .drawer-chat, .drawer-start, .mega-cta, .industry-filter, .eco-ghost, .eco-run, .eco-switch button, .chat-option, .tab, .b4u-team-socials a, .faq-contact li a, .modal-x, .svc-index-row, .channel, .contact-panel-list a, .marquee-pill):hover:not(:focus-visible) { outline: none !important; }
+html.rd .eco-toggle:hover:not(:focus-visible) { outline: 1px solid var(--line) !important; }
+html.rd .eco-toggle:hover[aria-pressed="true"]:not(:focus-visible) { outline-color: rgba(0, 210, 255, .6) !important; }
+html.rd .eco-ghost:hover:not(:focus-visible) { outline: 1px solid rgba(0, 210, 255, .3) !important; }
+html.rd :is(.btn, .nav-demo, .icon-btn, .bar-item, .bar-top, .drawer-chat, .drawer-start, .mega-cta, .industry-filter, .eco-ghost, .eco-run, .eco-switch button, .chat-option, .tab, .b4u-team-socials a, .faq-contact li a, .modal-x, .svc-index-row, .channel, .contact-panel-list a, .marquee-pill):focus-visible { outline: 2px solid var(--accent-text) !important; outline-offset: 3px !important; }
+html.rd .drawer .drawer-nav > a:hover:not(:focus-visible), html.rd .drawer .drawer-nav > button:hover:not(:focus-visible) { outline: none !important; }
+html.rd .drawer .drawer-nav > a.drawer-sub:is(:hover, :focus-visible) { transform: translateY(-3px) !important; box-shadow: var(--b4u-control-shadow) !important; }
+html.rd .drawer .drawer-nav > a.drawer-sub:focus-visible { outline: 2px solid #0089d8 !important; outline-offset: -2px; }
+html.rd .nav-menu a.mega-item:is(:hover, :focus-visible) { transform: translateY(calc(-3px / .75)) !important; }
+html.rd .nav-menu a.mega-item:focus-visible { outline: 2px solid #0079b8 !important; outline-offset: 3px; }
+html.rd .nav-menu a.mega-item:hover:not(:focus-visible) { outline: none !important; }
+html.rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .eco-toggle):focus-visible { outline: 2px solid var(--accent-text) !important; outline-offset: 3px; }
+html.rd a[href*="wa.me"]:focus-visible, html.rd button:has(.icon-whatsapp):focus-visible { outline-color: #087f49 !important; }
+
+/* Heading areas use 70% of the section once; copy and split layouts retain their space. */
+.rd main .section-head { width: 70%; max-width: none; min-width: 0; }
+.rd main .section-head > :is(h1, h2, h3, .h2, .h3) { width: 100%; max-width: none; }
+.rd main .section-head > p { width: calc(100% / .7); max-width: min(720px, calc(100% / .7)); }
+.rd main .b4u-addition .section-head > p { max-width: min(640px, calc(100% / .7)); }
+.rd main :is(.industry-heading, .b4u-trust-heading) > div { width: 70%; max-width: none; }
+.rd main :is(.industry-heading, .b4u-trust-heading) > div > :is(h1, h2, h3, .h2) { width: 100%; max-width: none; }
+.rd main .industry-heading > div > p { width: calc(100% / .7); max-width: min(560px, calc(100% / .7)); }
+.rd main .b4u-trust-heading > div > p { width: calc(100% / .7); max-width: min(620px, calc(100% / .7)); }
+.rd main .hero-copy > .hero-title, .rd main .page-hero-copy > .page-title { width: min(100%, 70vw); max-width: none; overflow-wrap: anywhere; }
+.rd main .page-hero-grid.single .page-hero-copy { max-width: none; }
+.rd main .page-hero-grid.single .page-title { width: 70%; }
+.rd main :is(.b4u-image-split-copy, .b4u-human-copy, .b4u-journey-copy, .b4u-integration-copy, .b4u-proof-copy, .b4u-voice-copy, .b4u-final-copy) > :is(h1, h2, h3, .h2) { max-width: none; }
+.rd :is(h1, h2, h3, h4, .h2, .h3, .mega-title) :is(em, span) { color: inherit !important; }
+html.rd .mega-title span { background: none !important; -webkit-text-fill-color: currentColor !important; }
+.rd .hero-title .underline-wrap path { stroke: currentColor; }
+@media (max-width: 760px) {
+  .rd main .section-head, .rd main :is(.industry-heading, .b4u-trust-heading) > div { width: min(100%, max(70%, 240px)); }
+  .rd main .section-head > p { max-width: min(720px, calc(100vw - 40px), calc(100% / .7)); }
+  .rd main .b4u-addition .section-head > p { max-width: min(640px, calc(100vw - 40px), calc(100% / .7)); }
+  .rd main .industry-heading > div > p { max-width: min(560px, calc(100vw - 40px), calc(100% / .7)); }
+  .rd main .b4u-trust-heading > div > p { max-width: min(620px, calc(100vw - 40px), calc(100% / .7)); }
+  .rd main .hero-copy > .hero-title, .rd main .page-hero-copy > .page-title, .rd main .page-hero-grid.single .page-title { width: min(100%, max(70%, 240px)); }
+  .rd main :is(.b4u-image-split-copy, .b4u-human-copy, .b4u-journey-copy, .b4u-integration-copy, .b4u-proof-copy, .b4u-voice-copy, .b4u-final-copy) > :is(h1, h2, h3, .h2) { width: min(100%, max(70%, 240px)); }
+}
 
 /* Shared type scale. The legacy files are also normalised to a 14px minimum. */
 .rd body, body { font-size: var(--b4u-body); }
@@ -314,3 +369,9 @@ html.rd .footer-logo .brand-logo { width: clamp(142px, 13vw, 168px); }
 html.rd .drawer:not(.hero *) { border: 0 !important; }
 @media (max-width: 480px) { html.rd .site-header .logo .brand-logo { width: 130px; } }
 @media (max-height: 740px) { html.rd .drawer .drawer-nav > .drawer-sub { min-height: clamp(39px, 5.8vh, 45px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .benefit, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .b4u-team-card, .b4u-logo-card, .contact-card, .contact-card-lg, .faq):is(:hover, :focus-visible, :active), .rd main .eco-step.is-on, .rd main .eco-step.is-on:is(:hover, :focus-visible, :active), .rd main .faq:has(.faq-q:focus-visible):not(:hover) { transform: none !important; }
+  html.rd :is(.btn, .nav-demo, .icon-btn, .bar-item, .bar-top, .drawer-chat, .drawer-start, .mega-cta, .industry-filter, .eco-ghost, .eco-run, .eco-switch button, .chat-option, .tab, .b4u-team-socials a, .faq-contact li a, .modal-x, .svc-index-row, .channel, .contact-panel-list a, .marquee-pill):is(:hover, :focus-visible, :active):not(:disabled), html.rd .drawer .drawer-nav > a.drawer-sub:is(:hover, :focus-visible), html.rd .nav-menu a.mega-item:is(:hover, :focus-visible) { transform: none !important; }
+  html.rd :is(.btn, .nav-demo, .icon-btn, .bar-item, .bar-top, .drawer-chat, .drawer-start, .mega-cta, .industry-filter, .eco-ghost, .eco-run, .eco-switch button, .chat-option, .tab, .b4u-team-socials a, .faq-contact li a, .modal-x, .svc-index-row, .channel, .contact-panel-list a, .marquee-pill), .rd main :is(.industry-card, .b4u-service-card, .b4u-story-card, .svc-card, .bento-card, .goal-card, .price, .arch-card, .metric, .step, .inc-item, .problem-card, .flow-step, .pay-card, .kw-card, .auto-card, .usp-card, .why-card, .benefit, .eco-toggle, .eco-item, .eco-step, .b4u-visual-card, .b4u-quality-card, .b4u-team-card, .b4u-logo-card, .contact-card, .contact-card-lg, .faq) { transition: none !important; }
+}
