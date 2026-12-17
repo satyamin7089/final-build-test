@@ -12,10 +12,15 @@
 defined( 'ABSPATH' ) || exit;
 
 build4u_use_page( 'home' );
+wp_enqueue_style( 'build4u-home-growth', build4u_theme_asset_url( 'css/pages/home-growth.css' ), array(), null );
+wp_enqueue_script( 'build4u-home-growth', build4u_theme_asset_url( 'js/home-growth.js' ), array(), null, true );
 get_header();
-ob_start();
 ?>
 <main id="main">
+  <?php
+  get_template_part( 'template-parts/home-growth' );
+  ob_start();
+  ?>
   <section class="hero">
     <div class="hero-spotlight" aria-hidden="true"></div>
     <div class="hero-glow a" aria-hidden="true"></div>
