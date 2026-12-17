@@ -1,0 +1,4986 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build4U.in — One Ecosystem. Zero Missed Leads.</title>
+    <meta
+      name="description"
+      content="Build4U is your single end-to-end digital growth partner: Custom-coded Websites, Technical SEO, Social & Email Marketing, WhatsApp Automation, and a Built-in CRM that captures and assigns every lead automatically."
+    />
+
+    <!-- Google Fonts: Sora & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GSAP & ScrollTrigger + Lenis Smooth Scroll -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      defer
+    ></script>
+    <script
+      src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"
+      defer
+    ></script>
+
+    <style>
+      /* ==========================================================================
+       1. DESIGN SYSTEM & TOKENS
+       ========================================================================== */
+      :root {
+        --navy: #0b1626;
+        --brand-blue: #0096c7;
+        --bright-cyan: #00d2ff;
+        --deep-cyan: #00708f;
+        --bg: #f4f7fb;
+        --card: #ffffff;
+        --soft: #eef3f9;
+        --body: #26364d;
+        --muted: #5a6b82;
+        --border: #d5e0ec;
+
+        --grad-primary: linear-gradient(135deg, #0096c7 0%, #00d2ff 100%);
+        --grad-dark: linear-gradient(
+          135deg,
+          #0b1626 0%,
+          #0f2542 55%,
+          #00708f 100%
+        );
+        --shadow-sm: 0 4px 16px -2px rgba(11, 22, 38, 0.05);
+        --shadow-md: 0 16px 40px -8px rgba(11, 22, 38, 0.08);
+        --shadow-lg: 0 24px 64px -12px rgba(11, 22, 38, 0.14);
+        --shadow-cyan: 0 12px 32px -6px rgba(0, 150, 199, 0.32);
+
+        --radius-sm: 12px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-pill: 999px;
+
+        --font-head: "Sora", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+        --container: 1280px;
+        --header-h: 80px;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: auto;
+        background-color: var(--bg);
+        color: var(--body);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--body);
+        line-height: 1.6;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Lenis Recommended CSS */
+      html.lenis,
+      html.lenis body {
+        height: auto;
+      }
+      .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+      }
+      .lenis.lenis-smooth [data-lenis-prevent] {
+        overscroll-behavior: contain;
+      }
+      .lenis.lenis-stopped {
+        overflow: hidden;
+      }
+
+      /* Accessibility & Focus */
+      :focus-visible {
+        outline: 2px solid var(--brand-blue);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        background: var(--navy);
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: var(--radius-sm);
+        z-index: 9999;
+        text-decoration: none;
+        font-weight: 600;
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus {
+        top: 16px;
+      }
+
+      /* Custom Ambient Cursor Glow (Desktop Only) */
+      .cursor-glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 480px;
+        height: 480px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 210, 255, 0.11) 0%,
+          rgba(0, 150, 199, 0.04) 45%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+        transform: translate(-50%, -50%);
+        will-change: transform;
+        display: none;
+      }
+      @media (pointer: fine) {
+        .cursor-glow {
+          display: block;
+        }
+      }
+
+      /* Typography Helpers */
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-head {
+        font-family: var(--font-head);
+        color: var(--navy);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+      }
+
+      .text-gradient {
+        background: linear-gradient(
+          135deg,
+          var(--brand-blue) 0%,
+          var(--bright-cyan) 50%,
+          var(--deep-cyan) 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientFlow 6s ease infinite;
+      }
+
+      @keyframes gradientFlow {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        background: rgba(0, 150, 199, 0.08);
+        border: 1px solid rgba(0, 150, 199, 0.22);
+        border-radius: var(--radius-pill);
+        color: var(--deep-cyan);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin-bottom: 20px;
+      }
+      .eyebrow-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--brand-blue);
+        box-shadow: 0 0 0 4px rgba(0, 210, 255, 0.25);
+        animation: pulseDot 2s infinite;
+      }
+
+      @keyframes pulseDot {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.25);
+          opacity: 0.75;
+        }
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: var(--font-head);
+        font-size: 0.95rem;
+        font-weight: 600;
+        padding: 15px 28px;
+        border-radius: var(--radius-pill);
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          transform 0.3s var(--ease-out),
+          box-shadow 0.3s var(--ease-out),
+          border-color 0.3s ease,
+          background 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        will-change: transform;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: var(--grad-primary);
+        color: #ffffff;
+        box-shadow: var(--shadow-cyan);
+      }
+      .btn-primary:hover {
+        box-shadow: 0 16px 36px -4px rgba(0, 210, 255, 0.48);
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--navy);
+        border-color: var(--border);
+        backdrop-filter: blur(8px);
+      }
+      .btn-ghost:hover {
+        border-color: var(--brand-blue);
+        color: var(--brand-blue);
+        background: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-sm {
+        padding: 11px 22px;
+        font-size: 0.875rem;
+      }
+
+      /* ==========================================================================
+       2. HEADER & MOBILE NAVIGATION
+       ========================================================================== */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--header-h);
+        z-index: 100;
+        transition:
+          background 0.35s ease,
+          border-color 0.35s ease,
+          box-shadow 0.35s ease,
+          height 0.35s ease;
+        border-bottom: 1px solid transparent;
+      }
+
+      .site-header.is-scrolled {
+        background: rgba(244, 247, 251, 0.82);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom-color: var(--border);
+        box-shadow: 0 8px 32px rgba(11, 22, 38, 0.05);
+        height: 72px;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-family: var(--font-head);
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--navy);
+        letter-spacing: -0.03em;
+      }
+      .logo-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--navy);
+        display: grid;
+        place-items: center;
+        position: relative;
+        box-shadow: 0 4px 12px rgba(0, 150, 199, 0.25);
+      }
+      .logo-4u {
+        background: var(--grad-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 36px;
+      }
+      @media (min-width: 960px) {
+        .desktop-nav {
+          display: flex;
+        }
+      }
+
+      .nav-link {
+        color: var(--body);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9375rem;
+        position: relative;
+        padding: 6px 0;
+        transition: color 0.25s ease;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--grad-primary);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s var(--ease-out);
+      }
+      .nav-link:hover {
+        color: var(--navy);
+      }
+      .nav-link:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      .header-actions {
+        display: none;
+        align-items: center;
+        gap: 12px;
+      }
+      @media (min-width: 960px) {
+        .header-actions {
+          display: flex;
+        }
+      }
+
+      /* Hamburger Button */
+      .menu-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        cursor: pointer;
+        gap: 5px;
+        z-index: 110;
+        transition: border-color 0.2s ease;
+      }
+      @media (min-width: 960px) {
+        .menu-toggle {
+          display: none;
+        }
+      }
+      .menu-bar {
+        width: 20px;
+        height: 2px;
+        background: var(--navy);
+        border-radius: 2px;
+        transition:
+          transform 0.3s var(--ease-out),
+          opacity 0.2s ease;
+      }
+      .menu-toggle.is-active .menu-bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .menu-toggle.is-active .menu-bar:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.is-active .menu-bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* Mobile Full-Screen Overlay */
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: rgba(11, 22, 38, 0.97);
+        backdrop-filter: blur(20px);
+        z-index: 99;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px 32px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s var(--ease-out);
+      }
+      .mobile-menu.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .mobile-nav-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin-bottom: 40px;
+      }
+      .mobile-nav-link {
+        font-family: var(--font-head);
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+        font-weight: 700;
+        color: #ffffff;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        transform: translateY(20px);
+        opacity: 0;
+        transition:
+          transform 0.4s var(--ease-out),
+          opacity 0.4s ease,
+          color 0.2s ease;
+      }
+      .mobile-menu.is-open .mobile-nav-link {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .mobile-nav-link:hover {
+        color: var(--bright-cyan);
+      }
+
+      /* ==========================================================================
+       3. HERO SECTION & RADIAL ECOSYSTEM DIAGRAM
+       ========================================================================== */
+      .hero {
+        padding: calc(var(--header-h) + 40px) 0 88px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Background Decorative Grid */
+      .hero-bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(0, 150, 199, 0.16) 1px,
+          transparent 1px
+        );
+        background-size: 28px 28px;
+        mask-image: radial-gradient(
+          ellipse 80% 70% at 50% 40%,
+          #000 35%,
+          transparent 100%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 80% 70% at 50% 40%,
+          #000 35%,
+          transparent 100%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 56px;
+        align-items: center;
+      }
+      @media (min-width: 1024px) {
+        .hero {
+          padding: calc(var(--header-h) + 64px) 0 112px;
+        }
+        .hero-grid {
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: 48px;
+        }
+      }
+
+      .hero-title {
+        font-size: clamp(2.35rem, 4.6vw, 4.1rem);
+        font-weight: 800;
+        margin-bottom: 24px;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-sub {
+        font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+        color: var(--body);
+        max-width: 580px;
+        margin-bottom: 36px;
+        line-height: 1.65;
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 48px;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+      }
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .stat-num {
+        font-family: var(--font-head);
+        font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+        font-weight: 800;
+        color: var(--navy);
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+      }
+      .stat-num .cyan {
+        color: var(--brand-blue);
+      }
+      .stat-label {
+        font-size: 0.84rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      /* RIGHT: Signature Ecosystem Diagram */
+      .ecosystem-stage {
+        position: relative;
+        width: 100%;
+        max-width: 580px;
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+      }
+
+      .ecosystem-glow {
+        position: absolute;
+        inset: 10%;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 210, 255, 0.2) 0%,
+          rgba(0, 150, 199, 0.06) 55%,
+          transparent 72%
+        );
+        filter: blur(20px);
+        z-index: 0;
+        animation: breatheGlow 5s ease-in-out infinite;
+      }
+
+      @keyframes breatheGlow {
+        0%,
+        100% {
+          transform: scale(0.96);
+          opacity: 0.85;
+        }
+        50% {
+          transform: scale(1.06);
+          opacity: 1;
+        }
+      }
+
+      .ecosystem-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Orbit Rings & Spokes */
+      .orbit-ring {
+        fill: none;
+        stroke: var(--border);
+        stroke-width: 1.25;
+        stroke-dasharray: 5 6;
+      }
+      .spoke-line {
+        fill: none;
+        stroke: rgba(0, 150, 199, 0.28);
+        stroke-width: 2;
+        transition:
+          stroke 0.3s ease,
+          stroke-width 0.3s ease;
+      }
+      .spoke-line.is-active {
+        stroke: var(--bright-cyan);
+        stroke-width: 3.2;
+        filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.6));
+      }
+
+      /* Satellite Node Group */
+      .eco-node {
+        cursor: pointer;
+        transition: transform 0.35s var(--ease-out);
+      }
+      .eco-node-bg {
+        fill: var(--card);
+        stroke: var(--border);
+        stroke-width: 2;
+        transition:
+          stroke 0.3s ease,
+          fill 0.3s ease,
+          filter 0.3s ease;
+        filter: drop-shadow(0 10px 20px rgba(11, 22, 38, 0.08));
+      }
+      .eco-node:hover .eco-node-bg,
+      .eco-node:focus .eco-node-bg,
+      .eco-node.is-active .eco-node-bg {
+        stroke: var(--bright-cyan);
+        filter: drop-shadow(0 12px 26px rgba(0, 150, 199, 0.28));
+      }
+      .eco-node-label {
+        font-family: var(--font-head);
+        font-size: 12px;
+        font-weight: 700;
+        fill: var(--navy);
+        text-anchor: middle;
+      }
+      .eco-node-sub {
+        font-family: var(--font-body);
+        font-size: 10px;
+        font-weight: 500;
+        fill: var(--muted);
+        text-anchor: middle;
+      }
+
+      /* Floating Interactive Tooltip Card on Ecosystem */
+      .eco-tooltip {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(92%, 400px);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(0, 150, 199, 0.35);
+        border-radius: var(--radius-md);
+        padding: 14px 18px;
+        box-shadow: var(--shadow-md);
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition:
+          transform 0.3s var(--ease-out),
+          border-color 0.3s ease;
+      }
+      .eco-tooltip-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: var(--grad-primary);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      .eco-tooltip-content {
+        flex: 1;
+      }
+      .eco-tooltip-title {
+        font-family: var(--font-head);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 2px;
+      }
+      .eco-tooltip-badge {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--deep-cyan);
+        background: rgba(0, 210, 255, 0.14);
+        padding: 2px 8px;
+        border-radius: 99px;
+      }
+      .eco-tooltip-desc {
+        font-size: 0.8125rem;
+        color: var(--body);
+        line-height: 1.4;
+      }
+
+      /* ==========================================================================
+       4. CAPABILITIES MARQUEE STRIP
+       ========================================================================== */
+      .marquee-section {
+        background: var(--navy);
+        color: #ffffff;
+        padding: 18px 0;
+        overflow: hidden;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+        z-index: 3;
+      }
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marqueeScroll 32s linear infinite;
+      }
+      .marquee-section:hover .marquee-track {
+        animation-play-state: paused;
+      }
+      .marquee-group {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        padding-right: 36px;
+      }
+      .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--font-head);
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: rgba(255, 255, 255, 0.9);
+        white-space: nowrap;
+      }
+      .marquee-sep {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--bright-cyan);
+        box-shadow: 0 0 10px var(--bright-cyan);
+      }
+
+      @keyframes marqueeScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ==========================================================================
+       5. "NOTHING WORKS ALONE" — PHILOSOPHY CHAIN
+       ========================================================================== */
+      .philosophy-section {
+        padding: 112px 0;
+        background: var(--soft);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 740px;
+        margin: 0 auto 64px;
+      }
+      .section-title {
+        font-size: clamp(2rem, 3.6vw, 3.1rem);
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+      .section-subtitle {
+        font-size: clamp(1rem, 1.25vw, 1.15rem);
+        color: var(--muted);
+      }
+
+      .chain-wrapper {
+        position: relative;
+        padding: 16px 0;
+      }
+
+      /* Connecting SVG Line Behind Cards */
+      .chain-svg-desktop {
+        display: none;
+        position: absolute;
+        top: 50%;
+        left: 5%;
+        width: 90%;
+        height: 16px;
+        transform: translateY(-50%);
+        z-index: 1;
+        overflow: visible;
+      }
+      @media (min-width: 1080px) {
+        .chain-svg-desktop {
+          display: block;
+        }
+      }
+
+      .chain-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        position: relative;
+        z-index: 2;
+      }
+      @media (min-width: 768px) {
+        .chain-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1080px) {
+        .chain-grid {
+          grid-template-columns: repeat(5, 1fr);
+          gap: 18px;
+        }
+      }
+
+      .chain-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 26px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        box-shadow: var(--shadow-sm);
+        transition:
+          transform 0.4s var(--ease-out),
+          border-color 0.4s ease,
+          box-shadow 0.4s ease;
+        position: relative;
+      }
+
+      .chain-card.is-lit {
+        border-color: var(--brand-blue);
+        box-shadow: 0 16px 36px -8px rgba(0, 150, 199, 0.18);
+        transform: translateY(-6px);
+      }
+
+      .chain-step-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .chain-num {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--soft);
+        color: var(--muted);
+        font-family: var(--font-head);
+        font-size: 0.82rem;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        transition:
+          background 0.35s ease,
+          color 0.35s ease;
+      }
+      .chain-card.is-lit .chain-num {
+        background: rgba(0, 150, 199, 0.14);
+        color: var(--brand-blue);
+      }
+
+      .chain-status-icon {
+        color: var(--muted);
+        transition:
+          color 0.35s ease,
+          transform 0.35s ease;
+      }
+      .chain-card.is-lit .chain-status-icon {
+        color: var(--brand-blue);
+        transform: scale(1.1);
+      }
+
+      .chain-quote {
+        font-family: var(--font-head);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--navy);
+        line-height: 1.35;
+      }
+
+      .chain-caption {
+        font-size: 0.84rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      /* Final Card (#5) - Elevated Gradient */
+      .chain-card.chain-card-final {
+        background: var(--grad-dark);
+        border-color: var(--bright-cyan);
+        color: #ffffff;
+      }
+      .chain-card.chain-card-final .chain-quote {
+        color: #ffffff;
+      }
+      .chain-card.chain-card-final .chain-caption {
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .chain-card.chain-card-final .chain-num {
+        background: var(--grad-primary);
+        color: #ffffff;
+      }
+      .chain-card.chain-card-final.is-lit {
+        box-shadow: 0 20px 48px -6px rgba(0, 210, 255, 0.4);
+        transform: translateY(-10px) scale(1.02);
+      }
+
+      /* ==========================================================================
+       6. FIVE SERVICE SECTIONS (ALTERNATING + INTERACTIVE DIAGRAMS)
+       ========================================================================== */
+      .services-wrapper {
+        padding: 96px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 120px;
+      }
+
+      .service-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      @media (min-width: 992px) {
+        .service-row {
+          grid-template-columns: 1fr 1fr;
+          gap: 64px;
+        }
+        .service-row.is-reversed .service-copy {
+          order: 2;
+        }
+        .service-row.is-reversed .service-visual {
+          order: 1;
+        }
+      }
+
+      .service-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-head);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--brand-blue);
+        background: rgba(0, 150, 199, 0.1);
+        padding: 6px 14px;
+        border-radius: var(--radius-pill);
+        margin-bottom: 18px;
+      }
+
+      .service-title {
+        font-size: clamp(1.85rem, 3vw, 2.65rem);
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+
+      .service-desc {
+        font-size: 1.05rem;
+        color: var(--body);
+        margin-bottom: 28px;
+        line-height: 1.65;
+      }
+
+      /* Glossary Term Rows */
+      .glossary-list {
+        border-top: 1px solid var(--border);
+        margin-bottom: 28px;
+      }
+      .glossary-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+        transition:
+          padding-left 0.25s ease,
+          background 0.25s ease;
+      }
+      @media (min-width: 640px) {
+        .glossary-item {
+          flex-direction: row;
+          align-items: baseline;
+          gap: 12px;
+        }
+      }
+      .glossary-item:hover {
+        padding-left: 8px;
+      }
+      .glossary-term {
+        font-family: var(--font-head);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--navy);
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .glossary-term::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--brand-blue);
+      }
+      .glossary-def {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .explore-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--deep-cyan);
+        text-decoration: none;
+        transition:
+          gap 0.25s var(--ease-out),
+          color 0.2s ease;
+      }
+      .explore-link:hover {
+        gap: 14px;
+        color: var(--brand-blue);
+      }
+
+      /* Visual Stage Container for Each Service */
+      .visual-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        box-shadow: var(--shadow-md);
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.4s var(--ease-out),
+          border-color 0.35s ease,
+          box-shadow 0.4s ease;
+      }
+      .visual-card:hover {
+        border-color: rgba(0, 210, 255, 0.6);
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-4px);
+      }
+
+      /* --- DIAGRAM 01: Website4U Browser Mockup --- */
+      .browser-win {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--bg);
+        overflow: hidden;
+      }
+      .browser-bar {
+        background: var(--navy);
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .browser-dots {
+        display: flex;
+        gap: 6px;
+      }
+      .browser-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .browser-dots span:nth-child(1) {
+        background: #ff5f56;
+      }
+      .browser-dots span:nth-child(2) {
+        background: #ffbd2e;
+      }
+      .browser-dots span:nth-child(3) {
+        background: #27c93f;
+      }
+      .browser-url {
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.75rem;
+        padding: 4px 14px;
+        border-radius: 99px;
+        font-family: monospace;
+      }
+      .browser-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .wb-part {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        transition:
+          transform 0.5s var(--ease-out),
+          opacity 0.5s ease;
+      }
+      .wb-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .wb-hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 12px;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 150, 199, 0.06),
+          rgba(0, 210, 255, 0.12)
+        );
+        border-color: rgba(0, 150, 199, 0.25);
+      }
+      .wb-form {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--navy);
+        color: #fff;
+      }
+      .custom-callout-badge {
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(11, 22, 38, 0.95);
+        color: var(--bright-cyan);
+        font-family: var(--font-head);
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: var(--radius-pill);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* --- DIAGRAM 02: SEO4U Chart & SERP Climb --- */
+      .seo-stage {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .seo-chart-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 18px;
+        position: relative;
+      }
+      .seo-serp-card {
+        background: var(--card);
+        border: 2px solid var(--brand-blue);
+        border-radius: var(--radius-md);
+        padding: 16px 20px;
+        box-shadow: 0 12px 28px rgba(0, 150, 199, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .serp-rank-badge {
+        min-width: 68px;
+        height: 68px;
+        border-radius: 14px;
+        background: var(--grad-primary);
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+      }
+      .serp-rank-num {
+        font-size: 1.45rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .serp-rank-label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        opacity: 0.9;
+      }
+
+      /* --- DIAGRAM 03: Marketing4U Fanned Cards --- */
+      .mkt-fan-stage {
+        position: relative;
+        min-height: 310px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 0;
+      }
+      .mkt-card {
+        width: min(100%, 300px);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 18px;
+        box-shadow: var(--shadow-md);
+        transition:
+          transform 0.45s var(--ease-out),
+          border-color 0.3s ease;
+      }
+      .mkt-card-back {
+        position: absolute;
+        transform: translate(-28px, -18px) rotate(-6deg) scale(0.94);
+        background: var(--soft);
+        z-index: 1;
+      }
+      .mkt-card-mid {
+        position: absolute;
+        transform: translate(28px, 16px) rotate(6deg) scale(0.95);
+        background: var(--soft);
+        z-index: 2;
+      }
+      .mkt-card-front {
+        position: relative;
+        z-index: 3;
+        border-color: var(--brand-blue);
+      }
+      .visual-card:hover .mkt-card-back {
+        transform: translate(-54px, -24px) rotate(-11deg) scale(0.95);
+      }
+      .visual-card:hover .mkt-card-mid {
+        transform: translate(54px, 22px) rotate(11deg) scale(0.95);
+      }
+      .mkt-metrics-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+      .mkt-metric {
+        text-align: center;
+        background: var(--bg);
+        padding: 8px 6px;
+        border-radius: 8px;
+      }
+      .mkt-metric-val {
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: var(--navy);
+      }
+      .mkt-metric-lbl {
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+
+      /* --- DIAGRAM 04: WhatsApp4U Phone Mockup --- */
+      .wa-phone {
+        max-width: 340px;
+        margin: 0 auto;
+        background: var(--navy);
+        border-radius: 28px;
+        padding: 10px;
+        box-shadow: var(--shadow-lg);
+        border: 2px solid rgba(0, 210, 255, 0.3);
+      }
+      .wa-screen {
+        background: #eef3f9;
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .wa-header {
+        background: #075e54;
+        color: #ffffff;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .wa-bot-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .wa-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--grad-primary);
+        display: grid;
+        place-items: center;
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: 0.75rem;
+      }
+      .wa-chat-body {
+        padding: 16px 14px;
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: relative;
+      }
+      .wa-msg {
+        max-width: 85%;
+        padding: 10px 13px;
+        border-radius: 14px;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s var(--ease-out);
+      }
+      .wa-msg.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .wa-msg-user {
+        align-self: flex-start;
+        background: #ffffff;
+        color: var(--navy);
+        border-bottom-left-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      }
+      .wa-msg-bot {
+        align-self: flex-end;
+        background: #dcf8c6;
+        color: #0b1626;
+        border-bottom-right-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      }
+      .wa-msg-crm {
+        align-self: center;
+        max-width: 96%;
+        background: var(--navy);
+        color: var(--bright-cyan);
+        font-family: var(--font-head);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 99px;
+        text-align: center;
+      }
+      .wa-typing {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #ffffff;
+        padding: 8px 12px;
+        border-radius: 12px;
+        align-self: flex-start;
+        font-size: 0.72rem;
+        color: var(--muted);
+        transition: opacity 0.25s ease;
+      }
+      .wa-typing.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+        height: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      .wa-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--brand-blue);
+        animation: pulseDot 1s infinite;
+      }
+      .wa-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .wa-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      /* --- DIAGRAM 05: CRM Pipeline Board --- */
+      .crm-board {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: relative;
+      }
+      .crm-cols {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        background: var(--bg);
+        padding: 12px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        position: relative;
+        min-height: 195px;
+      }
+      .crm-col {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .crm-col.is-active-col {
+        border-style: solid;
+        border-color: var(--brand-blue);
+        background: #ffffff;
+      }
+      .crm-col-head {
+        font-family: var(--font-head);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .crm-travel-card {
+        background: var(--navy);
+        color: #ffffff;
+        border-radius: 8px;
+        padding: 10px 8px;
+        box-shadow: 0 8px 20px rgba(0, 150, 199, 0.28);
+        border-left: 3px solid var(--bright-cyan);
+        font-size: 0.72rem;
+        transition: transform 0.5s var(--ease-out);
+      }
+      .crm-toast {
+        background: var(--card);
+        border: 1px solid var(--brand-blue);
+        border-radius: var(--radius-pill);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: var(--shadow-sm);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--navy);
+        transform: translateY(6px);
+        opacity: 0.75;
+        transition:
+          transform 0.35s var(--ease-out),
+          opacity 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .crm-toast.is-popped {
+        transform: translateY(0);
+        opacity: 1;
+        box-shadow: 0 10px 24px rgba(0, 150, 199, 0.2);
+      }
+
+      /* ==========================================================================
+       7. THE WORKFLOW — SCROLL-DRIVEN CENTERPIECE
+       ========================================================================== */
+      .workflow-section {
+        background: var(--navy);
+        color: #ffffff;
+        padding: 96px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .workflow-bg-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 780px;
+        height: 420px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(
+          ellipse,
+          rgba(0, 150, 199, 0.22) 0%,
+          rgba(0, 210, 255, 0.05) 55%,
+          transparent 75%
+        );
+        pointer-events: none;
+      }
+
+      .workflow-header {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 56px;
+      }
+      .workflow-header .section-title {
+        color: #ffffff;
+      }
+      .workflow-header .section-subtitle {
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .workflow-stage {
+        position: relative;
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      /* Desktop SVG Serpentine Path */
+      .workflow-svg-wrap {
+        display: none;
+      }
+      @media (min-width: 992px) {
+        .workflow-svg-wrap {
+          display: block;
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          z-index: 1;
+        }
+      }
+
+      .workflow-nodes-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        position: relative;
+        z-index: 2;
+      }
+      @media (min-width: 640px) {
+        .workflow-nodes-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 992px) {
+        .workflow-nodes-grid {
+          grid-template-columns: repeat(3, 1fr);
+          row-gap: 56px;
+          column-gap: 36px;
+        }
+      }
+
+      .wf-node {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius-md);
+        padding: 24px;
+        backdrop-filter: blur(10px);
+        transition:
+          transform 0.4s var(--ease-out),
+          border-color 0.4s ease,
+          background 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+      .wf-node.is-illuminated {
+        background: rgba(0, 150, 199, 0.14);
+        border-color: var(--bright-cyan);
+        box-shadow: 0 16px 40px -8px rgba(0, 210, 255, 0.28);
+        transform: translateY(-6px);
+      }
+
+      .wf-node-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .wf-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--bright-cyan);
+        display: grid;
+        place-items: center;
+        transition:
+          background 0.35s ease,
+          color 0.35s ease;
+      }
+      .wf-node.is-illuminated .wf-icon-box {
+        background: var(--grad-primary);
+        color: #ffffff;
+      }
+      .wf-step-tag {
+        font-family: var(--font-head);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 4px 10px;
+        border-radius: 99px;
+      }
+      .wf-node.is-illuminated .wf-step-tag {
+        color: var(--bright-cyan);
+        background: rgba(0, 210, 255, 0.14);
+      }
+
+      .wf-node-title {
+        font-family: var(--font-head);
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 8px;
+      }
+      .wf-node-desc {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.5;
+      }
+
+      .workflow-progress-bar {
+        max-width: 460px;
+        margin: 48px auto 0;
+        background: rgba(255, 255, 255, 0.08);
+        height: 6px;
+        border-radius: 99px;
+        overflow: hidden;
+        position: relative;
+      }
+      .workflow-progress-fill {
+        width: 16%;
+        height: 100%;
+        background: var(--grad-primary);
+        border-radius: 99px;
+        transition: width 0.2s ease;
+      }
+
+      /* ==========================================================================
+       8. WHY CUSTOM-BUILT (TOGGLE + 3D TILT COMPARISON CARDS)
+       ========================================================================== */
+      .custom-section {
+        padding: 112px 0;
+        background: var(--bg);
+      }
+
+      .toggle-bar-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 48px;
+      }
+      .arch-toggle {
+        display: inline-flex;
+        background: var(--soft);
+        border: 1px solid var(--border);
+        padding: 6px;
+        border-radius: var(--radius-pill);
+        gap: 6px;
+      }
+      .arch-btn {
+        font-family: var(--font-head);
+        font-size: 0.875rem;
+        font-weight: 700;
+        padding: 10px 22px;
+        border-radius: var(--radius-pill);
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        transition:
+          background 0.3s ease,
+          color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .arch-btn.is-selected {
+        background: var(--navy);
+        color: #ffffff;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .comparison-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-bottom: 36px;
+      }
+      @media (min-width: 900px) {
+        .comparison-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .comp-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 36px 32px;
+        box-shadow: var(--shadow-sm);
+        transition:
+          transform 0.25s ease,
+          border-color 0.35s ease,
+          box-shadow 0.35s ease,
+          opacity 0.35s ease;
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      .comp-card.is-dimmed {
+        opacity: 0.62;
+      }
+      .comp-card-bad {
+        background: var(--soft);
+      }
+      .comp-card-good {
+        border: 2px solid var(--brand-blue);
+        box-shadow: var(--shadow-md);
+        position: relative;
+      }
+
+      .comp-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-head);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 5px 12px;
+        border-radius: 99px;
+        margin-bottom: 16px;
+      }
+      .comp-badge-bad {
+        background: rgba(220, 38, 38, 0.1);
+        color: #b91c1c;
+      }
+      .comp-badge-good {
+        background: rgba(0, 150, 199, 0.12);
+        color: var(--deep-cyan);
+      }
+
+      .comp-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .comp-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 0.95rem;
+        color: var(--body);
+      }
+
+      /* Live Morphing Benchmark Bar */
+      .morph-benchmark {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 24px 28px;
+        box-shadow: var(--shadow-sm);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: center;
+      }
+      @media (min-width: 768px) {
+        .morph-benchmark {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .bm-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .bm-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+      .bm-val {
+        font-family: var(--font-head);
+        font-weight: 700;
+        color: var(--navy);
+      }
+      .bm-track {
+        height: 8px;
+        background: var(--soft);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .bm-fill {
+        height: 100%;
+        background: var(--grad-primary);
+        border-radius: 99px;
+        transition:
+          width 0.6s var(--ease-out),
+          background 0.4s ease;
+      }
+
+      /* ==========================================================================
+       9. CTA SECTION & INTERACTIVE AUDIT DRAWER
+       ========================================================================== */
+      .cta-section {
+        padding: 96px 0;
+      }
+      .cta-box {
+        background: var(--grad-dark);
+        border-radius: var(--radius-lg);
+        padding: clamp(44px, 6vw, 80px) clamp(24px, 5vw, 64px);
+        text-align: center;
+        color: #ffffff;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid rgba(0, 210, 255, 0.3);
+      }
+      .cta-orb {
+        position: absolute;
+        width: 480px;
+        height: 480px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 210, 255, 0.28) 0%,
+          transparent 70%
+        );
+        top: -220px;
+        right: -120px;
+        pointer-events: none;
+      }
+      .cta-title {
+        color: #ffffff;
+        font-size: clamp(2rem, 4vw, 3.35rem);
+        font-weight: 800;
+        max-width: 760px;
+        margin: 0 auto 20px;
+      }
+      .cta-sub {
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 1.1rem;
+        max-width: 580px;
+        margin: 0 auto 36px;
+      }
+      .cta-micro {
+        margin-top: 16px;
+        font-size: 0.84rem;
+        color: rgba(255, 255, 255, 0.68);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      /* Inline Quick Audit Form */
+      .audit-form {
+        max-width: 680px;
+        margin: 32px auto 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.07);
+        padding: 12px;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(12px);
+      }
+      @media (min-width: 720px) {
+        .audit-form {
+          grid-template-columns: 1fr 1fr auto;
+          border-radius: var(--radius-pill);
+          padding: 8px;
+        }
+      }
+      .audit-input {
+        background: rgba(11, 22, 38, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        padding: 14px 18px;
+        border-radius: var(--radius-pill);
+        font-family: var(--font-body);
+        font-size: 0.92rem;
+        outline: none;
+        transition: border-color 0.25s ease;
+      }
+      .audit-input::placeholder {
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .audit-input:focus {
+        border-color: var(--bright-cyan);
+      }
+      .audit-feedback {
+        margin-top: 14px;
+        font-family: var(--font-head);
+        font-size: 0.9rem;
+        color: var(--bright-cyan);
+        min-height: 24px;
+      }
+
+      /* ==========================================================================
+       10. FOOTER
+       ========================================================================== */
+      .site-footer {
+        background: var(--navy);
+        color: rgba(255, 255, 255, 0.75);
+        padding: 80px 0 36px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-bottom: 56px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      @media (min-width: 640px) {
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 992px) {
+        .footer-grid {
+          grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+        }
+      }
+      .footer-logo {
+        color: #ffffff;
+        margin-bottom: 14px;
+      }
+      .footer-tagline {
+        font-size: 0.92rem;
+        color: rgba(255, 255, 255, 0.68);
+        max-width: 280px;
+        margin-bottom: 24px;
+      }
+      .social-row {
+        display: flex;
+        gap: 12px;
+      }
+      .social-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+        transition:
+          background 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s ease;
+      }
+      .social-btn:hover {
+        background: var(--brand-blue);
+        border-color: var(--bright-cyan);
+        transform: translateY(-3px);
+      }
+
+      .footer-col-title {
+        font-family: var(--font-head);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 18px;
+      }
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.68);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition:
+          color 0.2s ease,
+          padding-left 0.2s ease;
+      }
+      .footer-links a:hover {
+        color: var(--bright-cyan);
+        padding-left: 4px;
+      }
+
+      .footer-bottom {
+        padding-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      /* Reduced Motion Preferences */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+        .marquee-track {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- ========================================================================
+       1. HEADER
+       ======================================================================== -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="#" class="logo" aria-label="Build4U Home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="4" fill="#00D2FF" />
+              <circle cx="5" cy="6" r="2.2" fill="#0096C7" />
+              <circle cx="19" cy="6" r="2.2" fill="#0096C7" />
+              <circle cx="5" cy="18" r="2.2" fill="#0096C7" />
+              <circle cx="19" cy="18" r="2.2" fill="#0096C7" />
+              <path
+                d="M6.8 7.5L10 10.2M17.2 7.5L14 10.2M6.8 16.5L10 13.8M17.2 16.5L14 13.8"
+                stroke="#00D2FF"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span>Build<span class="logo-4u">4U</span></span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#workflow" class="nav-link">How It Works</a>
+          <a href="#why-custom" class="nav-link">Why Us</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-primary btn-sm magnetic-btn">
+            <span>Get Free Growth Audit</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Fullscreen Overlay Menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li>
+          <a
+            href="#services"
+            class="mobile-nav-link"
+            style="transition-delay: 0.05s"
+            >01. Services</a
+          >
+        </li>
+        <li>
+          <a
+            href="#workflow"
+            class="mobile-nav-link"
+            style="transition-delay: 0.1s"
+            >02. How It Works</a
+          >
+        </li>
+        <li>
+          <a
+            href="#why-custom"
+            class="mobile-nav-link"
+            style="transition-delay: 0.15s"
+            >03. Why Custom-Built</a
+          >
+        </li>
+        <li>
+          <a
+            href="#contact"
+            class="mobile-nav-link"
+            style="transition-delay: 0.2s"
+            >04. Contact</a
+          >
+        </li>
+      </ul>
+      <div>
+        <a href="#contact" class="btn btn-primary mobile-cta-link"
+          >Get Free Growth Audit</a
+        >
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- ======================================================================
+         2. HERO — THE "ALIVE" FIRST IMPRESSION
+         ====================================================================== -->
+      <section class="hero" id="hero">
+        <div class="hero-bg-grid" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <!-- LEFT COLUMN -->
+          <div class="hero-copy">
+            <div class="eyebrow hero-anim">
+              <span class="eyebrow-dot"></span>
+              <span>Websites • SEO • Marketing • WhatsApp • CRM</span>
+            </div>
+
+            <h1 class="hero-title hero-anim">
+              A website alone doesn’t grow a business. A
+              <span class="text-gradient">connected</span> ecosystem does.
+            </h1>
+
+            <p class="hero-sub hero-anim">
+              Stop stitching together five agencies and leaky plugins. Build4U
+              engineers your custom website, ranks it on Google, drives
+              campaigns, automates WhatsApp replies, and routes every single
+              lead into your built-in CRM automatically.
+            </p>
+
+            <div class="hero-ctas hero-anim">
+              <a href="#contact" class="btn btn-primary magnetic-btn">
+                <span>Get Free Growth Audit</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#philosophy" class="btn btn-ghost magnetic-btn">
+                <span>See How It Connects</span>
+              </a>
+            </div>
+
+            <div class="hero-stats hero-anim" aria-label="Key Impact Metrics">
+              <div class="stat-item">
+                <div class="stat-num">
+                  <span class="counter" data-target="500">500</span
+                  ><span class="cyan">+</span>
+                </div>
+                <span class="stat-label">Leads captured daily</span>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">
+                  <span class="counter" data-target="0">0</span>
+                </div>
+                <span class="stat-label">Missed follow-ups</span>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">
+                  <span class="counter" data-target="5">5</span
+                  ><span class="cyan">&nbsp;in 1</span>
+                </div>
+                <span class="stat-label">Services, 1 partner</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: SIGNATURE RADIAL ECOSYSTEM DIAGRAM -->
+          <div
+            class="ecosystem-stage"
+            id="ecosystemStage"
+            aria-label="Interactive Build4U Connected Service Ecosystem Diagram"
+          >
+            <div class="ecosystem-glow" aria-hidden="true"></div>
+
+            <svg
+              class="ecosystem-svg"
+              id="ecosystemSvg"
+              viewBox="0 0 560 560"
+              role="img"
+              aria-label="Central Build4U CRM Hub connected to Website4U, SEO4U, Marketing4U, WhatsApp4U, and Auto-Pipeline"
+            >
+              <defs>
+                <radialGradient id="hubCoreGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#00D2FF" />
+                  <stop offset="55%" stop-color="#0096C7" />
+                  <stop offset="100%" stop-color="#0B1626" />
+                </radialGradient>
+                <linearGradient
+                  id="ringGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#0096C7" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#00D2FF" stop-opacity="0.1" />
+                </linearGradient>
+                <filter
+                  id="cyanGlow"
+                  x="-30%"
+                  y="-30%"
+                  width="160%"
+                  height="160%"
+                >
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+
+              <!-- Outer & Inner Orbital Rings -->
+              <circle cx="280" cy="260" r="190" class="orbit-ring" />
+              <circle
+                cx="280"
+                cy="260"
+                r="118"
+                stroke="url(#ringGrad)"
+                stroke-width="1.2"
+                fill="none"
+              />
+
+              <!-- Connection Spokes (From Outer Nodes into Hub at 280, 260) -->
+              <!-- 0: Website4U (280, 70) -->
+              <path
+                id="spoke-0"
+                class="spoke-line is-active"
+                d="M280,70 L280,260"
+              />
+              <!-- 1: SEO4U (461, 201) -->
+              <path id="spoke-1" class="spoke-line" d="M461,201 L280,260" />
+              <!-- 2: Marketing4U (392, 414) -->
+              <path id="spoke-2" class="spoke-line" d="M392,414 L280,260" />
+              <!-- 3: WhatsApp4U (168, 414) -->
+              <path id="spoke-3" class="spoke-line" d="M168,414 L280,260" />
+              <!-- 4: CRM Workflow (99, 201) -->
+              <path id="spoke-4" class="spoke-line" d="M99,201 L280,260" />
+
+              <!-- Dynamic Lead Particles Group (Animated via JS) -->
+              <g id="leadParticlesGroup" filter="url(#cyanGlow)"></g>
+
+              <!-- CENTRAL HUB: Build4U CRM CORE -->
+              <g id="centralHub" transform="translate(280, 260)">
+                <circle
+                  r="66"
+                  fill="rgba(0, 210, 255, 0.1)"
+                  id="hubPulseOuter"
+                />
+                <circle
+                  r="54"
+                  fill="#0B1626"
+                  stroke="#00D2FF"
+                  stroke-width="2.5"
+                />
+                <circle r="44" fill="url(#hubCoreGrad)" opacity="0.28" />
+                <text
+                  y="-8"
+                  text-anchor="middle"
+                  fill="#00D2FF"
+                  font-family="Sora, sans-serif"
+                  font-size="11"
+                  font-weight="700"
+                  letter-spacing="0.06em"
+                >
+                  BUILD4U
+                </text>
+                <text
+                  y="10"
+                  text-anchor="middle"
+                  fill="#FFFFFF"
+                  font-family="Sora, sans-serif"
+                  font-size="15"
+                  font-weight="800"
+                >
+                  CRM CORE
+                </text>
+                <text
+                  y="26"
+                  text-anchor="middle"
+                  fill="rgba(255,255,255,0.75)"
+                  font-family="Inter, sans-serif"
+                  font-size="9.5"
+                  font-weight="600"
+                  id="hubLiveCounter"
+                >
+                  100% Captured
+                </text>
+              </g>
+
+              <!-- SATELLITE NODE 0: Website4U (Top: 280, 70) -->
+              <g
+                class="eco-node is-active"
+                tabindex="0"
+                role="button"
+                data-index="0"
+                data-title="Website4U"
+                data-badge="Zero Templates"
+                data-desc="Custom-coded websites with our own design systems & plugins—engineered to convert."
+                transform="translate(280, 70)"
+              >
+                <circle r="42" class="eco-node-bg" />
+                <path
+                  d="M-12,-14 H12 A3,3 0 0 1 15,-11 V-1 A3,3 0 0 1 12,2 H-12 A3,3 0 0 1 -15,-1 V-11 A3,3 0 0 1 -12,-14 Z"
+                  fill="none"
+                  stroke="#0096C7"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M-8,-6 L-4,-3 L-8,0 M-1,-2 H4"
+                  stroke="#00D2FF"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <text y="17" class="eco-node-label">Website4U</text>
+                <text y="29" class="eco-node-sub">Custom Code</text>
+              </g>
+
+              <!-- SATELLITE NODE 1: SEO4U (Top-Right: 461, 201) -->
+              <g
+                class="eco-node"
+                tabindex="0"
+                role="button"
+                data-index="1"
+                data-title="SEO4U"
+                data-badge="Rank #1"
+                data-desc="Technical & content SEO that puts your brand at the top when high-intent buyers search."
+                transform="translate(461, 201)"
+              >
+                <circle r="42" class="eco-node-bg" />
+                <polyline
+                  points="-12,0 -4,-8 2,-4 12,-14"
+                  fill="none"
+                  stroke="#0096C7"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <polyline
+                  points="6,-14 12,-14 12,-8"
+                  fill="none"
+                  stroke="#00D2FF"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <text y="17" class="eco-node-label">SEO4U</text>
+                <text y="29" class="eco-node-sub">Organic Rank</text>
+              </g>
+
+              <!-- SATELLITE NODE 2: Marketing4U (Bottom-Right: 392, 414) -->
+              <g
+                class="eco-node"
+                tabindex="0"
+                role="button"
+                data-index="2"
+                data-title="Marketing4U"
+                data-badge="Multi-Channel"
+                data-desc="High-converting social media & automated email campaigns that build unstoppable demand."
+                transform="translate(392, 414)"
+              >
+                <circle r="42" class="eco-node-bg" />
+                <path
+                  d="M-11,-6 L7,-13 V1 L-11,-6 Z"
+                  fill="none"
+                  stroke="#0096C7"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M10,-10 C13,-8 13,-4 10,-2"
+                  fill="none"
+                  stroke="#00D2FF"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+                <text y="17" class="eco-node-label">Marketing4U</text>
+                <text y="29" class="eco-node-sub">Social + Email</text>
+              </g>
+
+              <!-- SATELLITE NODE 3: WhatsApp4U (Bottom-Left: 168, 414) -->
+              <g
+                class="eco-node"
+                tabindex="0"
+                role="button"
+                data-index="3"
+                data-title="WhatsApp4U"
+                data-badge="24/7 Bot"
+                data-desc="Instant WhatsApp chatbots, broadcasts & interactive catalogs powered by whatsapp.asrsbot.in."
+                transform="translate(168, 414)"
+              >
+                <circle r="42" class="eco-node-bg" />
+                <path
+                  d="M-10,-2 A10,9 0 1,1 8,2 L11,6 L4,4 A10,9 0 0,1 -10,-2 Z"
+                  fill="none"
+                  stroke="#0096C7"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <circle cx="-3" cy="-5" r="1.3" fill="#00D2FF" />
+                <circle cx="2" cy="-5" r="1.3" fill="#00D2FF" />
+                <text y="17" class="eco-node-label">WhatsApp4U</text>
+                <text y="29" class="eco-node-sub">Auto Chatbots</text>
+              </g>
+
+              <!-- SATELLITE NODE 4: Built-in CRM (Top-Left: 99, 201) -->
+              <g
+                class="eco-node"
+                tabindex="0"
+                role="button"
+                data-index="4"
+                data-title="Built-in CRM"
+                data-badge="The Brain"
+                data-desc="Auto salesperson assignment, sub-60s follow-up triggers & instant deal notifications."
+                transform="translate(99, 201)"
+              >
+                <circle r="42" class="eco-node-bg" />
+                <rect
+                  x="-12"
+                  y="-13"
+                  width="24"
+                  height="14"
+                  rx="3"
+                  fill="none"
+                  stroke="#0096C7"
+                  stroke-width="1.8"
+                />
+                <circle cx="-5" cy="-6" r="2" fill="#00D2FF" />
+                <path
+                  d="M1,-6 H8"
+                  stroke="#00D2FF"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+                <text y="17" class="eco-node-label">CRM Brain</text>
+                <text y="29" class="eco-node-sub">Zero Leaks</text>
+              </g>
+            </svg>
+
+            <!-- Interactive Tooltip Card -->
+            <div class="eco-tooltip" id="ecoTooltip" aria-live="polite">
+              <div class="eco-tooltip-icon" id="ecoTooltipIcon">01</div>
+              <div class="eco-tooltip-content">
+                <div class="eco-tooltip-title">
+                  <span id="ecoTooltipTitle">Website4U</span>
+                  <span class="eco-tooltip-badge" id="ecoTooltipBadge"
+                    >Zero Templates</span
+                  >
+                </div>
+                <p class="eco-tooltip-desc" id="ecoTooltipDesc">
+                  Custom-coded websites with our own design systems &
+                  plugins—engineered to convert.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         CAPABILITIES MARQUEE STRIP
+         ====================================================================== -->
+      <div class="marquee-section" aria-label="Build4U Core Capabilities">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Custom-Coded Websites</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Proprietary Plugins & Design
+              Systems</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Technical & Content SEO</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>WhatsApp Automation
+              (whatsapp.asrsbot.in)</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Social & Email Campaigns</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Built-in CRM & Auto Lead
+              Routing</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Zero Missed Leads</span
+            >
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Custom-Coded Websites</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Proprietary Plugins & Design
+              Systems</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Technical & Content SEO</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>WhatsApp Automation
+              (whatsapp.asrsbot.in)</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Social & Email Campaigns</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Built-in CRM & Auto Lead
+              Routing</span
+            >
+            <span class="marquee-item"
+              ><span class="marquee-sep"></span>Zero Missed Leads</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+         3. "NOTHING WORKS ALONE" — THE PHILOSOPHY CHAIN
+         ====================================================================== -->
+      <section class="philosophy-section" id="philosophy">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>The Disconnected Trap</span>
+            </div>
+            <h2 class="section-title">Nothing works alone.</h2>
+            <p class="section-subtitle">
+              Most businesses buy isolated tools from five different vendors—and
+              wonder why leads slip through the cracks. Watch what happens when
+              every link in the chain locks together.
+            </p>
+          </div>
+
+          <div class="chain-wrapper" id="chainWrapper">
+            <!-- Desktop Self-Drawing SVG Line -->
+            <svg
+              class="chain-svg-desktop"
+              viewBox="0 0 1100 20"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <line
+                x1="0"
+                y1="10"
+                x2="1100"
+                y2="10"
+                stroke="#D5E0EC"
+                stroke-width="3"
+                stroke-dasharray="6 6"
+              />
+              <line
+                id="chainProgressLine"
+                x1="0"
+                y1="10"
+                x2="1100"
+                y2="10"
+                stroke="url(#chainGrad)"
+                stroke-width="4"
+                stroke-dasharray="1100"
+                stroke-dashoffset="1100"
+                stroke-linecap="round"
+              />
+              <defs>
+                <linearGradient
+                  id="chainGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stop-color="#0096C7" />
+                  <stop offset="100%" stop-color="#00D2FF" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <div class="chain-grid">
+              <!-- Card 1 -->
+              <article class="chain-card is-lit" data-chain-index="0">
+                <div class="chain-step-top">
+                  <span class="chain-num">01</span>
+                  <svg
+                    class="chain-status-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+                  </svg>
+                </div>
+                <h3 class="chain-quote">
+                  “A website without SEO is invisible.”
+                </h3>
+                <p class="chain-caption">
+                  You can have the sleekest design on earth, but if buyers can’t
+                  find you on page one, it’s a digital billboard in the desert.
+                </p>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="chain-card" data-chain-index="1">
+                <div class="chain-step-top">
+                  <span class="chain-num">02</span>
+                  <svg
+                    class="chain-status-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                </div>
+                <h3 class="chain-quote">
+                  “SEO without marketing is a whisper.”
+                </h3>
+                <p class="chain-caption">
+                  Ranking brings searchers, but social and email campaigns
+                  create brand recall so prospects trust your name before they
+                  click.
+                </p>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="chain-card" data-chain-index="2">
+                <div class="chain-step-top">
+                  <span class="chain-num">03</span>
+                  <svg
+                    class="chain-status-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </div>
+                <h3 class="chain-quote">
+                  “Marketing without WhatsApp is a one-way street.”
+                </h3>
+                <p class="chain-caption">
+                  Modern buyers don’t wait 24 hours for an email reply. They
+                  want instant answers and catalogs right inside WhatsApp.
+                </p>
+              </article>
+
+              <!-- Card 4 -->
+              <article class="chain-card" data-chain-index="3">
+                <div class="chain-step-top">
+                  <span class="chain-num">04</span>
+                  <svg
+                    class="chain-status-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                    />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </div>
+                <h3 class="chain-quote">“Leads without CRM are lost deals.”</h3>
+                <p class="chain-caption">
+                  When leads sit in spreadsheets, follow-ups happen late and the
+                  wrong salesperson gets assigned. Deals die in silence.
+                </p>
+              </article>
+
+              <!-- Card 5: Final Elevated Card -->
+              <article class="chain-card chain-card-final" data-chain-index="4">
+                <div class="chain-step-top">
+                  <span class="chain-num">05</span>
+                  <svg
+                    class="chain-status-icon"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#00D2FF"
+                    stroke-width="2.4"
+                  >
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                </div>
+                <h3 class="chain-quote">
+                  “Connected by Build4U — everything compounds.”
+                </h3>
+                <p class="chain-caption">
+                  One ecosystem. Every click, search, campaign, and WhatsApp
+                  chat feeds your built-in CRM automatically.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         4. FIVE SERVICE SECTIONS — ALTERNATING + INTERACTIVE DIAGRAMS
+         ====================================================================== -->
+      <section class="services-wrapper" id="services">
+        <!-- 01: Website4U -->
+        <div class="container">
+          <div class="service-row">
+            <div class="service-copy">
+              <span class="service-chip">01 — Website4U</span>
+              <h2 class="service-title">
+                Custom-coded websites built from scratch. Zero bloat.
+              </h2>
+              <p class="service-desc">
+                We never touch marketplace themes or fragile third-party
+                plugins. Every Build4U website ships with a proprietary design
+                system, custom-engineered plugins, and direct native wiring into
+                your CRM.
+              </p>
+              <div class="glossary-list">
+                <div class="glossary-item">
+                  <span class="glossary-term">Bespoke Design System</span>
+                  <span class="glossary-def"
+                    >— Tailored UI architecture built around your brand’s exact
+                    buyer journey.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">In-House Plugins</span>
+                  <span class="glossary-def"
+                    >— Custom calculators, booking flows & forms that never
+                    break on updates.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">Sub-Second Speed</span>
+                  <span class="glossary-def"
+                    >— Clean semantic code scoring 99+ on Core Web Vitals out of
+                    the box.</span
+                  >
+                </div>
+              </div>
+              <a href="#contact" class="explore-link">
+                <span>Explore Website4U Architecture</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="service-visual">
+              <div class="visual-card" id="websiteDiagram">
+                <div class="browser-win">
+                  <div class="browser-bar">
+                    <div class="browser-dots">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div class="browser-url">
+                      https://yourbrand.in • 100/100 Perf
+                    </div>
+                    <button
+                      type="button"
+                      id="replayWebBuild"
+                      style="
+                        background: rgba(0, 210, 255, 0.2);
+                        border: none;
+                        color: #00d2ff;
+                        font-size: 0.7rem;
+                        padding: 4px 10px;
+                        border-radius: 99px;
+                        cursor: pointer;
+                        font-weight: 600;
+                      "
+                    >
+                      Replay Build ↻
+                    </button>
+                  </div>
+                  <div class="browser-body">
+                    <!-- Part 1: Navbar -->
+                    <div class="wb-part wb-nav">
+                      <div style="display: flex; align-items: center; gap: 8px">
+                        <span
+                          style="
+                            width: 20px;
+                            height: 20px;
+                            border-radius: 6px;
+                            background: var(--grad-primary);
+                            display: inline-block;
+                          "
+                        ></span>
+                        <strong
+                          style="
+                            font-size: 0.8rem;
+                            color: var(--navy);
+                            font-family: var(--font-head);
+                          "
+                          >Custom Header System</strong
+                        >
+                      </div>
+                      <div style="display: flex; gap: 8px">
+                        <span
+                          style="
+                            width: 36px;
+                            height: 6px;
+                            background: var(--border);
+                            border-radius: 4px;
+                          "
+                        ></span>
+                        <span
+                          style="
+                            width: 36px;
+                            height: 6px;
+                            background: var(--border);
+                            border-radius: 4px;
+                          "
+                        ></span>
+                        <span
+                          style="
+                            width: 52px;
+                            height: 18px;
+                            background: var(--brand-blue);
+                            border-radius: 99px;
+                          "
+                        ></span>
+                      </div>
+                    </div>
+                    <!-- Part 2: Hero Block -->
+                    <div class="wb-part wb-hero">
+                      <div>
+                        <div
+                          style="
+                            font-size: 0.7rem;
+                            font-weight: 700;
+                            color: var(--deep-cyan);
+                            margin-bottom: 4px;
+                          "
+                        >
+                          PROPRIETARY UI ENGINE
+                        </div>
+                        <div
+                          style="
+                            font-family: var(--font-head);
+                            font-weight: 800;
+                            font-size: 0.95rem;
+                            color: var(--navy);
+                            margin-bottom: 6px;
+                          "
+                        >
+                          Conversion-First Layout
+                        </div>
+                        <div
+                          style="
+                            height: 6px;
+                            width: 85%;
+                            background: rgba(11, 22, 38, 0.12);
+                            border-radius: 4px;
+                          "
+                        ></div>
+                      </div>
+                      <div
+                        style="
+                          background: var(--card);
+                          padding: 10px;
+                          border-radius: 8px;
+                          text-align: center;
+                          border: 1px solid var(--border);
+                        "
+                      >
+                        <div
+                          style="
+                            font-family: var(--font-head);
+                            font-weight: 800;
+                            font-size: 1.2rem;
+                            color: var(--brand-blue);
+                          "
+                        >
+                          0.4s
+                        </div>
+                        <div style="font-size: 0.65rem; color: var(--muted)">
+                          First Contentful Paint
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Part 3: Native CRM Form -->
+                    <div class="wb-part wb-form">
+                      <div
+                        style="
+                          display: flex;
+                          align-items: center;
+                          gap: 8px;
+                          font-size: 0.78rem;
+                        "
+                      >
+                        <span
+                          style="
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 50%;
+                            background: #27c93f;
+                          "
+                        ></span>
+                        <span>Native Lead Capture Webhook → CRM</span>
+                      </div>
+                      <span
+                        style="
+                          font-size: 0.7rem;
+                          background: rgba(0, 210, 255, 0.2);
+                          color: var(--bright-cyan);
+                          padding: 3px 10px;
+                          border-radius: 99px;
+                          font-weight: 600;
+                        "
+                        >Connected</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="custom-callout-badge">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Custom-built. No market plugins. No templates.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02: SEO4U -->
+        <div class="container">
+          <div class="service-row is-reversed">
+            <div class="service-copy">
+              <span class="service-chip">02 — SEO4U</span>
+              <h2 class="service-title">
+                Technical & content SEO that actually makes you rank.
+              </h2>
+              <p class="service-desc">
+                Having a fast website means nothing if your ideal buyers land on
+                your competitor’s page first. Because we control 100% of your
+                codebase, technical SEO is baked into the HTML foundation from
+                day one.
+              </p>
+              <div class="glossary-list">
+                <div class="glossary-item">
+                  <span class="glossary-term">Schema & Crawl Architecture</span>
+                  <span class="glossary-def"
+                    >— Clean structured data so search engines index every
+                    service instantly.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">Buyer-Intent Content</span>
+                  <span class="glossary-def"
+                    >— Pages targeting keywords from prospects ready to buy, not
+                    just browse.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">Revenue Attribution</span>
+                  <span class="glossary-def"
+                    >— Every organic keyword tracked straight into closed CRM
+                    deals.</span
+                  >
+                </div>
+              </div>
+              <a href="#contact" class="explore-link">
+                <span>Explore SEO4U Ranking Engine</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="service-visual">
+              <div class="visual-card" id="seoDiagram">
+                <div class="seo-stage">
+                  <div class="seo-chart-box">
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 12px;
+                      "
+                    >
+                      <span
+                        style="
+                          font-family: var(--font-head);
+                          font-size: 0.85rem;
+                          font-weight: 700;
+                          color: var(--navy);
+                        "
+                        >Organic Traffic Velocity</span
+                      >
+                      <span
+                        style="
+                          font-size: 0.75rem;
+                          font-weight: 700;
+                          color: #15803d;
+                          background: rgba(21, 128, 61, 0.1);
+                          padding: 3px 10px;
+                          border-radius: 99px;
+                        "
+                        >+340% Inbound Leads</span
+                      >
+                    </div>
+                    <svg
+                      viewBox="0 0 420 140"
+                      width="100%"
+                      height="140"
+                      style="overflow: visible"
+                    >
+                      <defs>
+                        <linearGradient
+                          id="seoAreaGrad"
+                          x1="0%"
+                          y1="0%"
+                          x2="0%"
+                          y2="100%"
+                        >
+                          <stop
+                            offset="0%"
+                            stop-color="#0096C7"
+                            stop-opacity="0.32"
+                          />
+                          <stop
+                            offset="100%"
+                            stop-color="#00D2FF"
+                            stop-opacity="0.0"
+                          />
+                        </linearGradient>
+                      </defs>
+                      <line
+                        x1="0"
+                        y1="35"
+                        x2="420"
+                        y2="35"
+                        stroke="#D5E0EC"
+                        stroke-dasharray="4 4"
+                      />
+                      <line
+                        x1="0"
+                        y1="75"
+                        x2="420"
+                        y2="75"
+                        stroke="#D5E0EC"
+                        stroke-dasharray="4 4"
+                      />
+                      <line
+                        x1="0"
+                        y1="115"
+                        x2="420"
+                        y2="115"
+                        stroke="#D5E0EC"
+                        stroke-dasharray="4 4"
+                      />
+                      <path
+                        d="M10,120 C90,115 150,95 220,70 C290,45 350,22 410,14 L410,130 L10,130 Z"
+                        fill="url(#seoAreaGrad)"
+                      />
+                      <path
+                        id="seoChartPath"
+                        d="M10,120 C90,115 150,95 220,70 C290,45 350,22 410,14"
+                        fill="none"
+                        stroke="url(#chainGrad)"
+                        stroke-width="4"
+                        stroke-linecap="round"
+                        stroke-dasharray="460"
+                        stroke-dashoffset="0"
+                      />
+                      <circle
+                        cx="410"
+                        cy="14"
+                        r="6"
+                        fill="#00D2FF"
+                        stroke="#0B1626"
+                        stroke-width="2.5"
+                      />
+                    </svg>
+                  </div>
+
+                  <!-- Animated SERP Position Climb Card -->
+                  <div class="seo-serp-card">
+                    <div class="serp-rank-badge">
+                      <span class="serp-rank-label">SERP POS</span>
+                      <span class="serp-rank-num" id="serpRankCounter">#1</span>
+                    </div>
+                    <div style="flex: 1">
+                      <div
+                        style="
+                          font-size: 0.74rem;
+                          color: var(--brand-blue);
+                          font-weight: 600;
+                        "
+                      >
+                        https://yourbrand.in ▾
+                      </div>
+                      <div
+                        style="
+                          font-family: var(--font-head);
+                          font-size: 0.95rem;
+                          font-weight: 700;
+                          color: var(--navy);
+                          margin: 2px 0;
+                        "
+                      >
+                        #1 Ranked Industry Solution — Zero Ad Spend
+                      </div>
+                      <div style="font-size: 0.78rem; color: var(--muted)">
+                        Climbed from #18 → #1 via technical schema & high-intent
+                        authority pages.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03: Marketing4U -->
+        <div class="container">
+          <div class="service-row">
+            <div class="service-copy">
+              <span class="service-chip">03 — Marketing4U</span>
+              <h2 class="service-title">
+                Social & email campaigns that turn attention into pipeline.
+              </h2>
+              <p class="service-desc">
+                Ranking means nothing if nobody recognizes your brand name. We
+                run cohesive social media storytelling and behavior-triggered
+                email campaigns that warm up prospects and feed engaged clicks
+                straight into your funnel.
+              </p>
+              <div class="glossary-list">
+                <div class="glossary-item">
+                  <span class="glossary-term">Omnichannel Social</span>
+                  <span class="glossary-def"
+                    >— Authority-building creatives that keep your brand
+                    top-of-mind daily.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">Behavioral Email Drips</span>
+                  <span class="glossary-def"
+                    >— Automated sequences triggered by exact pages a visitor
+                    viewed.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">Unified UTM Tracking</span>
+                  <span class="glossary-def"
+                    >— Know exactly which post or email generated every rupee in
+                    your CRM.</span
+                  >
+                </div>
+              </div>
+              <a href="#contact" class="explore-link">
+                <span>Explore Marketing4U Campaigns</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="service-visual">
+              <div class="visual-card" id="marketingDiagram">
+                <div class="mkt-fan-stage">
+                  <!-- Back Card: Social Post -->
+                  <div class="mkt-card mkt-card-back" aria-hidden="true">
+                    <div
+                      style="
+                        font-size: 0.72rem;
+                        font-weight: 700;
+                        color: var(--brand-blue);
+                      "
+                    >
+                      SOCIAL CAROUSEL
+                    </div>
+                    <div
+                      style="
+                        height: 60px;
+                        background: var(--card);
+                        border-radius: 8px;
+                        margin-top: 8px;
+                        border: 1px solid var(--border);
+                      "
+                    ></div>
+                  </div>
+                  <!-- Mid Card: Email Drip -->
+                  <div class="mkt-card mkt-card-mid" aria-hidden="true">
+                    <div
+                      style="
+                        font-size: 0.72rem;
+                        font-weight: 700;
+                        color: var(--deep-cyan);
+                      "
+                    >
+                      EMAIL SEQUENCE #03
+                    </div>
+                    <div
+                      style="
+                        height: 60px;
+                        background: var(--card);
+                        border-radius: 8px;
+                        margin-top: 8px;
+                        border: 1px solid var(--border);
+                      "
+                    ></div>
+                  </div>
+                  <!-- Front Active Card -->
+                  <div class="mkt-card mkt-card-front">
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 12px;
+                      "
+                    >
+                      <span
+                        style="
+                          font-family: var(--font-head);
+                          font-size: 0.78rem;
+                          font-weight: 700;
+                          color: var(--navy);
+                        "
+                        >LIVE CAMPAIGN PULSE</span
+                      >
+                      <span
+                        style="
+                          width: 8px;
+                          height: 8px;
+                          border-radius: 50%;
+                          background: #27c93f;
+                          box-shadow: 0 0 8px #27c93f;
+                        "
+                      ></span>
+                    </div>
+                    <div
+                      style="
+                        background: linear-gradient(135deg, #0b1626, #00708f);
+                        color: #fff;
+                        padding: 16px;
+                        border-radius: 10px;
+                        margin-bottom: 12px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-size: 0.7rem;
+                          color: var(--bright-cyan);
+                          font-weight: 600;
+                        "
+                      >
+                        SOCIAL + EMAIL SYNC
+                      </div>
+                      <div
+                        style="
+                          font-family: var(--font-head);
+                          font-size: 0.95rem;
+                          font-weight: 700;
+                          margin-top: 4px;
+                        "
+                      >
+                        “How Connected Funnels 3x Conversion”
+                      </div>
+                    </div>
+                    <div class="mkt-metrics-row">
+                      <div class="mkt-metric">
+                        <div class="mkt-metric-val" id="mktLikes">4,820</div>
+                        <div class="mkt-metric-lbl">Engagements</div>
+                      </div>
+                      <div class="mkt-metric">
+                        <div class="mkt-metric-val" id="mktOpens">64.8%</div>
+                        <div class="mkt-metric-lbl">Open Rate</div>
+                      </div>
+                      <div class="mkt-metric">
+                        <div class="mkt-metric-val" id="mktLeads">142</div>
+                        <div class="mkt-metric-lbl">CRM Leads</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04: WhatsApp4U -->
+        <div class="container">
+          <div class="service-row is-reversed">
+            <div class="service-copy">
+              <span class="service-chip">04 — WhatsApp4U</span>
+              <h2 class="service-title">
+                Instant WhatsApp automation, campaigns & chatbots.
+              </h2>
+              <p class="service-desc">
+                Powered by our dedicated automation engine
+                (<strong>whatsapp.asrsbot.in</strong>), your business replies to
+                inquiries in under 2 seconds—sharing interactive catalogs,
+                qualifying budget, and pushing verified leads straight into your
+                CRM.
+              </p>
+              <div class="glossary-list">
+                <div class="glossary-item">
+                  <span class="glossary-term">24/7 Smart Chatbots</span>
+                  <span class="glossary-def"
+                    >— Qualifies leads, answers FAQs, and books demos while your
+                    team sleeps.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">Broadcast Campaigns</span>
+                  <span class="glossary-def"
+                    >— High-open-rate promotional drops with one-tap interactive
+                    reply buttons.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">Direct CRM Sync</span>
+                  <span class="glossary-def"
+                    >— Every WhatsApp conversation logs automatically under the
+                    contact’s CRM timeline.</span
+                  >
+                </div>
+              </div>
+              <a href="#contact" class="explore-link">
+                <span>Explore WhatsApp4U Automation</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="service-visual">
+              <div class="visual-card" id="whatsappDiagram">
+                <div class="wa-phone">
+                  <div class="wa-screen">
+                    <div class="wa-header">
+                      <div class="wa-bot-info">
+                        <div class="wa-avatar">4U</div>
+                        <div>
+                          <div
+                            style="
+                              font-family: var(--font-head);
+                              font-size: 0.82rem;
+                              font-weight: 700;
+                            "
+                          >
+                            Build4U Assistant
+                          </div>
+                          <div style="font-size: 0.68rem; opacity: 0.85">
+                            whatsapp.asrsbot.in • Online
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        style="
+                          font-size: 0.68rem;
+                          background: rgba(255, 255, 255, 0.18);
+                          padding: 3px 8px;
+                          border-radius: 99px;
+                        "
+                        >Auto-Bot</span
+                      >
+                    </div>
+
+                    <div
+                      class="wa-chat-body"
+                      id="waChatBody"
+                      aria-live="polite"
+                    >
+                      <div class="wa-msg wa-msg-user is-visible" id="waMsg1">
+                        Hi! Need a custom website + automated lead tracking for
+                        our sales team.
+                      </div>
+                      <div class="wa-msg wa-msg-bot" id="waMsg2">
+                        Hey Vikram! 👋 Instant reply from Build4U. Would you
+                        like to view our interactive ecosystem package?
+                      </div>
+                      <div
+                        class="wa-msg wa-msg-bot"
+                        id="waMsg3"
+                        style="
+                          background: #ffffff;
+                          border: 1px solid var(--brand-blue);
+                        "
+                      >
+                        <strong
+                          style="
+                            color: var(--navy);
+                            display: block;
+                            margin-bottom: 2px;
+                          "
+                          >📦 Full Growth Ecosystem</strong
+                        >
+                        <span style="font-size: 0.72rem; color: var(--muted)"
+                          >Website + SEO + WhatsApp Bot + Built-in CRM</span
+                        >
+                      </div>
+                      <div class="wa-msg wa-msg-crm" id="waMsg4">
+                        ⚡ Lead captured to CRM & assigned to Riya
+                      </div>
+                      <div class="wa-typing is-hidden" id="waTyping">
+                        <span class="wa-dot"></span><span class="wa-dot"></span
+                        ><span class="wa-dot"></span>
+                        <span style="margin-left: 4px">Bot typing…</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05: Built-in CRM (The Brain) -->
+        <div class="container">
+          <div class="service-row">
+            <div class="service-copy">
+              <span class="service-chip">05 — Built-in CRM (The Brain)</span>
+              <h2 class="service-title">
+                Every website ships with a brain. Zero missed leads.
+              </h2>
+              <p class="service-desc">
+                You just sit back while the CRM workflow does the heavy lifting.
+                Every form fill, SEO inquiry, campaign click, and WhatsApp chat
+                lands in one unified pipeline—with instant salesperson
+                assignment and automated follow-ups.
+              </p>
+              <div class="glossary-list">
+                <div class="glossary-item">
+                  <span class="glossary-term">Auto-Follow-Up</span>
+                  <span class="glossary-def"
+                    >— Every lead answered via WhatsApp & Email in under 60
+                    seconds.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">Smart Sales Assignment</span>
+                  <span class="glossary-def"
+                    >— Routes leads to the right salesperson by product,
+                    territory, or round-robin.</span
+                  >
+                </div>
+                <div class="glossary-item">
+                  <span class="glossary-term">Instant Deal Alerts</span>
+                  <span class="glossary-def"
+                    >— Real-time WhatsApp & mobile notifications the moment a
+                    prospect engages.</span
+                  >
+                </div>
+              </div>
+              <a href="#contact" class="explore-link">
+                <span>See Built-in CRM in Action</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="service-visual">
+              <div class="visual-card" id="crmDiagram">
+                <div class="crm-board">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <span
+                      style="
+                        font-family: var(--font-head);
+                        font-size: 0.86rem;
+                        font-weight: 700;
+                        color: var(--navy);
+                      "
+                      >Live Autonomous Pipeline</span
+                    >
+                    <span
+                      style="
+                        font-size: 0.74rem;
+                        color: var(--deep-cyan);
+                        font-weight: 600;
+                      "
+                      id="crmStageStatus"
+                      >Stage: New Lead Captured</span
+                    >
+                  </div>
+
+                  <div class="crm-cols" id="crmCols">
+                    <!-- Col 0: New -->
+                    <div class="crm-col is-active-col" data-col="0">
+                      <div class="crm-col-head">
+                        <span>New</span><span>•</span>
+                      </div>
+                      <div class="crm-slot">
+                        <div class="crm-travel-card" id="crmLeadCard">
+                          <div
+                            style="
+                              font-family: var(--font-head);
+                              font-weight: 700;
+                              margin-bottom: 3px;
+                            "
+                          >
+                            Vikram M.
+                          </div>
+                          <div
+                            style="
+                              font-size: 0.65rem;
+                              color: var(--bright-cyan);
+                            "
+                          >
+                            Via WhatsApp4U
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Col 1: Assigned -->
+                    <div class="crm-col" data-col="1">
+                      <div class="crm-col-head">
+                        <span>Assigned</span><span>•</span>
+                      </div>
+                      <div class="crm-slot"></div>
+                    </div>
+                    <!-- Col 2: Follow-up -->
+                    <div class="crm-col" data-col="2">
+                      <div class="crm-col-head">
+                        <span>Follow-Up</span><span>•</span>
+                      </div>
+                      <div class="crm-slot"></div>
+                    </div>
+                    <!-- Col 3: Won -->
+                    <div class="crm-col" data-col="3">
+                      <div class="crm-col-head">
+                        <span>Won 🎉</span><span>•</span>
+                      </div>
+                      <div class="crm-slot"></div>
+                    </div>
+                  </div>
+
+                  <div class="crm-toast is-popped" id="crmToast">
+                    <div style="display: flex; align-items: center; gap: 8px">
+                      <span
+                        style="
+                          width: 10px;
+                          height: 10px;
+                          border-radius: 50%;
+                          background: var(--bright-cyan);
+                        "
+                      ></span>
+                      <span id="crmToastText"
+                        >Lead assigned to Riya • just now</span
+                      >
+                    </div>
+                    <span style="font-size: 0.7rem; color: var(--muted)"
+                      >Auto-Workflow</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         5. THE WORKFLOW — SCROLL-DRIVEN CENTERPIECE FLOW DIAGRAM
+         ====================================================================== -->
+      <section class="workflow-section" id="workflow">
+        <div class="workflow-bg-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="workflow-header">
+            <div
+              class="eyebrow"
+              style="
+                background: rgba(0, 210, 255, 0.12);
+                border-color: rgba(0, 210, 255, 0.3);
+                color: var(--bright-cyan);
+              "
+            >
+              <span class="eyebrow-dot"></span>
+              <span>Autonomous Lead Journey</span>
+            </div>
+            <h2 class="section-title">
+              You sit back. The ecosystem does the heavy lifting.
+            </h2>
+            <p class="section-subtitle">
+              Follow a single prospect from first discovery to closed
+              deal—without a single manual spreadsheet copy-paste.
+            </p>
+          </div>
+
+          <div class="workflow-stage" id="workflowStage">
+            <!-- Serpentine SVG Path connecting the 6 cards on desktop -->
+            <div class="workflow-svg-wrap" aria-hidden="true">
+              <svg
+                viewBox="0 0 1120 420"
+                width="100%"
+                height="100%"
+                fill="none"
+              >
+                <path
+                  d="M 180 95 L 560 95 L 940 95 C 1060 95, 1060 325, 940 325 L 560 325 L 180 325"
+                  stroke="rgba(255,255,255,0.1)"
+                  stroke-width="3"
+                  stroke-dasharray="8 8"
+                />
+                <path
+                  id="wfDrawPath"
+                  d="M 180 95 L 560 95 L 940 95 C 1060 95, 1060 325, 940 325 L 560 325 L 180 325"
+                  stroke="url(#chainGrad)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-dasharray="1900"
+                  stroke-dashoffset="1900"
+                />
+                <circle
+                  id="wfTravelOrb"
+                  cx="180"
+                  cy="95"
+                  r="9"
+                  fill="#00D2FF"
+                  filter="url(#cyanGlow)"
+                />
+              </svg>
+            </div>
+
+            <div class="workflow-nodes-grid">
+              <!-- Step 1 -->
+              <div class="wf-node is-illuminated" data-wf-step="0">
+                <div class="wf-node-top">
+                  <div class="wf-icon-box">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                  </div>
+                  <span class="wf-step-tag">STEP 01</span>
+                </div>
+                <h3 class="wf-node-title">Visitor Lands on Site</h3>
+                <p class="wf-node-desc">
+                  Finds your #1 ranked page via SEO4U or clicks a high-intent
+                  Marketing4U campaign.
+                </p>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="wf-node" data-wf-step="1">
+                <div class="wf-node-top">
+                  <div class="wf-icon-box">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                      />
+                    </svg>
+                  </div>
+                  <span class="wf-step-tag">STEP 02</span>
+                </div>
+                <h3 class="wf-node-title">Form or WhatsApp Chat</h3>
+                <p class="wf-node-desc">
+                  Submits a custom Website4U form or messages your 24/7
+                  WhatsApp4U assistant.
+                </p>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="wf-node" data-wf-step="2">
+                <div class="wf-node-top">
+                  <div class="wf-icon-box">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <ellipse cx="12" cy="5" rx="9" ry="3" />
+                      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                    </svg>
+                  </div>
+                  <span class="wf-step-tag">STEP 03</span>
+                </div>
+                <h3 class="wf-node-title">Enters Build4U CRM</h3>
+                <p class="wf-node-desc">
+                  Zero-latency native webhook creates a rich lead profile with
+                  source & keyword tags.
+                </p>
+              </div>
+
+              <!-- Step 4 (Row 2) -->
+              <div class="wf-node" data-wf-step="3">
+                <div class="wf-node-top">
+                  <div class="wf-icon-box">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <polyline points="16 11 18 13 22 9" />
+                    </svg>
+                  </div>
+                  <span class="wf-step-tag">STEP 04</span>
+                </div>
+                <h3 class="wf-node-title">Auto Sales Assignment</h3>
+                <p class="wf-node-desc">
+                  The right salesperson is assigned in under 1 second and
+                  receives an instant alert.
+                </p>
+              </div>
+
+              <!-- Step 5 -->
+              <div class="wf-node" data-wf-step="4">
+                <div class="wf-node-top">
+                  <div class="wf-icon-box">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polygon
+                        points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+                      />
+                    </svg>
+                  </div>
+                  <span class="wf-step-tag">STEP 05</span>
+                </div>
+                <h3 class="wf-node-title">Auto Follow-Up Sequence</h3>
+                <p class="wf-node-desc">
+                  Personalized WhatsApp brochure + email calendar link sent
+                  before competitors blink.
+                </p>
+              </div>
+
+              <!-- Step 6 -->
+              <div class="wf-node" data-wf-step="5">
+                <div class="wf-node-top">
+                  <div class="wf-icon-box">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                      <path d="M4 22h16" />
+                      <path
+                        d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"
+                      />
+                      <path
+                        d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"
+                      />
+                      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                    </svg>
+                  </div>
+                  <span class="wf-step-tag">STEP 06</span>
+                </div>
+                <h3 class="wf-node-title">Deal Won 🎉</h3>
+                <p class="wf-node-desc">
+                  Closed revenue logged in CRM, feeding data back to optimize
+                  SEO & marketing.
+                </p>
+              </div>
+            </div>
+
+            <div class="workflow-progress-bar" aria-hidden="true">
+              <div class="workflow-progress-fill" id="wfProgressBar"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         6. WHY CUSTOM-BUILT (INTERACTIVE TOGGLE + TILT COMPARISON)
+         ====================================================================== -->
+      <section class="custom-section" id="why-custom">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Engineering Philosophy</span>
+            </div>
+            <h2 class="section-title">
+              Why we build our own systems & plugins.
+            </h2>
+            <p class="section-subtitle">
+              Off-the-shelf themes and 40 stitched-together plugins slow down
+              your site, leak leads, and break on updates. Compare the
+              difference.
+            </p>
+          </div>
+
+          <!-- Interactive Architecture Toggle -->
+          <div class="toggle-bar-wrap">
+            <div
+              class="arch-toggle"
+              role="tablist"
+              aria-label="Architecture Comparison Toggle"
+            >
+              <button
+                type="button"
+                class="arch-btn is-selected"
+                id="btnShowCustom"
+                role="tab"
+                aria-selected="true"
+              >
+                Build4U Custom Systems
+              </button>
+              <button
+                type="button"
+                class="arch-btn"
+                id="btnShowTemplate"
+                role="tab"
+                aria-selected="false"
+              >
+                Marketplace Templates & Plugins
+              </button>
+            </div>
+          </div>
+
+          <!-- Two Tilt-on-Hover Comparison Cards -->
+          <div class="comparison-grid">
+            <!-- Left: Marketplace Templates -->
+            <div
+              class="comp-card comp-card-bad is-dimmed tilt-card"
+              id="cardTemplate"
+            >
+              <span class="comp-badge comp-badge-bad">✕ The Old Way</span>
+              <h3 style="font-size: 1.5rem; margin-bottom: 8px">
+                Marketplace Plugins & Templates
+              </h3>
+              <p style="font-size: 0.92rem; color: var(--muted)">
+                Stitched together from generic themes and 3rd-party add-ons that
+                don’t talk to each other.
+              </p>
+              <ul class="comp-list">
+                <li>
+                  <span style="color: #dc2626; font-weight: 800">✕</span>
+                  <span
+                    ><strong>Bloated Code:</strong> 4–6 second load times that
+                    tank SEO rankings and mobile conversions.</span
+                  >
+                </li>
+                <li>
+                  <span style="color: #dc2626; font-weight: 800">✕</span>
+                  <span
+                    ><strong>Fragile Updates:</strong> One plugin update breaks
+                    your contact form without warning—leaking leads for
+                    days.</span
+                  >
+                </li>
+                <li>
+                  <span style="color: #dc2626; font-weight: 800">✕</span>
+                  <span
+                    ><strong>Disconnected Data:</strong> Website, WhatsApp, and
+                    spreadsheets live in separate silos.</span
+                  >
+                </li>
+                <li>
+                  <span style="color: #dc2626; font-weight: 800">✕</span>
+                  <span
+                    ><strong>Recurring Plugin Taxes:</strong> Endless monthly
+                    subscriptions for basic features.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Right: Build4U Custom Systems -->
+            <div class="comp-card comp-card-good tilt-card" id="cardCustom">
+              <span class="comp-badge comp-badge-good"
+                >✓ The Build4U Standard</span
+              >
+              <h3 style="font-size: 1.5rem; margin-bottom: 8px">
+                Build4U Custom Architecture
+              </h3>
+              <p style="font-size: 0.92rem; color: var(--muted)">
+                Hand-crafted design systems, proprietary plugins, and native CRM
+                integration owned by you.
+              </p>
+              <ul class="comp-list">
+                <li>
+                  <span style="color: var(--brand-blue); font-weight: 800"
+                    >✓</span
+                  >
+                  <span
+                    ><strong>Featherweight Speed:</strong> Zero unused scripts.
+                    Instant page transitions & 99+ Google speed scores.</span
+                  >
+                </li>
+                <li>
+                  <span style="color: var(--brand-blue); font-weight: 800"
+                    >✓</span
+                  >
+                  <span
+                    ><strong>Rock-Solid Reliability:</strong> We write and
+                    maintain our own plugins—zero third-party dependency
+                    risk.</span
+                  >
+                </li>
+                <li>
+                  <span style="color: var(--brand-blue); font-weight: 800"
+                    >✓</span
+                  >
+                  <span
+                    ><strong>Native CRM Brain:</strong> Every form and WhatsApp
+                    chat is hardwired directly into your sales pipeline.</span
+                  >
+                </li>
+                <li>
+                  <span style="color: var(--brand-blue); font-weight: 800"
+                    >✓</span
+                  >
+                  <span
+                    ><strong>Built for Your Workflow:</strong> Custom routing
+                    rules tailored to how your exact sales team closes
+                    deals.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Morphing Live Benchmark Bar -->
+          <div class="morph-benchmark" aria-live="polite">
+            <div class="bm-item">
+              <div class="bm-label">
+                <span>Page Speed & Core Web Vitals</span>
+                <span class="bm-val" id="bmSpeedVal">99 / 100</span>
+              </div>
+              <div class="bm-track">
+                <div class="bm-fill" id="bmSpeedFill" style="width: 99%"></div>
+              </div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-label">
+                <span>Lead Capture Reliability</span>
+                <span class="bm-val" id="bmLeadVal">100% Zero-Leak</span>
+              </div>
+              <div class="bm-track">
+                <div class="bm-fill" id="bmLeadFill" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="bm-item">
+              <div class="bm-label">
+                <span>Follow-Up Response Speed</span>
+                <span class="bm-val" id="bmRespVal">&lt; 2 Seconds (Auto)</span>
+              </div>
+              <div class="bm-track">
+                <div class="bm-fill" id="bmRespFill" style="width: 98%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         7. CTA SECTION
+         ====================================================================== -->
+      <section class="cta-section" id="contact">
+        <div class="container">
+          <div class="cta-box">
+            <div class="cta-orb" aria-hidden="true"></div>
+            <div
+              class="eyebrow"
+              style="
+                background: rgba(0, 210, 255, 0.15);
+                border-color: rgba(0, 210, 255, 0.35);
+                color: #ffffff;
+              "
+            >
+              <span class="eyebrow-dot"></span>
+              <span>One Ecosystem. Zero Missed Leads.</span>
+            </div>
+
+            <h2 class="cta-title">
+              Stop losing leads. Start connecting everything.
+            </h2>
+            <p class="cta-sub">
+              Let our architects audit your current website, SEO rankings,
+              WhatsApp response speed, and lead follow-up flow—and map out your
+              unified Build4U growth engine.
+            </p>
+
+            <form class="audit-form" id="auditForm" novalidate>
+              <input
+                type="text"
+                class="audit-input"
+                id="auditName"
+                placeholder="Your Name or Company"
+                required
+                aria-label="Your Name or Company"
+              />
+              <input
+                type="text"
+                class="audit-input"
+                id="auditContact"
+                placeholder="Website URL or WhatsApp Number"
+                required
+                aria-label="Website URL or WhatsApp Number"
+              />
+              <button type="submit" class="btn btn-primary magnetic-btn">
+                <span>Get Your Free Growth Audit</span>
+              </button>
+            </form>
+
+            <div
+              class="audit-feedback"
+              id="auditFeedback"
+              aria-live="polite"
+            ></div>
+
+            <div class="cta-micro">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#00D2FF"
+                stroke-width="2.2"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span
+                >Free 20-min audit • Custom architecture roadmap • No
+                obligations</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+       8. FOOTER
+       ======================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Col 1: Brand -->
+          <div>
+            <a href="#" class="logo footer-logo">
+              <span
+                class="logo-mark"
+                style="background: rgba(255, 255, 255, 0.08)"
+                aria-hidden="true"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="4" fill="#00D2FF" />
+                  <circle cx="5" cy="6" r="2.2" fill="#0096C7" />
+                  <circle cx="19" cy="6" r="2.2" fill="#0096C7" />
+                  <circle cx="5" cy="18" r="2.2" fill="#0096C7" />
+                  <circle cx="19" cy="18" r="2.2" fill="#0096C7" />
+                  <path
+                    d="M6.8 7.5L10 10.2M17.2 7.5L14 10.2M6.8 16.5L10 13.8M17.2 16.5L14 13.8"
+                    stroke="#00D2FF"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span>Build<span class="logo-4u">4U</span>.in</span>
+            </a>
+            <p class="footer-tagline">
+              One single provider for your entire lead-generation ecosystem.
+              Custom websites, SEO, marketing, WhatsApp automation, and built-in
+              CRM.
+            </p>
+            <div class="social-row">
+              <a href="#contact" class="social-btn" aria-label="WhatsApp4U">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                  />
+                </svg>
+              </a>
+              <a href="#contact" class="social-btn" aria-label="LinkedIn">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+              <a href="#contact" class="social-btn" aria-label="X / Twitter">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                  <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                </svg>
+              </a>
+              <a href="#contact" class="social-btn" aria-label="Instagram">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Col 2: Services -->
+          <div>
+            <h3 class="footer-col-title">The 5-in-1 Ecosystem</h3>
+            <ul class="footer-links">
+              <li><a href="#websiteDiagram">Website4U (Custom Code)</a></li>
+              <li><a href="#seoDiagram">SEO4U (Technical & Content)</a></li>
+              <li>
+                <a href="#marketingDiagram">Marketing4U (Social & Email)</a>
+              </li>
+              <li>
+                <a href="#whatsappDiagram">WhatsApp4U (Chatbots & Flows)</a>
+              </li>
+              <li><a href="#crmDiagram">Built-in CRM (The Brain)</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Company -->
+          <div>
+            <h3 class="footer-col-title">Architecture</h3>
+            <ul class="footer-links">
+              <li><a href="#philosophy">Why Connected Wins</a></li>
+              <li><a href="#workflow">Autonomous Lead Workflow</a></li>
+              <li><a href="#why-custom">Custom vs. Marketplace</a></li>
+              <li>
+                <a
+                  href="https://whatsapp.asrsbot.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >whatsapp.asrsbot.in ↗</a
+                >
+              </li>
+              <li><a href="#contact">Free 20-Min Growth Audit</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Contact -->
+          <div>
+            <h3 class="footer-col-title">Connect With Us</h3>
+            <ul class="footer-links">
+              <li><a href="mailto:hello@build4u.in">hello@build4u.in</a></li>
+              <li><a href="#contact">Book Architecture Call →</a></li>
+              <li
+                style="
+                  color: rgba(255, 255, 255, 0.55);
+                  font-size: 0.85rem;
+                  padding-top: 6px;
+                "
+              >
+                India • Global Remote Delivery
+              </li>
+              <li
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  color: var(--bright-cyan);
+                  font-size: 0.82rem;
+                  font-weight: 600;
+                  margin-top: 8px;
+                "
+              >
+                <span
+                  style="
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #27c93f;
+                    box-shadow: 0 0 8px #27c93f;
+                  "
+                ></span>
+                <span>CRM & Bot Systems: 100% Operational</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span
+            >© 2025 Build4U.in — Everything connected. Zero missed leads.</span
+          >
+          <span>Hand-crafted custom code • Zero marketplace templates</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========================================================================
+       INTERACTIVE MOTION & STORYTELLING ENGINE (JS)
+       ======================================================================== -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        /* ----------------------------------------------------------------------
+         1. LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER SYNC
+         ---------------------------------------------------------------------- */
+        let lenis = null;
+        if (!prefersReducedMotion && typeof Lenis !== "undefined") {
+          lenis = new Lenis({
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+          });
+
+          if (
+            typeof gsap !== "undefined" &&
+            typeof ScrollTrigger !== "undefined"
+          ) {
+            gsap.registerPlugin(ScrollTrigger);
+            lenis.on("scroll", ScrollTrigger.update);
+            gsap.ticker.add((time) => {
+              lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0);
+          } else {
+            function raf(time) {
+              lenis.raf(time);
+              requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+          }
+        }
+
+        /* ----------------------------------------------------------------------
+         2. HEADER SCROLL GLASSMORPHISM & MOBILE OVERLAY MENU
+         ---------------------------------------------------------------------- */
+        const siteHeader = document.getElementById("siteHeader");
+        const menuToggle = document.getElementById("menuToggle");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const mobileLinks = document.querySelectorAll(
+          ".mobile-nav-link, .mobile-cta-link",
+        );
+
+        const handleHeaderScroll = () => {
+          if (window.scrollY > 24) {
+            siteHeader.classList.add("is-scrolled");
+          } else {
+            siteHeader.classList.remove("is-scrolled");
+          }
+        };
+        window.addEventListener("scroll", handleHeaderScroll, {
+          passive: true,
+        });
+        handleHeaderScroll();
+
+        const toggleMobileMenu = (forceClose = false) => {
+          const isOpen = forceClose
+            ? false
+            : !mobileMenu.classList.contains("is-open");
+          mobileMenu.classList.toggle("is-open", isOpen);
+          menuToggle.classList.toggle("is-active", isOpen);
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+          mobileMenu.setAttribute("aria-hidden", String(!isOpen));
+          if (lenis) {
+            isOpen ? lenis.stop() : lenis.start();
+          }
+        };
+
+        menuToggle.addEventListener("click", () => toggleMobileMenu());
+        mobileLinks.forEach((link) => {
+          link.addEventListener("click", () => toggleMobileMenu(true));
+        });
+
+        /* ----------------------------------------------------------------------
+         3. AMBIENT CURSOR GLOW & MAGNETIC BUTTONS (DESKTOP)
+         ---------------------------------------------------------------------- */
+        const cursorGlow = document.getElementById("cursorGlow");
+        if (
+          !prefersReducedMotion &&
+          window.matchMedia("(pointer: fine)").matches
+        ) {
+          window.addEventListener(
+            "mousemove",
+            (e) => {
+              cursorGlow.style.transform = `translate(${e.clientX - 240}px, ${e.clientY - 240}px)`;
+            },
+            { passive: true },
+          );
+
+          const magneticBtns = document.querySelectorAll(".magnetic-btn");
+          magneticBtns.forEach((btn) => {
+            btn.addEventListener("mousemove", (e) => {
+              const rect = btn.getBoundingClientRect();
+              const x = e.clientX - rect.left - rect.width / 2;
+              const y = e.clientY - rect.top - rect.height / 2;
+              btn.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px)`;
+            });
+            btn.addEventListener("mouseleave", () => {
+              btn.style.transform = "translate(0px, 0px)";
+            });
+          });
+        }
+
+        /* ----------------------------------------------------------------------
+         4. HERO RADIAL ECOSYSTEM: LEAD PARTICLES + INTERACTIVE NODES + PARALLAX
+         ---------------------------------------------------------------------- */
+        const ecoStage = document.getElementById("ecosystemStage");
+        const ecoSvg = document.getElementById("ecosystemSvg");
+        const particlesGroup = document.getElementById("leadParticlesGroup");
+        const ecoNodes = document.querySelectorAll(".eco-node");
+        const spokeLines = document.querySelectorAll(".spoke-line");
+        const tooltipIcon = document.getElementById("ecoTooltipIcon");
+        const tooltipTitle = document.getElementById("ecoTooltipTitle");
+        const tooltipBadge = document.getElementById("ecoTooltipBadge");
+        const tooltipDesc = document.getElementById("ecoTooltipDesc");
+        const hubLiveCounter = document.getElementById("hubLiveCounter");
+
+        // Coordinates of the 5 outer nodes flowing into hub (280, 260)
+        const hubCoord = { x: 280, y: 260 };
+        const nodeCoords = [
+          { x: 280, y: 70 },
+          { x: 461, y: 201 },
+          { x: 392, y: 414 },
+          { x: 168, y: 414 },
+          { x: 99, y: 201 },
+        ];
+
+        let activeNodeIndex = 0;
+        let totalLeadsSynced = 512;
+
+        const setActiveEcoNode = (index) => {
+          activeNodeIndex = index;
+          ecoNodes.forEach((n, idx) =>
+            n.classList.toggle("is-active", idx === index),
+          );
+          spokeLines.forEach((s, idx) =>
+            s.classList.toggle("is-active", idx === index),
+          );
+
+          const targetNode = ecoNodes[index];
+          if (targetNode) {
+            tooltipIcon.textContent = `0${index + 1}`;
+            tooltipTitle.textContent = targetNode.getAttribute("data-title");
+            tooltipBadge.textContent = targetNode.getAttribute("data-badge");
+            tooltipDesc.textContent = targetNode.getAttribute("data-desc");
+          }
+        };
+
+        ecoNodes.forEach((node, idx) => {
+          node.addEventListener("mouseenter", () => setActiveEcoNode(idx));
+          node.addEventListener("focus", () => setActiveEcoNode(idx));
+          node.addEventListener("click", () => setActiveEcoNode(idx));
+        });
+
+        // Create flowing SVG lead particles along each spoke INTO the central CRM hub
+        if (!prefersReducedMotion && particlesGroup) {
+          const particles = [];
+          nodeCoords.forEach((start, idx) => {
+            for (let p = 0; p < 2; p++) {
+              const circle = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "circle",
+              );
+              circle.setAttribute("r", p === 0 ? "4.5" : "3");
+              circle.setAttribute("fill", p === 0 ? "#00D2FF" : "#0096C7");
+              particlesGroup.appendChild(circle);
+              particles.push({
+                el: circle,
+                nodeIdx: idx,
+                progress: (idx * 0.2 + p * 0.5) % 1,
+                speed: 0.0045 + (idx % 2) * 0.0012,
+              });
+            }
+          });
+
+          const animateParticles = () => {
+            particles.forEach((pt) => {
+              const speedBoost = pt.nodeIdx === activeNodeIndex ? 1.65 : 1;
+              pt.progress += pt.speed * speedBoost;
+              if (pt.progress >= 1) {
+                pt.progress = 0;
+                if (pt.nodeIdx === activeNodeIndex && hubLiveCounter) {
+                  totalLeadsSynced++;
+                  hubLiveCounter.textContent = `${totalLeadsSynced} Leads Synced`;
+                }
+              }
+              const start = nodeCoords[pt.nodeIdx];
+              const curX = start.x + (hubCoord.x - start.x) * pt.progress;
+              const curY = start.y + (hubCoord.y - start.y) * pt.progress;
+              pt.el.setAttribute("cx", curX.toFixed(1));
+              pt.el.setAttribute("cy", curY.toFixed(1));
+              // Fade near ends
+              const alpha = Math.sin(pt.progress * Math.PI);
+              pt.el.setAttribute("opacity", alpha.toFixed(2));
+            });
+            requestAnimationFrame(animateParticles);
+          };
+          requestAnimationFrame(animateParticles);
+        }
+
+        // Mouse parallax on Hero Ecosystem Diagram
+        if (!prefersReducedMotion && ecoStage && ecoSvg) {
+          ecoStage.addEventListener("mousemove", (e) => {
+            const rect = ecoStage.getBoundingClientRect();
+            const relX = (e.clientX - rect.left) / rect.width - 0.5;
+            const relY = (e.clientY - rect.top) / rect.height - 0.5;
+            ecoSvg.style.transform = `translate(${relX * 16}px, ${relY * 16}px)`;
+          });
+          ecoStage.addEventListener("mouseleave", () => {
+            ecoSvg.style.transform = "translate(0px, 0px)";
+          });
+        }
+
+        /* ----------------------------------------------------------------------
+         5. SERVICE 01 (Website4U): SELF-ASSEMBLING BROWSER MOCKUP
+         ---------------------------------------------------------------------- */
+        const replayWebBtn = document.getElementById("replayWebBuild");
+        const wbParts = document.querySelectorAll("#websiteDiagram .wb-part");
+
+        const playWebsiteAssembly = () => {
+          wbParts.forEach((part, i) => {
+            part.style.opacity = "0";
+            part.style.transform = "translateY(18px) scale(0.96)";
+            setTimeout(
+              () => {
+                part.style.opacity = "1";
+                part.style.transform = "translateY(0) scale(1)";
+              },
+              180 + i * 240,
+            );
+          });
+        };
+
+        if (replayWebBtn) {
+          replayWebBtn.addEventListener("click", playWebsiteAssembly);
+        }
+
+        /* ----------------------------------------------------------------------
+         6. SERVICE 03 (Marketing4U): LIVE TICKING ENGAGEMENT COUNTERS
+         ---------------------------------------------------------------------- */
+        const mktLikes = document.getElementById("mktLikes");
+        const mktLeads = document.getElementById("mktLeads");
+        let likesVal = 4820;
+        let leadsVal = 142;
+
+        if (!prefersReducedMotion) {
+          setInterval(() => {
+            likesVal += Math.floor(Math.random() * 4) + 1;
+            if (Math.random() > 0.55) leadsVal += 1;
+            if (mktLikes) mktLikes.textContent = likesVal.toLocaleString();
+            if (mktLeads) mktLeads.textContent = String(leadsVal);
+          }, 2400);
+        }
+
+        /* ----------------------------------------------------------------------
+         7. SERVICE 04 (WhatsApp4U): AUTO-PLAYING LOOPING CHAT CONVERSATION
+         ---------------------------------------------------------------------- */
+        const waMsgs = [
+          document.getElementById("waMsg1"),
+          document.getElementById("waMsg2"),
+          document.getElementById("waMsg3"),
+          document.getElementById("waMsg4"),
+        ];
+        const waTyping = document.getElementById("waTyping");
+
+        if (!prefersReducedMotion && waMsgs[0]) {
+          let waStep = 1;
+          const runWhatsAppLoop = () => {
+            if (waStep === 0) {
+              waMsgs.forEach(
+                (m, idx) => m && m.classList.toggle("is-visible", idx === 0),
+              );
+              waTyping.classList.add("is-hidden");
+              waStep = 1;
+              setTimeout(runWhatsAppLoop, 1400);
+            } else if (waStep <= 3) {
+              // Show typing indicator briefly before bot message
+              waTyping.classList.remove("is-hidden");
+              setTimeout(() => {
+                waTyping.classList.add("is-hidden");
+                if (waMsgs[waStep]) waMsgs[waStep].classList.add("is-visible");
+                waStep++;
+                setTimeout(runWhatsAppLoop, waStep === 4 ? 3200 : 1500);
+              }, 900);
+            } else {
+              waStep = 0;
+              setTimeout(runWhatsAppLoop, 800);
+            }
+          };
+          setTimeout(runWhatsAppLoop, 1500);
+        } else {
+          waMsgs.forEach((m) => m && m.classList.add("is-visible"));
+        }
+
+        /* ----------------------------------------------------------------------
+         8. SERVICE 05 (CRM Brain): AUTONOMOUS PIPELINE BOARD LOOP
+         ---------------------------------------------------------------------- */
+        const crmCols = document.querySelectorAll("#crmCols .crm-col");
+        const crmLeadCard = document.getElementById("crmLeadCard");
+        const crmToast = document.getElementById("crmToast");
+        const crmToastText = document.getElementById("crmToastText");
+        const crmStageStatus = document.getElementById("crmStageStatus");
+
+        const crmStages = [
+          {
+            status: "Stage: New Lead Captured",
+            toast: "⚡ Webhook captured Vikram M. • just now",
+          },
+          {
+            status: "Stage: Auto-Assigned",
+            toast: "🔔 Lead assigned to Riya • just now",
+          },
+          {
+            status: "Stage: Auto Follow-Up Sent",
+            toast: "💬 WhatsApp + Email sequence sent (< 60s)",
+          },
+          {
+            status: "Stage: Deal Won 🎉",
+            toast: "🏆 Deal marked Won • Attribution logged",
+          },
+        ];
+
+        if (!prefersReducedMotion && crmLeadCard && crmCols.length === 4) {
+          let currentCol = 0;
+          setInterval(() => {
+            currentCol = (currentCol + 1) % 4;
+            crmCols.forEach((col, i) =>
+              col.classList.toggle("is-active-col", i === currentCol),
+            );
+            const targetSlot = crmCols[currentCol].querySelector(".crm-slot");
+            if (targetSlot) {
+              targetSlot.appendChild(crmLeadCard);
+            }
+            if (crmStageStatus)
+              crmStageStatus.textContent = crmStages[currentCol].status;
+            if (crmToast && crmToastText) {
+              crmToast.classList.remove("is-popped");
+              setTimeout(() => {
+                crmToastText.textContent = crmStages[currentCol].toast;
+                crmToast.classList.add("is-popped");
+              }, 180);
+            }
+          }, 2300);
+        }
+
+        /* ----------------------------------------------------------------------
+         9. WHY CUSTOM-BUILT: INTERACTIVE TOGGLE + 3D TILT CARDS
+         ---------------------------------------------------------------------- */
+        const btnShowCustom = document.getElementById("btnShowCustom");
+        const btnShowTemplate = document.getElementById("btnShowTemplate");
+        const cardCustom = document.getElementById("cardCustom");
+        const cardTemplate = document.getElementById("cardTemplate");
+
+        const bmSpeedVal = document.getElementById("bmSpeedVal");
+        const bmSpeedFill = document.getElementById("bmSpeedFill");
+        const bmLeadVal = document.getElementById("bmLeadVal");
+        const bmLeadFill = document.getElementById("bmLeadFill");
+        const bmRespVal = document.getElementById("bmRespVal");
+        const bmRespFill = document.getElementById("bmRespFill");
+
+        const setArchitectureMode = (mode) => {
+          const isCustom = mode === "custom";
+          btnShowCustom.classList.toggle("is-selected", isCustom);
+          btnShowCustom.setAttribute("aria-selected", String(isCustom));
+          btnShowTemplate.classList.toggle("is-selected", !isCustom);
+          btnShowTemplate.setAttribute("aria-selected", String(!isCustom));
+
+          cardCustom.classList.toggle("is-dimmed", !isCustom);
+          cardTemplate.classList.toggle("is-dimmed", isCustom);
+
+          if (isCustom) {
+            bmSpeedVal.textContent = "99 / 100";
+            bmSpeedFill.style.width = "99%";
+            bmSpeedFill.style.background = "var(--grad-primary)";
+
+            bmLeadVal.textContent = "100% Zero-Leak";
+            bmLeadFill.style.width = "100%";
+            bmLeadFill.style.background = "var(--grad-primary)";
+
+            bmRespVal.textContent = "< 2 Seconds (Auto)";
+            bmRespFill.style.width = "98%";
+            bmRespFill.style.background = "var(--grad-primary)";
+          } else {
+            bmSpeedVal.textContent = "48 / 100 (Bloated)";
+            bmSpeedFill.style.width = "48%";
+            bmSpeedFill.style.background = "#DC2626";
+
+            bmLeadVal.textContent = "62% (Plugin Drops)";
+            bmLeadFill.style.width = "62%";
+            bmLeadFill.style.background = "#DC2626";
+
+            bmRespVal.textContent = "6–24 Hours (Manual)";
+            bmRespFill.style.width = "24%";
+            bmRespFill.style.background = "#DC2626";
+          }
+        };
+
+        btnShowCustom.addEventListener("click", () =>
+          setArchitectureMode("custom"),
+        );
+        btnShowTemplate.addEventListener("click", () =>
+          setArchitectureMode("template"),
+        );
+
+        // 3D Tilt on comparison cards
+        if (
+          !prefersReducedMotion &&
+          window.matchMedia("(pointer: fine)").matches
+        ) {
+          document.querySelectorAll(".tilt-card").forEach((card) => {
+            card.addEventListener("mousemove", (e) => {
+              const r = card.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width - 0.5;
+              const y = (e.clientY - r.top) / r.height - 0.5;
+              card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+            });
+            card.addEventListener("mouseleave", () => {
+              card.style.transform =
+                "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+            });
+          });
+        }
+
+        /* ----------------------------------------------------------------------
+         10. GSAP SCROLLTRIGGER ANIMATIONS (PHILOSOPHY CHAIN, WORKFLOW, COUNTERS)
+         ---------------------------------------------------------------------- */
+        if (
+          !prefersReducedMotion &&
+          typeof gsap !== "undefined" &&
+          typeof ScrollTrigger !== "undefined"
+        ) {
+          // Hero entrance
+          gsap.from(".hero-anim", {
+            y: 28,
+            opacity: 0,
+            duration: 0.9,
+            stagger: 0.12,
+            ease: "power3.out",
+          });
+
+          // Philosophy Chain: Self-drawing SVG line + Sequential Card Lighting
+          const chainCards = document.querySelectorAll(".chain-card");
+          const chainLine = document.getElementById("chainProgressLine");
+
+          ScrollTrigger.create({
+            trigger: "#chainWrapper",
+            start: "top 75%",
+            end: "bottom 45%",
+            scrub: 0.6,
+            onUpdate: (self) => {
+              const p = self.progress;
+              if (chainLine) {
+                chainLine.style.strokeDashoffset = String(1100 * (1 - p));
+              }
+              const activeCount = Math.max(1, Math.ceil(p * chainCards.length));
+              chainCards.forEach((c, idx) => {
+                c.classList.toggle("is-lit", idx < activeCount);
+              });
+            },
+          });
+
+          // Service 01 Assembly Trigger on Scroll
+          ScrollTrigger.create({
+            trigger: "#websiteDiagram",
+            start: "top 78%",
+            once: true,
+            onEnter: () => playWebsiteAssembly(),
+          });
+
+          // Service 02 SEO Chart Draw + SERP Climb #18 -> #1
+          const seoPath = document.getElementById("seoChartPath");
+          const serpRankCounter = document.getElementById("serpRankCounter");
+          if (seoPath && serpRankCounter) {
+            gsap.fromTo(
+              seoPath,
+              { strokeDashoffset: 460 },
+              {
+                strokeDashoffset: 0,
+                duration: 1.8,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: "#seoDiagram",
+                  start: "top 78%",
+                  onEnter: () => {
+                    const rankObj = { val: 18 };
+                    gsap.to(rankObj, {
+                      val: 1,
+                      duration: 1.6,
+                      ease: "power2.out",
+                      onUpdate: () => {
+                        serpRankCounter.textContent = `#${Math.round(rankObj.val)}`;
+                      },
+                    });
+                  },
+                },
+              },
+            );
+          }
+
+          // Section 5: The Workflow Scroll-Driven Path + Illuminating Nodes
+          const wfDrawPath = document.getElementById("wfDrawPath");
+          const wfTravelOrb = document.getElementById("wfTravelOrb");
+          const wfNodes = document.querySelectorAll(".wf-node");
+          const wfProgressBar = document.getElementById("wfProgressBar");
+
+          ScrollTrigger.create({
+            trigger: "#workflow",
+            start: "top 60%",
+            end: "bottom 40%",
+            scrub: 0.5,
+            onUpdate: (self) => {
+              const p = self.progress;
+              if (wfDrawPath) {
+                wfDrawPath.style.strokeDashoffset = String(1900 * (1 - p));
+                try {
+                  const totalLen = wfDrawPath.getTotalLength();
+                  const pt = wfDrawPath.getPointAtLength(totalLen * p);
+                  if (wfTravelOrb) {
+                    wfTravelOrb.setAttribute("cx", pt.x.toFixed(1));
+                    wfTravelOrb.setAttribute("cy", pt.y.toFixed(1));
+                  }
+                } catch (err) {}
+              }
+              if (wfProgressBar) {
+                wfProgressBar.style.width = `${Math.max(16, Math.round(p * 100))}%`;
+              }
+              const stepIndex = Math.min(
+                wfNodes.length - 1,
+                Math.floor(p * wfNodes.length),
+              );
+              wfNodes.forEach((node, idx) => {
+                node.classList.toggle("is-illuminated", idx <= stepIndex);
+              });
+            },
+          });
+        }
+
+        /* ----------------------------------------------------------------------
+         11. INTERACTIVE GROWTH AUDIT FORM (SIMULATED INSTANT CRM CAPTURE)
+         ---------------------------------------------------------------------- */
+        const auditForm = document.getElementById("auditForm");
+        const auditName = document.getElementById("auditName");
+        const auditContact = document.getElementById("auditContact");
+        const auditFeedback = document.getElementById("auditFeedback");
+
+        if (auditForm) {
+          auditForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nameVal = auditName.value.trim();
+            const contactVal = auditContact.value.trim();
+
+            if (!nameVal || !contactVal) {
+              auditFeedback.style.color = "#FFBD2E";
+              auditFeedback.textContent =
+                "Please enter your name and website or WhatsApp number so we can prepare your audit.";
+              return;
+            }
+
+            auditFeedback.style.color = "#00D2FF";
+            auditFeedback.textContent = `⚡ Capturing ${nameVal} into Build4U CRM… Assigning Growth Architect…`;
+
+            setTimeout(() => {
+              auditFeedback.innerHTML = `✓ Audit requested for <strong>${nameVal}</strong>! Check your WhatsApp/Inbox — our CRM workflow has already dispatched your confirmation.`;
+              auditForm.reset();
+            }, 900);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

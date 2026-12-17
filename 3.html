@@ -1,0 +1,4730 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build4U — One Ecosystem. Zero Missed Leads.</title>
+    <meta
+      name="description"
+      content="Build4U builds your website, ranks it, markets it, automates your WhatsApp and captures every lead in one CRM. One ecosystem. Zero missed leads."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z' fill='%230096C7'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ════════════════════════════════════════════════════════════════
+   BUILD4U — DESIGN TOKENS (single source of truth)
+   ════════════════════════════════════════════════════════════════ */
+      :root {
+        /* COLORS */
+        --navy: #0b1626;
+        --brand: #0096c7;
+        --cyan: #00d2ff;
+        --deep: #00708f;
+        --bg: #f4f7fb;
+        --card: #ffffff;
+        --soft: #eef3f9;
+        --body: #26364d;
+        --muted: #5a6b82;
+        --border: #d5e0ec;
+        --grad: linear-gradient(135deg, #0096c7, #00d2ff);
+        /* TYPE SCALE — these 6 sizes only */
+        --fs-display: clamp(2.5rem, 5.5vw, 4rem);
+        --fs-h2: clamp(1.8rem, 3.6vw, 2.5rem);
+        --fs-h3: 1.25rem;
+        --fs-lead: 17px;
+        --fs-body: 16px;
+        --fs-small: 14px;
+        /* SPACING — 8px rhythm only */
+        --s1: 4px;
+        --s2: 8px;
+        --s3: 12px;
+        --s4: 16px;
+        --s5: 24px;
+        --s6: 32px;
+        --s7: 48px;
+        --s8: 64px;
+        --s9: 96px;
+        /* LAYOUT */
+        --container: 1200px;
+        --header-h: 72px;
+        /* SHAPE & DEPTH */
+        --r-card: 20px;
+        --r-btn: 12px;
+        --r-chip: 999px;
+        --r-media: 16px;
+        --sh-1:
+          0 1px 2px rgba(11, 22, 38, 0.04), 0 8px 24px rgba(11, 22, 38, 0.06);
+        --sh-2:
+          0 4px 8px rgba(11, 22, 38, 0.05), 0 20px 48px rgba(0, 150, 199, 0.14);
+        --sh-3:
+          0 24px 64px rgba(11, 22, 38, 0.14), 0 8px 24px rgba(0, 210, 255, 0.1);
+        --dur1: 0.3s;
+        --dur2: 0.6s;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   BASE
+   ════════════════════════════════════════════════════════════════ */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+      html,
+      body {
+        overflow-x: hidden;
+      }
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        font-size: var(--fs-body);
+        line-height: 1.65;
+        color: var(--body);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Sora", sans-serif;
+        color: var(--navy);
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: var(--fs-display);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: var(--fs-h2);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font-size: var(--fs-h3);
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      p {
+        font-size: var(--fs-body);
+        line-height: 1.65;
+      }
+      .lead {
+        font-size: var(--fs-lead);
+        line-height: 1.65;
+        color: var(--body);
+      }
+      a {
+        color: var(--brand);
+      }
+      img,
+      svg {
+        display: block;
+      }
+      button {
+        font-family: inherit;
+      }
+      ::selection {
+        background: rgba(0, 210, 255, 0.3);
+      }
+      :focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+      section {
+        scroll-margin-top: calc(var(--header-h) + var(--s4));
+      }
+
+      .container {
+        max-width: var(--container);
+        margin-inline: auto;
+        padding-inline: var(--s5);
+      }
+      @media (min-width: 768px) {
+        .container {
+          padding-inline: var(--s7);
+        }
+      }
+      .section {
+        padding-block: clamp(80px, 10vw, 120px);
+      }
+      .bg-white {
+        background: var(--card);
+      }
+      .bg-soft {
+        background: var(--soft);
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   REUSABLE COMPONENTS
+   ════════════════════════════════════════════════════════════════ */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--s2);
+        height: 48px;
+        padding: 0 var(--s5);
+        border-radius: var(--r-btn);
+        font-size: var(--fs-body);
+        font-weight: 600;
+        line-height: 1;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition:
+          box-shadow var(--dur1) var(--ease),
+          transform var(--dur1) var(--ease),
+          border-color var(--dur1) var(--ease),
+          color var(--dur1) var(--ease);
+        white-space: nowrap;
+        will-change: transform;
+      }
+      .btn svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+      .btn-primary {
+        background: var(--grad);
+        color: #fff;
+        box-shadow: var(--sh-1);
+      }
+      .btn-primary:hover {
+        box-shadow: var(--sh-2);
+        transform: translateY(-2px);
+      }
+      .btn-ghost {
+        background: transparent;
+        border-color: var(--border);
+        color: var(--navy);
+      }
+      .btn-ghost:hover {
+        border-color: var(--brand);
+        color: var(--brand);
+      }
+      .btn--lg {
+        height: 56px;
+        padding: 0 var(--s7);
+        font-size: var(--fs-lead);
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--s2);
+        height: 32px;
+        padding: 0 var(--s4);
+        border-radius: var(--r-chip);
+        font-size: var(--fs-small);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--deep);
+        background: var(--soft);
+        border: 1px solid var(--border);
+      }
+      .chip--dark {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--cyan);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--r-card);
+        padding: var(--s6);
+        box-shadow: var(--sh-1);
+        transition:
+          transform var(--dur1) var(--ease),
+          box-shadow var(--dur1) var(--ease),
+          border-color var(--dur1) var(--ease);
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--sh-2);
+        border-color: rgba(0, 150, 199, 0.35);
+      }
+
+      .icon-badge {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brand);
+        flex: none;
+      }
+      .icon-badge svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      /* .sec-head — the ONLY section header pattern */
+      .sec-head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: var(--s7);
+      }
+      .sec-head .chip {
+        margin-bottom: var(--s4);
+      }
+      .sec-head h2 {
+        margin-bottom: var(--s3);
+        max-width: 24ch;
+      }
+      .sec-head .lead {
+        max-width: 60ch;
+      }
+      .sec-head.center {
+        align-items: center;
+        text-align: center;
+      }
+      .sec-head.center h2 {
+        max-width: 20ch;
+      }
+      .sec-head.center .lead {
+        margin-inline: auto;
+      }
+      .sec-head--tight {
+        margin-bottom: 0;
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   S1 — HEADER
+   ════════════════════════════════════════════════════════════════ */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: var(--header-h);
+        transition:
+          background var(--dur1) var(--ease),
+          border-color var(--dur1) var(--ease);
+        border-bottom: 1px solid transparent;
+      }
+      .site-header.scrolled {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom-color: var(--border);
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--header-h);
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--s2);
+        text-decoration: none;
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: var(--fs-h3);
+        letter-spacing: -0.02em;
+        color: var(--navy);
+      }
+      .logo .mark {
+        width: 28px;
+        height: 28px;
+        color: var(--brand);
+        flex: none;
+      }
+      .logo .grad-text {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .logo--light {
+        color: #fff;
+      }
+      .main-nav {
+        display: flex;
+        gap: var(--s6);
+      }
+      .main-nav a {
+        position: relative;
+        font-size: var(--fs-body);
+        font-weight: 500;
+        color: var(--body);
+        text-decoration: none;
+        padding: var(--s2) 0;
+        transition: color var(--dur1) var(--ease);
+      }
+      .main-nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        width: 100%;
+        background: var(--grad);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--dur1) var(--ease);
+      }
+      .main-nav a:hover {
+        color: var(--brand);
+      }
+      .main-nav a:hover::after {
+        transform: scaleX(1);
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--s4);
+      }
+      .menu-btn {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border);
+        border-radius: var(--r-btn);
+        background: #fff;
+        color: var(--navy);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .menu-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      /* Mobile menu overlay */
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        background: rgba(11, 22, 38, 0.98);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: var(--s6);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity var(--dur1) var(--ease),
+          visibility var(--dur1);
+      }
+      .mobile-menu.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .mobile-menu nav {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s2);
+      }
+      .mobile-menu nav a {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        color: #fff;
+        text-decoration: none;
+        padding: var(--s2) 0;
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      .mobile-menu.open nav a {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity var(--dur2) var(--ease),
+          transform var(--dur2) var(--ease);
+      }
+      .menu-cta {
+        margin-top: var(--s5);
+        align-self: flex-start;
+      }
+      .menu-close {
+        position: absolute;
+        top: 10px;
+        right: 24px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: var(--r-btn);
+        background: transparent;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .menu-close svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      @media (max-width: 1023px) {
+        :root {
+          --header-h: 64px;
+        }
+        .main-nav {
+          display: none;
+        }
+        .header-actions .btn {
+          display: none;
+        }
+        .menu-btn {
+          display: flex;
+        }
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   S2 — HERO
+   ════════════════════════════════════════════════════════════════ */
+      .hero {
+        position: relative;
+        background: var(--bg);
+        padding-top: calc(clamp(80px, 10vw, 120px) + var(--header-h));
+        padding-bottom: clamp(80px, 10vw, 120px);
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(var(--border) 1px, transparent 1.2px);
+        background-size: 24px 24px;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .hero-glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+      }
+      .hero-glow--tl {
+        width: 480px;
+        height: 480px;
+        background: rgba(0, 210, 255, 0.12);
+        top: -120px;
+        left: -120px;
+      }
+      .hero-glow--br {
+        width: 520px;
+        height: 520px;
+        background: rgba(0, 150, 199, 0.1);
+        bottom: -160px;
+        right: -160px;
+      }
+
+      .hero-head {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 900px;
+        margin-inline: auto;
+      }
+      .hero-head .chip {
+        margin-bottom: var(--s4);
+      }
+      .hero-head h1 {
+        max-width: 18ch;
+        margin-inline: auto;
+        margin-bottom: var(--s4);
+      }
+      .grad-word {
+        background: var(--grad);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradShift 6s var(--ease) infinite;
+      }
+      @keyframes gradShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+      .hero-head .lead {
+        max-width: 58ch;
+        margin-inline: auto;
+        margin-bottom: var(--s6);
+      }
+      .hero-ctas {
+        display: flex;
+        justify-content: center;
+        gap: var(--s4);
+        flex-wrap: wrap;
+      }
+
+      /* Command zone — 3 columns, mirrored rails */
+      .command-zone {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr) 260px;
+        gap: var(--s6);
+        align-items: center;
+        margin-top: var(--s8);
+      }
+      .rail {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s5);
+      }
+      .stat-card {
+        padding: var(--s5);
+      }
+      .stat-inner {
+        animation: floatY 6s var(--ease) infinite alternate;
+        will-change: transform;
+      }
+      .stat-card:nth-child(2) .stat-inner {
+        animation-delay: -3s;
+      }
+      @keyframes floatY {
+        from {
+          transform: translateY(-6px);
+        }
+        to {
+          transform: translateY(6px);
+        }
+      }
+      .stat-num {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--navy);
+      }
+      .stat-label {
+        font-size: var(--fs-small);
+        line-height: 1.5;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        padding-top: var(--s2);
+        margin-top: var(--s2);
+      }
+
+      /* Living system diagram */
+      .diagram-wrap {
+        position: relative;
+        perspective: 1200px;
+      }
+      .diagram {
+        max-width: 640px;
+        margin-inline: auto;
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      .diagram svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .conn {
+        fill: none;
+        stroke: url(#gLine);
+        stroke-width: 1.5;
+        opacity: 0.35;
+        stroke-dasharray: 6 8;
+      }
+      .hub-glow {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: hubPulse 4s ease-in-out infinite;
+      }
+      @keyframes hubPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+      }
+      .hub-rect {
+        fill: #fff;
+        stroke: var(--brand);
+        stroke-width: 1.5;
+        filter: drop-shadow(0 8px 24px rgba(11, 22, 38, 0.06));
+      }
+      .hub-icon {
+        color: var(--brand);
+      }
+      .hub-title {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        fill: var(--navy);
+        text-anchor: middle;
+      }
+      .hub-sub {
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        fill: var(--muted);
+        text-anchor: middle;
+      }
+      .node {
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+        will-change: transform, opacity;
+      }
+      .node rect {
+        fill: #fff;
+        stroke: var(--border);
+        stroke-width: 1.5;
+        filter: drop-shadow(0 8px 24px rgba(11, 22, 38, 0.06));
+      }
+      .node-icon {
+        color: var(--brand);
+      }
+      .node-label {
+        font-family: "Sora", sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        fill: var(--navy);
+        dominant-baseline: middle;
+      }
+      .pulse-dot {
+        fill: var(--cyan);
+        filter: url(#fGlow);
+      }
+      .particle {
+        fill: var(--cyan);
+        opacity: 0;
+      }
+
+      .diagram-tip {
+        position: absolute;
+        width: 220px;
+        padding: var(--s4);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--r-card);
+        box-shadow: var(--sh-2);
+        font-size: var(--fs-small);
+        line-height: 1.5;
+        color: var(--body);
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, 8px);
+        transition:
+          opacity var(--dur1) var(--ease),
+          transform var(--dur1) var(--ease),
+          visibility var(--dur1);
+        z-index: 5;
+        pointer-events: none;
+      }
+      .diagram-tip.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+      }
+
+      /* Live ticker */
+      .ticker {
+        display: flex;
+        align-items: center;
+        gap: var(--s3);
+        height: 44px;
+        padding: 0 var(--s4);
+        margin-top: var(--s5);
+        width: 100%;
+        max-width: 640px;
+        margin-inline: auto;
+      }
+      .ticker-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+        flex: none;
+        animation: pulseDot 2s var(--ease) infinite;
+      }
+      @keyframes pulseDot {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 0 8px rgba(0, 210, 255, 0);
+        }
+      }
+      .ticker-msg {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+        min-width: 0;
+      }
+      .ticker-msg svg {
+        width: 18px;
+        height: 18px;
+        color: var(--brand);
+        flex: none;
+      }
+      .ticker-text {
+        font-size: var(--fs-small);
+        color: var(--body);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      @media (max-width: 1023px) {
+        .command-zone {
+          grid-template-columns: 1fr 1fr;
+          gap: var(--s4);
+        }
+        .rail {
+          display: contents;
+        }
+        .diagram-col {
+          grid-column: 1/-1;
+        }
+        .stat-card {
+          display: flex;
+          flex-direction: column;
+        }
+        .stat-inner {
+          flex: 1;
+        }
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   S3 — NOTHING WORKS ALONE
+   ════════════════════════════════════════════════════════════════ */
+      .problem-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--s5);
+      }
+      .problem-line--h {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 24px;
+        transform: translateY(-50%);
+        z-index: 0;
+        overflow: visible;
+        width: 100%;
+      }
+      .problem-line--v {
+        display: none;
+      }
+      .problem-card {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: var(--s4);
+      }
+      .problem-card.active {
+        border-color: var(--brand);
+        transform: translateY(-6px);
+      }
+      .problem-card.active .icon-badge {
+        background: var(--grad);
+        color: #fff;
+      }
+      .problem-statement {
+        font-size: var(--fs-body);
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--navy);
+      }
+      .problem-support {
+        font-size: var(--fs-small);
+        color: var(--muted);
+      }
+      .problem-card--final {
+        background: var(--grad);
+        border-color: transparent;
+        box-shadow: var(--sh-3);
+        transform: scale(1.03);
+      }
+      .problem-card--final:hover {
+        transform: scale(1.03) translateY(-4px);
+      }
+      .problem-card--final.active {
+        transform: scale(1.03) translateY(-6px);
+      }
+      .problem-card--final .problem-statement {
+        color: #fff;
+      }
+      .problem-card--final .problem-support {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .problem-card--final .icon-badge {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
+
+      @media (max-width: 1023px) {
+        .problem-grid {
+          grid-template-columns: 1fr;
+          padding-left: var(--s8);
+        }
+        .problem-line--h {
+          display: none;
+        }
+        .problem-line--v {
+          display: block;
+          position: absolute;
+          left: 27px;
+          top: 0;
+          bottom: 0;
+          width: 2px;
+          height: 100%;
+        }
+        .problem-card::before {
+          content: "";
+          position: absolute;
+          left: -36px;
+          top: 52px;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #fff;
+          border: 2px solid var(--brand);
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   S4 — SERVICE SECTIONS (identical anatomy, alternating sides)
+   ════════════════════════════════════════════════════════════════ */
+      .service-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--s8);
+        align-items: center;
+      }
+      .glossary {
+        margin-top: var(--s6);
+        margin-bottom: var(--s6);
+      }
+      .glossary-row {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: var(--s4);
+        padding: var(--s3) var(--s4);
+        border-bottom: 1px solid var(--border);
+      }
+      .glossary-term {
+        font-size: var(--fs-small);
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--deep);
+      }
+      .glossary-def {
+        font-size: var(--fs-body);
+        line-height: 1.65;
+        color: var(--body);
+      }
+      .explore-link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--s2);
+        font-size: var(--fs-body);
+        font-weight: 600;
+        color: var(--brand);
+        text-decoration: none;
+      }
+      .explore-link svg {
+        width: 18px;
+        height: 18px;
+        transition: transform var(--dur1) var(--ease);
+      }
+      .explore-link:hover svg {
+        transform: translateX(4px);
+      }
+
+      .media-frame {
+        position: relative;
+        border-radius: var(--r-media);
+        border: 1px solid var(--border);
+        background: #fff;
+        box-shadow: var(--sh-1);
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        perspective: 1000px;
+        will-change: transform;
+      }
+
+      @media (max-width: 1023px) {
+        .service-grid {
+          grid-template-columns: 1fr;
+          gap: var(--s6);
+        }
+        .service-grid.rev .service-text {
+          grid-row: 1;
+        }
+        .service-grid.rev .service-media {
+          grid-row: 2;
+        }
+      }
+      @media (max-width: 480px) {
+        .glossary-row {
+          grid-template-columns: 1fr;
+          gap: var(--s1);
+        }
+      }
+
+      /* S4a — Browser mockup */
+      .browser {
+        position: absolute;
+        inset: var(--s5);
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--r-media);
+        box-shadow: var(--sh-1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .browser-bar {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+        padding: var(--s3) var(--s4);
+        background: var(--soft);
+        border-bottom: 1px solid var(--border);
+      }
+      .browser-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--border);
+        flex: none;
+      }
+      .browser-dot:nth-child(2) {
+        background: var(--muted);
+      }
+      .browser-dot:nth-child(3) {
+        background: var(--brand);
+      }
+      .browser-url {
+        flex: 1;
+        height: 24px;
+        border-radius: var(--r-chip);
+        background: #fff;
+        border: 1px solid var(--border);
+        font-size: var(--fs-small);
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        padding: 0 var(--s3);
+      }
+      .browser-body {
+        flex: 1;
+        padding: var(--s4);
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        grid-template-rows: auto 1fr auto;
+        gap: var(--s4);
+      }
+      .b-nav {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        gap: var(--s4);
+      }
+      .b-logo {
+        width: 72px;
+        height: 14px;
+        border-radius: 6px;
+        background: var(--navy);
+        flex: none;
+      }
+      .b-links {
+        display: flex;
+        gap: var(--s3);
+        flex: 1;
+      }
+      .b-links i {
+        display: block;
+        height: 8px;
+        width: 40px;
+        border-radius: 4px;
+        background: var(--soft);
+      }
+      .b-cta {
+        width: 64px;
+        height: 24px;
+        border-radius: var(--r-chip);
+        background: var(--grad);
+        flex: none;
+      }
+      .b-hero {
+        grid-column: 1;
+        grid-row: 2;
+        display: flex;
+        flex-direction: column;
+        gap: var(--s3);
+        justify-content: center;
+      }
+      .b-line {
+        height: 12px;
+        border-radius: 6px;
+        background: var(--soft);
+      }
+      .b-line.w70 {
+        width: 70%;
+      }
+      .b-line.w50 {
+        width: 50%;
+      }
+      .b-btn {
+        width: 96px;
+        height: 28px;
+        border-radius: var(--r-btn);
+        background: var(--grad);
+      }
+      .b-img {
+        grid-column: 2;
+        grid-row: 2/4;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 150, 199, 0.25),
+          rgba(0, 210, 255, 0.25)
+        );
+        border-radius: var(--r-media);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brand);
+      }
+      .b-img svg {
+        width: 32px;
+        height: 32px;
+      }
+      .b-form {
+        grid-column: 1;
+        grid-row: 3;
+        display: flex;
+        flex-direction: column;
+        gap: var(--s2);
+      }
+      .b-field {
+        height: 28px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #fff;
+      }
+      .frame-badge-wrap {
+        position: absolute;
+        top: var(--s4);
+        right: var(--s4);
+        z-index: 3;
+        animation: floatY 6s var(--ease) infinite alternate;
+      }
+      .cursor-dot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--brand);
+        box-shadow: 0 0 0 3px rgba(0, 150, 199, 0.25);
+        z-index: 4;
+        will-change: transform;
+      }
+
+      /* S4b — SEO split */
+      .seo-frame {
+        display: flex;
+      }
+      .seo-half {
+        flex: 1;
+        padding: var(--s5);
+        display: flex;
+        flex-direction: column;
+        gap: var(--s3);
+        min-width: 0;
+      }
+      .seo-divider {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--border);
+      }
+      .seo-caption {
+        font-size: var(--fs-small);
+        color: var(--muted);
+      }
+      .seo-chart-svg {
+        width: 100%;
+        height: auto;
+      }
+      .seo-dot {
+        fill: var(--cyan);
+        filter: url(#fGlow);
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: hubPulse 2s ease-in-out infinite;
+      }
+      .serp-list {
+        display: flex;
+        flex-direction: column;
+      }
+      .serp-card {
+        height: 64px;
+        border: 1px solid var(--border);
+        border-radius: var(--r-media);
+        padding: var(--s3);
+        margin-bottom: var(--s2);
+        display: flex;
+        align-items: center;
+        gap: var(--s3);
+        background: #fff;
+        position: relative;
+      }
+      .serp-rank {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--soft);
+        color: var(--deep);
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: var(--fs-small);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      .serp-lines {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: var(--s2);
+      }
+      .serp-lines i {
+        display: block;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--soft);
+      }
+      .serp-lines i:first-child {
+        width: 75%;
+      }
+      .serp-lines i:last-child {
+        width: 50%;
+      }
+      .serp-card--target {
+        z-index: 2;
+      }
+      .serp-card.rank1 {
+        border: 1px solid transparent;
+        background:
+          linear-gradient(#fff, #fff) padding-box,
+          var(--grad) border-box;
+        box-shadow: var(--sh-2);
+      }
+      .serp-card.rank1 .serp-rank {
+        background: var(--grad);
+        color: #fff;
+      }
+
+      /* S4c — Fanned social cards */
+      .fan-frame {
+        perspective: 1000px;
+      }
+      .fan-card {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 200px;
+        height: 200px;
+        margin-left: -100px;
+        margin-top: -100px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--r-card);
+        box-shadow: var(--sh-2);
+        padding: var(--s4);
+        transition: transform var(--dur1) var(--ease);
+        will-change: transform;
+      }
+      .fan-ig {
+        transform: translateZ(0) rotate(-6deg);
+      }
+      .fan-li {
+        transform: translateZ(24px);
+      }
+      .fan-mail {
+        transform: translateZ(48px) rotate(6deg);
+      }
+      .fan-frame:hover .fan-ig {
+        transform: translateZ(0) rotate(-10deg) translateX(-32px);
+      }
+      .fan-frame:hover .fan-li {
+        transform: translateZ(24px) translateY(-8px);
+      }
+      .fan-frame:hover .fan-mail {
+        transform: translateZ(48px) rotate(10deg) translateX(32px);
+      }
+      .fan-head {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+        margin-bottom: var(--s3);
+      }
+      .fan-ava {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--grad);
+        flex: none;
+      }
+      .fan-name {
+        height: 8px;
+        width: 64px;
+        border-radius: 4px;
+        background: var(--soft);
+      }
+      .fan-img {
+        height: 80px;
+        border-radius: var(--r-media);
+        background: linear-gradient(
+          135deg,
+          rgba(0, 150, 199, 0.25),
+          rgba(0, 210, 255, 0.25)
+        );
+        margin-bottom: var(--s3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brand);
+      }
+      .fan-img svg {
+        width: 24px;
+        height: 24px;
+      }
+      .fan-stats {
+        display: flex;
+        align-items: center;
+        gap: var(--s2);
+        font-size: var(--fs-small);
+        color: var(--muted);
+      }
+      .fan-stats svg {
+        width: 16px;
+        height: 16px;
+        color: var(--brand);
+        flex: none;
+      }
+      .fan-mail-subject {
+        font-size: var(--fs-small);
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: var(--s2);
+      }
+      .fan-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: var(--s1);
+        height: 48px;
+        margin-top: var(--s3);
+      }
+      .fan-bars i {
+        flex: 1;
+        background: var(--grad);
+        border-radius: 4px 4px 0 0;
+      }
+
+      /* S4d — Phone chat */
+      .phone-frame {
+        perspective: 1000px;
+      }
+      .phone-float {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        will-change: transform;
+      }
+      .phone {
+        width: 320px;
+        height: 600px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 36px;
+        box-shadow: var(--sh-3);
+        transform: scale(var(--pscale, 0.55)) rotateY(-10deg) rotateX(4deg);
+        transform-style: preserve-3d;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      @media (max-width: 768px) {
+        .phone {
+          --pscale: 0.42;
+        }
+      }
+      @media (max-width: 480px) {
+        .phone {
+          --pscale: 0.33;
+        }
+      }
+      .phone-notch {
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      .phone-notch i {
+        width: 64px;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--soft);
+      }
+      .chat-head {
+        display: flex;
+        align-items: center;
+        gap: var(--s3);
+        padding: var(--s3) var(--s4);
+        border-bottom: 1px solid var(--border);
+        background: var(--soft);
+        flex: none;
+      }
+      .chat-ava {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--grad);
+        flex: none;
+      }
+      .chat-name {
+        font-size: var(--fs-small);
+        font-weight: 600;
+        color: var(--navy);
+      }
+      .chat-status {
+        font-size: var(--fs-small);
+        color: var(--deep);
+        display: flex;
+        align-items: center;
+        gap: var(--s1);
+      }
+      .chat-status i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+      }
+      .chat-body {
+        flex: 1;
+        padding: var(--s4);
+        display: flex;
+        flex-direction: column;
+        gap: var(--s3);
+        background: #fff;
+      }
+      .msg {
+        max-width: 80%;
+        padding: var(--s2) var(--s3);
+        border-radius: var(--r-media);
+        font-size: var(--fs-small);
+        line-height: 1.5;
+        transform: translateZ(10px);
+      }
+      .msg-in {
+        background: var(--soft);
+        color: var(--body);
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+      }
+      .msg-out {
+        background: var(--grad);
+        color: #fff;
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+      }
+      .msg-time {
+        display: block;
+        font-size: var(--fs-small);
+        opacity: 0.7;
+        margin-top: var(--s1);
+      }
+      .msg-card {
+        align-self: flex-end;
+        width: 80%;
+        border: 1px solid var(--border);
+        border-radius: var(--r-media);
+        overflow: hidden;
+        transform: translateZ(10px);
+      }
+      .msg-card-img {
+        height: 64px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 150, 199, 0.25),
+          rgba(0, 210, 255, 0.25)
+        );
+      }
+      .msg-card-body {
+        padding: var(--s2) var(--s3);
+        font-size: var(--fs-small);
+        color: var(--body);
+      }
+      .typing {
+        align-self: flex-start;
+        background: var(--soft);
+        border-radius: var(--r-media);
+        padding: var(--s3) var(--s4);
+        display: flex;
+        gap: var(--s1);
+      }
+      .typing span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--muted);
+        animation: typingBounce 1.2s var(--ease) infinite;
+      }
+      .typing span:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .typing span:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes typingBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-4px);
+        }
+      }
+      .sys-line {
+        align-self: center;
+        font-size: var(--fs-small);
+        color: var(--deep);
+        background: rgba(0, 210, 255, 0.12);
+        border: 1px solid rgba(0, 210, 255, 0.4);
+        padding: var(--s1) var(--s3);
+        border-radius: var(--r-chip);
+        display: flex;
+        align-items: center;
+        gap: var(--s1);
+      }
+      .sys-line svg {
+        width: 14px;
+        height: 14px;
+      }
+      .phone-shadow {
+        position: absolute;
+        left: 50%;
+        bottom: 24px;
+        width: 200px;
+        height: 24px;
+        margin-left: -100px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(11, 22, 38, 0.25),
+          transparent 70%
+        );
+        filter: blur(8px);
+      }
+
+      /* S4e — Kanban */
+      .kanban {
+        position: absolute;
+        inset: var(--s5);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--s3);
+      }
+      .k-col {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s3);
+      }
+      .k-head {
+        font-size: var(--fs-small);
+        font-weight: 600;
+        color: var(--deep);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        text-align: center;
+        padding: var(--s2);
+        background: var(--soft);
+        border-radius: var(--r-btn);
+        border: 1px solid var(--border);
+      }
+      .k-slot {
+        flex: 1;
+        border: 1px dashed var(--border);
+        border-radius: var(--r-media);
+      }
+      .lead-card {
+        position: absolute;
+        top: 72px;
+        left: 24px;
+        width: 96px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--r-media);
+        box-shadow: var(--sh-2);
+        padding: var(--s2) var(--s3);
+        z-index: 3;
+        will-change: left;
+      }
+      .lead-card-name {
+        font-size: var(--fs-small);
+        font-weight: 600;
+        color: var(--navy);
+      }
+      .lead-card-tag {
+        font-size: var(--fs-small);
+        color: var(--muted);
+      }
+      .toast-stack {
+        position: absolute;
+        top: var(--s4);
+        right: var(--s4);
+        display: flex;
+        flex-direction: column;
+        gap: var(--s2);
+        z-index: 4;
+      }
+      .toast {
+        background: var(--navy);
+        color: #fff;
+        font-size: var(--fs-small);
+        padding: var(--s2) var(--s3);
+        border-radius: var(--r-btn);
+        box-shadow: var(--sh-2);
+        max-width: 200px;
+      }
+      .confetti {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        z-index: 5;
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   MARQUEE (between S4 and S5) — the ONLY linear animation
+   ════════════════════════════════════════════════════════════════ */
+      .marquee {
+        background: var(--navy);
+        height: 56px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+      .marquee-track {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        animation: marquee 30s linear infinite;
+        will-change: transform;
+      }
+      .marquee-group {
+        display: flex;
+        align-items: center;
+        gap: var(--s6);
+        padding-right: var(--s6);
+      }
+      .marquee-item {
+        font-size: var(--fs-small);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .marquee-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--cyan);
+        flex: none;
+      }
+      @keyframes marquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   S5 — WORKFLOW
+   ════════════════════════════════════════════════════════════════ */
+      .flow {
+        position: relative;
+        height: 220px;
+        margin-top: var(--s7);
+      }
+      .flow-track--h {
+        position: absolute;
+        left: 8.33%;
+        width: 83.34%;
+        top: 28px;
+        height: 2px;
+        overflow: visible;
+      }
+      .flow-track--v {
+        display: none;
+      }
+      .flow-dot {
+        position: absolute;
+        left: 8.33%;
+        top: 28px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 12px rgba(0, 210, 255, 0.8);
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        will-change: left, top;
+      }
+      .flow-node {
+        position: absolute;
+        left: var(--x);
+        top: 0;
+        width: 140px;
+        transform: translateX(-50%);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .flow-circle {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brand);
+        transition:
+          background var(--dur1) var(--ease),
+          color var(--dur1) var(--ease),
+          border-color var(--dur1) var(--ease),
+          box-shadow var(--dur1) var(--ease);
+        box-shadow: var(--sh-1);
+        flex: none;
+      }
+      .flow-circle svg {
+        width: 24px;
+        height: 24px;
+      }
+      .flow-label {
+        font-size: var(--fs-body);
+        font-weight: 600;
+        color: var(--navy);
+        margin-top: var(--s3);
+        transition: color var(--dur1) var(--ease);
+      }
+      .flow-caption {
+        font-size: var(--fs-small);
+        color: var(--muted);
+        opacity: 0;
+        transition: opacity var(--dur1) var(--ease);
+        max-width: 140px;
+      }
+      .flow-node.active .flow-circle {
+        background: var(--grad);
+        color: #fff;
+        border-color: transparent;
+        box-shadow: var(--sh-2);
+      }
+      .flow-node.active .flow-caption {
+        opacity: 1;
+      }
+
+      @media (max-width: 1023px) {
+        .flow {
+          height: auto;
+          display: flex;
+          flex-direction: column;
+          gap: var(--s6);
+        }
+        .flow-track--h {
+          display: none;
+        }
+        .flow-track--v {
+          display: block;
+          position: absolute;
+          left: 27px;
+          top: 28px;
+          bottom: 28px;
+          width: 2px;
+          height: auto;
+          overflow: visible;
+        }
+        .flow-dot {
+          left: 28px;
+          top: 28px;
+        }
+        .flow-node {
+          position: relative;
+          left: 0;
+          transform: none;
+          width: auto;
+          text-align: left;
+          flex-direction: row;
+          align-items: flex-start;
+          gap: var(--s4);
+        }
+        .flow-label {
+          margin-top: 0;
+          padding-top: var(--s4);
+        }
+        .flow-caption {
+          margin-top: var(--s1);
+        }
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   S6 — WHY CUSTOM-BUILT
+   ════════════════════════════════════════════════════════════════ */
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--s6);
+        align-items: stretch;
+      }
+      .compare-card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          box-shadow var(--dur1) var(--ease),
+          border-color var(--dur1) var(--ease);
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      .compare-card:hover {
+        transform: none;
+      }
+      .compare-card--muted {
+        background: var(--soft);
+      }
+      .compare-card--grad {
+        border: 1px solid transparent;
+        background:
+          linear-gradient(#fff, #fff) padding-box,
+          var(--grad) border-box;
+        box-shadow: var(--sh-2);
+        transform: translateY(-8px);
+      }
+      .compare-card h3 {
+        margin-bottom: var(--s4);
+      }
+      .compare-rows {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .compare-row {
+        display: flex;
+        align-items: center;
+        gap: var(--s3);
+        flex: 1;
+        padding: var(--s3) 0;
+        border-top: 1px solid var(--border);
+      }
+      .compare-row p {
+        font-size: var(--fs-body);
+      }
+      .row-icon {
+        width: 24px;
+        height: 24px;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .row-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .row-icon--x {
+        color: var(--muted);
+      }
+      .row-icon--check {
+        color: var(--brand);
+      }
+      .glare {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          480px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(0, 210, 255, 0.14),
+          transparent 45%
+        );
+        opacity: 0;
+        transition: opacity var(--dur1) var(--ease);
+        pointer-events: none;
+      }
+      .compare-card:hover .glare {
+        opacity: 1;
+      }
+      @media (max-width: 1023px) {
+        .compare {
+          grid-template-columns: 1fr;
+        }
+        .compare-card--grad {
+          order: -1;
+          transform: none;
+        }
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   S7 — CTA (full-bleed navy)
+   ════════════════════════════════════════════════════════════════ */
+      .cta {
+        background: var(--navy);
+        position: relative;
+        overflow: hidden;
+      }
+      .cta::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.08) 1px,
+          transparent 1.2px
+        );
+        background-size: 24px 24px;
+        pointer-events: none;
+      }
+      .cta-glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+        animation: meshDrift 12s var(--ease) infinite alternate;
+      }
+      .cta-glow--tr {
+        width: 480px;
+        height: 480px;
+        background: rgba(0, 210, 255, 0.2);
+        top: -160px;
+        right: -120px;
+      }
+      .cta-glow--bl {
+        width: 520px;
+        height: 520px;
+        background: rgba(0, 150, 199, 0.25);
+        bottom: -180px;
+        left: -140px;
+        animation-delay: -6s;
+      }
+      @keyframes meshDrift {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(-48px, 32px) scale(1.08);
+        }
+      }
+      .cta-inner {
+        position: relative;
+        max-width: 720px;
+        margin-inline: auto;
+        text-align: center;
+        padding-block: var(--s9);
+      }
+      .cta-inner .chip {
+        margin-bottom: var(--s5);
+      }
+      .cta-inner h2 {
+        color: #fff;
+        margin-bottom: var(--s4);
+      }
+      .cta-inner .lead {
+        color: rgba(255, 255, 255, 0.75);
+        margin-bottom: var(--s6);
+      }
+      .cta-micro {
+        font-size: var(--fs-small);
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: var(--s3);
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   S8 — FOOTER
+   ════════════════════════════════════════════════════════════════ */
+      .site-footer {
+        background: var(--navy);
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 4fr 2.5fr 2.5fr 3fr;
+        gap: var(--s7);
+        padding-block: var(--s8);
+      }
+      .footer-head {
+        font-family: "Sora", sans-serif;
+        font-weight: 600;
+        font-size: var(--fs-body);
+        color: #fff;
+        margin-bottom: var(--s4);
+      }
+      .footer-tag {
+        font-size: var(--fs-small);
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: var(--s4);
+        margin-bottom: var(--s5);
+      }
+      .social-row {
+        display: flex;
+        gap: var(--s3);
+      }
+      .social-row a {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--r-btn);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.7);
+        transition:
+          color var(--dur1) var(--ease),
+          transform var(--dur1) var(--ease),
+          border-color var(--dur1) var(--ease);
+      }
+      .social-row a:hover {
+        color: var(--cyan);
+        border-color: var(--cyan);
+        transform: translateY(-2px);
+      }
+      .social-row svg {
+        width: 20px;
+        height: 20px;
+      }
+      .footer-list {
+        list-style: none;
+      }
+      .footer-list li {
+        height: 32px;
+        display: flex;
+        align-items: center;
+      }
+      .footer-list a {
+        font-size: var(--fs-small);
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color var(--dur1) var(--ease);
+      }
+      .footer-list a:hover {
+        color: var(--cyan);
+      }
+      .footer-contact li {
+        gap: var(--s3);
+      }
+      .footer-contact svg {
+        width: 18px;
+        height: 18px;
+        color: var(--cyan);
+        flex: none;
+      }
+      .footer-contact span {
+        font-size: var(--fs-small);
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .footer-divider {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: var(--s5);
+      }
+      .footer-bottom p {
+        font-size: var(--fs-small);
+        color: rgba(255, 255, 255, 0.5);
+      }
+      @media (max-width: 1023px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: var(--s6);
+        }
+      }
+      @media (max-width: 480px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: var(--s5);
+        }
+        .footer-bottom {
+          flex-direction: column;
+          align-items: center;
+          gap: var(--s2);
+          text-align: center;
+        }
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ════════════════════════════════════════════════════════════════ */
+      @media (prefers-reduced-motion: reduce) {
+        .marquee-track,
+        .stat-inner,
+        .grad-word,
+        .ticker-dot,
+        .cta-glow,
+        .hub-glow,
+        .frame-badge-wrap,
+        .seo-dot,
+        .typing span {
+          animation: none;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ════════════ SVG ICON SPRITE (hand-drawn, 24px grid, 1.8px stroke) ════════════ -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-logo" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="10.5"
+              ry="4.2"
+              transform="rotate(-24 12 12)"
+            />
+            <path
+              d="M13 4.5 8 13h3.2L9.8 19.5 16 11h-3.2z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4.5" ry="9" />
+            <path d="M3 12h18" />
+          </g>
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 17.5 8 11l4 3 9-9" />
+            <path d="M15 5h6v6" />
+          </g>
+        </symbol>
+        <symbol id="i-mega" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 10v4h3l6 4V6l-6 4H3z" />
+            <path d="M15.5 9.5a4 4 0 010 5" />
+            <path d="M7 14.5V18a1.5 1.5 0 003 0v-2" />
+          </g>
+        </symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M21 11.5a8.5 8.5 0 01-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1121 11.5z"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-orbit" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="3.2" />
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="10"
+              ry="4"
+              transform="rotate(-25 12 12)"
+            />
+            <circle
+              cx="20.6"
+              cy="8.2"
+              r="1.5"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12.5 9.5 18 20 6.5" />
+          </g>
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 5l14 14M19 5L5 19" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow-r" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12h16" />
+            <path d="M14 6l6 6-6 6" />
+          </g>
+        </symbol>
+        <symbol id="i-arrow-d" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 4v16" />
+            <path d="M6 14l6 6 6-6" />
+          </g>
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </g>
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 5l14 14M19 5L5 19" />
+          </g>
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M5 3h4l2 5-2.5 1.5a12 12 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7.5 12 13l9-5.5" />
+          </g>
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 21s-7-5.6-7-11a7 7 0 0114 0c0 5.4-7 11-7 11z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </g>
+        </symbol>
+        <symbol id="i-insta" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle
+              cx="17.2"
+              cy="6.8"
+              r="1.1"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path d="M8 10.5V17" />
+            <circle cx="8" cy="7.2" r="1.1" fill="currentColor" stroke="none" />
+            <path d="M12 17v-3.5a2.5 2.5 0 015 0V17" />
+          </g>
+        </symbol>
+        <symbol id="i-x-social" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M4 3h4.6l4 5.6L17.4 3H21l-6.6 8.4L21.4 21h-4.6l-4.4-6.1L7.2 21H3.6l7-8.9z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2.5" y="6" width="19" height="12" rx="3.5" />
+            <path
+              d="M10.5 9.5l5 2.5-5 2.5z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-user-check" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="10" cy="8" r="3.5" />
+            <path d="M4 20a6 6 0 0112 0" />
+            <path d="M15 11.5l2 2 4-4" />
+          </g>
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 11l9-8 9 8" />
+            <path d="M5.5 9.5V20h13V9.5" />
+          </g>
+        </symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 9l3-5h12l3 5v10H3z" />
+            <path d="M3 13h5l2 2.5h4L16 13h5" />
+          </g>
+        </symbol>
+        <symbol id="i-route" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="6" cy="18" r="2.5" />
+            <circle cx="18" cy="6" r="2.5" />
+            <path d="M8.5 18H14a4 4 0 004-4V8.5" />
+          </g>
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 4v5h-5" />
+            <path d="M3 15v5h5" />
+            <path d="M4.5 9.5a8 8 0 0113.4-3L21 9.5" />
+            <path d="M3 14.5l3.1 3a8 8 0 0013.4-3" />
+          </g>
+        </symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 4h10v5a5 5 0 01-10 0z" />
+            <path d="M7 5H4.5a2.5 2.5 0 002.5 4M17 5h2.5a2.5 2.5 0 01-2.5 4" />
+            <path d="M12 14v3" />
+            <path d="M8.5 20.5h7M10 17h4v3.5h-4z" />
+          </g>
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 20.5S3.5 15.6 3.5 9.6A4.6 4.6 0 0112 6a4.6 4.6 0 018.5 3.6c0 6-8.5 10.9-8.5 10.9z"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-send" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 3 10 14" />
+            <path d="M21 3l-7 18-4-7-7-4z" />
+          </g>
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"
+            />
+            <circle cx="12" cy="12" r="2.8" />
+          </g>
+        </symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l5 5" />
+          </g>
+        </symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 16v-5a6 6 0 0112 0v5l1.5 3h-15z" />
+            <path d="M10 21a2.2 2.2 0 004 0" />
+          </g>
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.5 2" />
+          </g>
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 3l7 2.8V11c0 4.8-3.4 7.9-7 9.8-3.6-1.9-7-5-7-9.8V5.8z"
+            />
+            <path d="M9 11.8l2.2 2.2 4-4.2" />
+          </g>
+        </symbol>
+        <symbol id="i-code" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M8 6l-5 6 5 6M16 6l5 6-5 6" />
+          </g>
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3l9 5-9 5-9-5z" />
+            <path d="M3 13l9 5 9-5" />
+          </g>
+        </symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" />
+            <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+          </g>
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="9" cy="8.5" r="3.5" />
+            <path d="M3 20a6 6 0 0112 0" />
+            <path d="M15.5 5.5a3.5 3.5 0 010 6.5M16.5 14.5a6 6 0 014.5 5.5" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ════════════ S1 — HEADER ════════════ -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="#top" class="logo" aria-label="Build4U home">
+          <svg class="mark" aria-hidden="true"><use href="#i-logo" /></svg>
+          <span>Build<span class="grad-text">4U</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="#website4u">Services</a>
+          <a href="#how">How It Works</a>
+          <a href="#why">Why Us</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-primary magnetic"
+            >Get Free Growth Audit</a
+          >
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <button class="menu-close" id="menuClose" aria-label="Close menu">
+        <svg aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+      <nav aria-label="Mobile">
+        <a href="#website4u">Services</a>
+        <a href="#how">How It Works</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary menu-cta"
+          >Get Free Growth Audit</a
+        >
+      </nav>
+    </div>
+
+    <main>
+      <!-- ════════════ S2 — HERO ════════════ -->
+      <section class="hero" id="top">
+        <div class="hero-glow hero-glow--tl" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--br" aria-hidden="true"></div>
+        <div class="container">
+          <div class="hero-head">
+            <span class="chip" data-hero
+              >Websites • SEO • Marketing • WhatsApp • CRM</span
+            >
+            <h1 data-hero>
+              A website alone doesn’t grow a business. A
+              <span class="grad-word">connected ecosystem</span> does.
+            </h1>
+            <p class="lead" data-hero>
+              Build4U builds your website, ranks it, markets it, automates your
+              WhatsApp, and captures every lead in one CRM — so nothing slips
+              through the cracks.
+            </p>
+            <div class="hero-ctas" data-hero>
+              <a href="#contact" class="btn btn-primary magnetic"
+                >Get Your Free Growth Audit
+                <svg aria-hidden="true"><use href="#i-arrow-r" /></svg
+              ></a>
+              <a href="#problem" class="btn btn-ghost"
+                >See How It Connects
+                <svg aria-hidden="true"><use href="#i-arrow-d" /></svg
+              ></a>
+            </div>
+          </div>
+
+          <div class="command-zone" id="commandZone">
+            <!-- LEFT RAIL (mirror of right rail) -->
+            <div class="rail rail--left">
+              <div class="card stat-card">
+                <div class="stat-inner">
+                  <div class="stat-num">
+                    <span data-count="500" data-suffix="+">0</span>
+                  </div>
+                  <div class="stat-label">
+                    leads captured daily across client systems
+                  </div>
+                </div>
+              </div>
+              <div class="card stat-card">
+                <div class="stat-inner">
+                  <div class="stat-num">
+                    <span data-count="60" data-prefix="<" data-suffix="s"
+                      >0</span
+                    >
+                  </div>
+                  <div class="stat-label">
+                    average auto follow-up response time
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CENTER: living system diagram + ticker -->
+            <div class="diagram-col">
+              <div class="diagram-wrap" id="diagramWrap">
+                <div class="diagram" id="diagram">
+                  <svg
+                    viewBox="0 0 720 520"
+                    role="img"
+                    aria-label="Build4U CRM at the center, connected to Website4U, SEO4U, Marketing4U and WhatsApp4U"
+                  >
+                    <defs>
+                      <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#0096C7" />
+                        <stop offset="1" stop-color="#00D2FF" />
+                      </linearGradient>
+                      <radialGradient id="gGlow" cx=".5" cy=".5" r=".5">
+                        <stop
+                          offset="0"
+                          stop-color="#00D2FF"
+                          stop-opacity=".35"
+                        />
+                        <stop
+                          offset="1"
+                          stop-color="#00D2FF"
+                          stop-opacity="0"
+                        />
+                      </radialGradient>
+                      <filter
+                        id="fGlow"
+                        x="-60%"
+                        y="-60%"
+                        width="220%"
+                        height="220%"
+                      >
+                        <feGaussianBlur stdDeviation="6" result="b" />
+                        <feMerge>
+                          <feMergeNode in="b" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+
+                    <!-- BACK LAYER: connection paths (node → hub) -->
+                    <g class="layer-back">
+                      <path
+                        id="conn-web"
+                        class="conn"
+                        d="M360 56 Q390 158 360 260"
+                      />
+                      <path
+                        id="conn-seo"
+                        class="conn"
+                        d="M94 260 Q196 230 360 260"
+                      />
+                      <path
+                        id="conn-mkt"
+                        class="conn"
+                        d="M626 260 Q524 230 360 260"
+                      />
+                      <path
+                        id="conn-wa"
+                        class="conn"
+                        d="M360 464 Q390 362 360 260"
+                      />
+                      <circle class="pulse-dot" r="4" data-path="conn-web" />
+                      <circle class="pulse-dot" r="4" data-path="conn-seo" />
+                      <circle class="pulse-dot" r="4" data-path="conn-mkt" />
+                      <circle class="pulse-dot" r="4" data-path="conn-wa" />
+                    </g>
+
+                    <!-- PARTICLES -->
+                    <g class="layer-particles" id="particleLayer"></g>
+
+                    <!-- MID LAYER: hub + service nodes -->
+                    <g class="layer-mid">
+                      <circle
+                        class="hub-glow"
+                        cx="360"
+                        cy="260"
+                        r="110"
+                        fill="url(#gGlow)"
+                      />
+                      <g class="layer-hub">
+                        <rect
+                          class="hub-rect"
+                          x="252"
+                          y="196"
+                          width="216"
+                          height="128"
+                          rx="20"
+                        />
+                        <g id="hubIcon">
+                          <use
+                            href="#i-orbit"
+                            x="348"
+                            y="220"
+                            width="24"
+                            height="24"
+                            class="hub-icon"
+                          />
+                        </g>
+                        <text class="hub-title" x="360" y="270">
+                          BUILD4U CRM
+                        </text>
+                        <text class="hub-sub" x="360" y="292">
+                          every lead, one brain
+                        </text>
+                      </g>
+                      <g class="layer-nodes">
+                        <g
+                          class="node"
+                          data-node="web"
+                          tabindex="0"
+                          role="button"
+                          aria-label="Website4U"
+                          data-tip="Custom-coded sites. No templates, no market plugins."
+                        >
+                          <rect
+                            x="286"
+                            y="24"
+                            width="148"
+                            height="64"
+                            rx="16"
+                          />
+                          <use
+                            href="#i-globe"
+                            x="302"
+                            y="46"
+                            width="20"
+                            height="20"
+                            class="node-icon"
+                          />
+                          <text class="node-label" x="330" y="56">
+                            Website4U
+                          </text>
+                        </g>
+                        <g
+                          class="node"
+                          data-node="seo"
+                          tabindex="0"
+                          role="button"
+                          aria-label="SEO4U"
+                          data-tip="Rank on Google where buyers are already searching."
+                        >
+                          <rect
+                            x="20"
+                            y="228"
+                            width="148"
+                            height="64"
+                            rx="16"
+                          />
+                          <use
+                            href="#i-chart"
+                            x="36"
+                            y="250"
+                            width="20"
+                            height="20"
+                            class="node-icon"
+                          />
+                          <text class="node-label" x="64" y="260">SEO4U</text>
+                        </g>
+                        <g
+                          class="node"
+                          data-node="mkt"
+                          tabindex="0"
+                          role="button"
+                          aria-label="Marketing4U"
+                          data-tip="Social + email that keeps your brand unforgettable."
+                        >
+                          <rect
+                            x="552"
+                            y="228"
+                            width="148"
+                            height="64"
+                            rx="16"
+                          />
+                          <use
+                            href="#i-mega"
+                            x="568"
+                            y="250"
+                            width="20"
+                            height="20"
+                            class="node-icon"
+                          />
+                          <text class="node-label" x="596" y="260">
+                            Marketing4U
+                          </text>
+                        </g>
+                        <g
+                          class="node"
+                          data-node="wa"
+                          tabindex="0"
+                          role="button"
+                          aria-label="WhatsApp4U"
+                          data-tip="Auto-replies, campaigns &amp; catalogs on WhatsApp."
+                        >
+                          <rect
+                            x="286"
+                            y="432"
+                            width="148"
+                            height="64"
+                            rx="16"
+                          />
+                          <use
+                            href="#i-chat"
+                            x="302"
+                            y="454"
+                            width="20"
+                            height="20"
+                            class="node-icon"
+                          />
+                          <text class="node-label" x="330" y="464">
+                            WhatsApp4U
+                          </text>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+                <div class="diagram-tip" id="diagramTip" role="tooltip"></div>
+              </div>
+
+              <div class="card ticker" aria-live="polite">
+                <span class="ticker-dot" aria-hidden="true"></span>
+                <span class="ticker-msg" id="tickerMsg">
+                  <svg aria-hidden="true">
+                    <use href="#i-zap" id="tickerIconUse" />
+                  </svg>
+                  <span class="ticker-text" id="tickerText"
+                    >New lead from Website4U → CRM</span
+                  >
+                </span>
+              </div>
+            </div>
+
+            <!-- RIGHT RAIL (exact mirror of left rail) -->
+            <div class="rail rail--right">
+              <div class="card stat-card">
+                <div class="stat-inner">
+                  <div class="stat-num"><span data-count="0">0</span></div>
+                  <div class="stat-label">
+                    missed leads. Ever. That’s the promise.
+                  </div>
+                </div>
+              </div>
+              <div class="card stat-card">
+                <div class="stat-inner">
+                  <div class="stat-num">
+                    <span data-count="5" data-final="5→1">0</span>
+                  </div>
+                  <div class="stat-label">
+                    five services, one partner, one invoice
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ S3 — NOTHING WORKS ALONE ════════════ -->
+      <section class="section bg-soft" id="problem">
+        <div class="container">
+          <div class="sec-head center" data-reveal>
+            <span class="chip">The Problem</span>
+            <h2>Nothing works alone. Everything works together.</h2>
+            <p class="lead">
+              Every service on its own leaks revenue. Connect them, and each one
+              makes the others stronger.
+            </p>
+          </div>
+
+          <div class="problem-grid" id="problemGrid">
+            <svg
+              class="problem-line problem-line--h"
+              viewBox="0 0 1000 24"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="gProb" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#0096C7" />
+                  <stop offset="1" stop-color="#00D2FF" />
+                </linearGradient>
+              </defs>
+              <path
+                id="problemPath"
+                d="M0 12 H1000"
+                fill="none"
+                stroke="url(#gProb)"
+                stroke-width="2"
+                pathLength="100"
+              />
+              <g
+                fill="none"
+                stroke="#0096C7"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M185 6l8 6-8 6" />
+                <path d="M368 6l8 6-8 6" />
+                <path d="M551 6l8 6-8 6" />
+                <path d="M733 6l8 6-8 6" />
+              </g>
+            </svg>
+            <svg
+              class="problem-line problem-line--v"
+              viewBox="0 0 2 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="gProbV" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0096C7" />
+                  <stop offset="1" stop-color="#00D2FF" />
+                </linearGradient>
+              </defs>
+              <path
+                id="problemPathV"
+                d="M1 0 V100"
+                fill="none"
+                stroke="url(#gProbV)"
+                stroke-width="2"
+                pathLength="100"
+              />
+            </svg>
+
+            <article class="card problem-card">
+              <span class="icon-badge"
+                ><svg aria-hidden="true"><use href="#i-globe" /></svg
+              ></span>
+              <h3 class="problem-statement">
+                A website without SEO is invisible.
+              </h3>
+              <p class="problem-support">Built, but never found.</p>
+            </article>
+            <article class="card problem-card">
+              <span class="icon-badge"
+                ><svg aria-hidden="true"><use href="#i-chart" /></svg
+              ></span>
+              <h3 class="problem-statement">
+                SEO without marketing is a whisper.
+              </h3>
+              <p class="problem-support">Ranking, but nobody’s listening.</p>
+            </article>
+            <article class="card problem-card">
+              <span class="icon-badge"
+                ><svg aria-hidden="true"><use href="#i-mega" /></svg
+              ></span>
+              <h3 class="problem-statement">
+                Marketing without WhatsApp is a one-way street.
+              </h3>
+              <p class="problem-support">Attention with no conversation.</p>
+            </article>
+            <article class="card problem-card">
+              <span class="icon-badge"
+                ><svg aria-hidden="true"><use href="#i-chat" /></svg
+              ></span>
+              <h3 class="problem-statement">
+                Leads without a CRM are lost deals.
+              </h3>
+              <p class="problem-support">Late follow-ups kill revenue.</p>
+            </article>
+            <article class="card problem-card problem-card--final">
+              <span class="icon-badge"
+                ><svg aria-hidden="true"><use href="#i-orbit" /></svg
+              ></span>
+              <h3 class="problem-statement">
+                Connected by Build4U, everything compounds.
+              </h3>
+              <p class="problem-support">One ecosystem. Zero missed leads.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ S4a — WEBSITE4U ════════════ -->
+      <section class="section bg-white" id="website4u">
+        <div class="container service-grid">
+          <div class="service-text" data-reveal>
+            <div class="sec-head sec-head--tight">
+              <span class="chip">01 — Website4U</span>
+              <h2>A website that’s yours — not a template everyone has.</h2>
+              <p class="lead">
+                A fast, custom-coded website that turns visitors into enquiries
+                — and every enquiry straight into your CRM.
+              </p>
+            </div>
+            <dl class="glossary">
+              <div class="glossary-row">
+                <dt class="glossary-term">Custom design system</dt>
+                <dd class="glossary-def">
+                  every pixel designed for your brand, not a theme
+                </dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Own plugins</dt>
+                <dd class="glossary-def">
+                  features built by us, no bloated market apps
+                </dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Speed-engineered</dt>
+                <dd class="glossary-def">
+                  sub-second loads, Core Web Vitals green
+                </dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">CRM-wired forms</dt>
+                <dd class="glossary-def">
+                  every submission lands in your CRM instantly
+                </dd>
+              </div>
+            </dl>
+            <a class="explore-link" href="#contact"
+              >Explore Website4U
+              <svg aria-hidden="true"><use href="#i-arrow-r" /></svg
+            ></a>
+          </div>
+          <div class="service-media" data-reveal>
+            <div class="media-frame browser-frame">
+              <div class="browser">
+                <div class="browser-bar">
+                  <span class="browser-dot"></span
+                  ><span class="browser-dot"></span
+                  ><span class="browser-dot"></span>
+                  <span class="browser-url">yourbusiness.in</span>
+                </div>
+                <div class="browser-body">
+                  <div class="b-nav">
+                    <span class="b-logo"></span>
+                    <span class="b-links"><i></i><i></i><i></i></span>
+                    <span class="b-cta"></span>
+                  </div>
+                  <div class="b-hero">
+                    <span class="b-line w70"></span>
+                    <span class="b-line w50"></span>
+                    <span class="b-btn"></span>
+                  </div>
+                  <div class="b-img">
+                    <svg aria-hidden="true"><use href="#i-globe" /></svg>
+                  </div>
+                  <div class="b-form">
+                    <span class="b-field"></span><span class="b-field"></span
+                    ><span class="b-field"></span>
+                  </div>
+                </div>
+              </div>
+              <span class="frame-badge-wrap"
+                ><span class="chip"
+                  >No templates. No market plugins.</span
+                ></span
+              >
+              <span class="cursor-dot" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ S4b — SEO4U ════════════ -->
+      <section class="section bg-soft" id="seo4u">
+        <div class="container service-grid rev">
+          <div class="service-media" data-reveal>
+            <div class="media-frame seo-frame">
+              <div class="seo-half">
+                <svg
+                  class="seo-chart-svg"
+                  viewBox="0 0 280 180"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#00D2FF" stop-opacity=".2" />
+                      <stop offset="1" stop-color="#00D2FF" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <g stroke="#D5E0EC" stroke-width="1">
+                    <path d="M0 45H280M0 90H280M0 135H280" />
+                  </g>
+                  <path
+                    id="seoArea"
+                    d="M10 150 L50 138 L90 142 L130 110 L170 96 L210 70 L250 44 L270 30 L270 180 L10 180 Z"
+                    fill="url(#gArea)"
+                  />
+                  <polyline
+                    id="seoLine"
+                    points="10,150 50,138 90,142 130,110 170,96 210,70 250,44 270,30"
+                    fill="none"
+                    stroke="#0096C7"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle id="seoDot" class="seo-dot" cx="270" cy="30" r="5" />
+                </svg>
+                <span class="seo-caption"
+                  >Organic traffic — month 1 to month 12</span
+                >
+              </div>
+              <div class="seo-divider" aria-hidden="true"></div>
+              <div class="seo-half">
+                <div class="serp-list">
+                  <div class="serp-card serp-card--c1">
+                    <span class="serp-rank">2</span
+                    ><span class="serp-lines"><i></i><i></i></span>
+                  </div>
+                  <div class="serp-card serp-card--c2">
+                    <span class="serp-rank">3</span
+                    ><span class="serp-lines"><i></i><i></i></span>
+                  </div>
+                  <div class="serp-card serp-card--target">
+                    <span class="serp-rank" id="serpRank">18</span
+                    ><span class="serp-lines"><i></i><i></i></span>
+                  </div>
+                </div>
+                <span class="seo-caption">Google position — your business</span>
+              </div>
+            </div>
+          </div>
+          <div class="service-text" data-reveal>
+            <div class="sec-head sec-head--tight">
+              <span class="chip">02 — SEO4U</span>
+              <h2>Ranking isn’t luck. It’s engineering.</h2>
+              <p class="lead">
+                We engineer your website to rank where your buyers are already
+                searching — and prove it with numbers every month.
+              </p>
+            </div>
+            <dl class="glossary">
+              <div class="glossary-row">
+                <dt class="glossary-term">Technical SEO</dt>
+                <dd class="glossary-def">
+                  clean code, schema, sitemaps, speed
+                </dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Content that ranks</dt>
+                <dd class="glossary-def">keywords mapped to buyer intent</dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Authority building</dt>
+                <dd class="glossary-def">quality backlinks, no spam</dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Transparent reporting</dt>
+                <dd class="glossary-def">
+                  positions, traffic, leads — monthly
+                </dd>
+              </div>
+            </dl>
+            <a class="explore-link" href="#contact"
+              >Explore SEO4U
+              <svg aria-hidden="true"><use href="#i-arrow-r" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ S4c — MARKETING4U ════════════ -->
+      <section class="section bg-white" id="marketing4u">
+        <div class="container service-grid">
+          <div class="service-text" data-reveal>
+            <div class="sec-head sec-head--tight">
+              <span class="chip">03 — Marketing4U</span>
+              <h2>Being seen is a system, not an accident.</h2>
+              <p class="lead">
+                Content, campaigns and emails that keep your brand in front of
+                the right people, on every channel.
+              </p>
+            </div>
+            <dl class="glossary">
+              <div class="glossary-row">
+                <dt class="glossary-term">Social media</dt>
+                <dd class="glossary-def">
+                  content calendars, reels, creatives that convert
+                </dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Email marketing</dt>
+                <dd class="glossary-def">
+                  sequences that nurture leads to sales
+                </dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Brand consistency</dt>
+                <dd class="glossary-def">one voice across every channel</dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Retargeting</dt>
+                <dd class="glossary-def">visitors come back until they buy</dd>
+              </div>
+            </dl>
+            <a class="explore-link" href="#contact"
+              >Explore Marketing4U
+              <svg aria-hidden="true"><use href="#i-arrow-r" /></svg
+            ></a>
+          </div>
+          <div class="service-media" data-reveal>
+            <div class="media-frame fan-frame">
+              <div class="fan-card fan-ig">
+                <div class="fan-inner">
+                  <div class="fan-head">
+                    <span class="fan-ava"></span><span class="fan-name"></span>
+                  </div>
+                  <div class="fan-img">
+                    <svg aria-hidden="true"><use href="#i-insta" /></svg>
+                  </div>
+                  <div class="fan-stats">
+                    <svg aria-hidden="true"><use href="#i-heart" /></svg
+                    ><span data-tick="2431">2,431</span> likes
+                  </div>
+                </div>
+              </div>
+              <div class="fan-card fan-li">
+                <div class="fan-inner">
+                  <div class="fan-head">
+                    <span class="fan-ava"></span><span class="fan-name"></span>
+                  </div>
+                  <div class="fan-img">
+                    <svg aria-hidden="true"><use href="#i-linkedin" /></svg>
+                  </div>
+                  <div class="fan-stats">
+                    <svg aria-hidden="true"><use href="#i-users" /></svg
+                    ><span data-tick="486">486</span> reactions
+                  </div>
+                </div>
+              </div>
+              <div class="fan-card fan-mail">
+                <div class="fan-inner">
+                  <div class="fan-head">
+                    <span class="fan-ava"></span><span class="fan-name"></span>
+                  </div>
+                  <p class="fan-mail-subject">Spring Offer — 40% off</p>
+                  <div class="fan-stats">
+                    <svg aria-hidden="true"><use href="#i-eye" /></svg
+                    ><span data-tick="8204">8,204</span> opens
+                  </div>
+                  <div class="fan-bars">
+                    <i style="height: 35%"></i><i style="height: 55%"></i
+                    ><i style="height: 45%"></i><i style="height: 70%"></i
+                    ><i style="height: 90%"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ S4d — WHATSAPP4U ════════════ -->
+      <section class="section bg-soft" id="whatsapp4u">
+        <div class="container service-grid rev">
+          <div class="service-media" data-reveal>
+            <div class="media-frame phone-frame">
+              <div class="phone-shadow" aria-hidden="true"></div>
+              <div class="phone-float">
+                <div class="phone">
+                  <div class="phone-notch"><i></i></div>
+                  <div class="chat-head">
+                    <span class="chat-ava"></span>
+                    <div>
+                      <div class="chat-name">Build4U Support</div>
+                      <div class="chat-status">
+                        <i></i>online — replies in seconds
+                      </div>
+                    </div>
+                  </div>
+                  <div class="chat-body">
+                    <div class="msg msg-in">
+                      Hi, do you deliver to Lucknow?<span class="msg-time"
+                        >10:42</span
+                      >
+                    </div>
+                    <div class="typing" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div class="msg msg-out">
+                      Yes! We deliver across Lucknow in 2 days. Here’s our
+                      catalogue:<span class="msg-time">10:42</span>
+                    </div>
+                    <div class="msg-card">
+                      <div class="msg-card-img"></div>
+                      <div class="msg-card-body">
+                        Premium Collection — from ₹1,499<span class="msg-time"
+                          >10:42</span
+                        >
+                      </div>
+                    </div>
+                    <div class="sys-line">
+                      <svg aria-hidden="true"><use href="#i-check" /></svg>Lead
+                      captured to CRM
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="service-text" data-reveal>
+            <div class="sec-head sec-head--tight">
+              <span class="chip">04 — WhatsApp4U</span>
+              <h2>Your customers live on WhatsApp. So should your business.</h2>
+              <p class="lead">
+                Instant replies, broadcast offers and a catalogue that sells —
+                all inside the app your customers already use.
+              </p>
+            </div>
+            <dl class="glossary">
+              <div class="glossary-row">
+                <dt class="glossary-term">Instant auto-replies</dt>
+                <dd class="glossary-def">every message answered in seconds</dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Broadcast campaigns</dt>
+                <dd class="glossary-def">offers to thousands, personally</dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Catalog &amp; payments</dt>
+                <dd class="glossary-def">sell inside the chat</dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">CRM sync</dt>
+                <dd class="glossary-def">every chat becomes a tracked lead</dd>
+              </div>
+            </dl>
+            <a class="explore-link" href="#contact"
+              >Explore WhatsApp4U
+              <svg aria-hidden="true"><use href="#i-arrow-r" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ S4e — CRM (THE BRAIN) ════════════ -->
+      <section class="section bg-white" id="crm">
+        <div class="container service-grid">
+          <div class="service-text" data-reveal>
+            <div class="sec-head sec-head--tight">
+              <span class="chip">05 — CRM</span>
+              <h2>The brain that never lets a lead slip.</h2>
+              <p class="lead">
+                Every lead from every channel lands in one place, gets assigned,
+                followed up and tracked — automatically.
+              </p>
+            </div>
+            <dl class="glossary">
+              <div class="glossary-row">
+                <dt class="glossary-term">Auto-assignment</dt>
+                <dd class="glossary-def">
+                  the right salesperson, instantly, every time
+                </dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Auto follow-ups</dt>
+                <dd class="glossary-def">
+                  scheduled nudges until the deal closes
+                </dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Instant alerts</dt>
+                <dd class="glossary-def">notified in seconds, not hours</dd>
+              </div>
+              <div class="glossary-row">
+                <dt class="glossary-term">Full pipeline</dt>
+                <dd class="glossary-def">
+                  every deal visible, nothing forgotten
+                </dd>
+              </div>
+            </dl>
+            <a class="explore-link" href="#contact"
+              >Explore CRM
+              <svg aria-hidden="true"><use href="#i-arrow-r" /></svg
+            ></a>
+          </div>
+          <div class="service-media" data-reveal>
+            <div class="media-frame kanban-frame">
+              <div class="kanban">
+                <div class="k-col">
+                  <span class="k-head">New</span>
+                  <div class="k-slot"></div>
+                </div>
+                <div class="k-col">
+                  <span class="k-head">Assigned</span>
+                  <div class="k-slot"></div>
+                </div>
+                <div class="k-col">
+                  <span class="k-head">Follow-up</span>
+                  <div class="k-slot"></div>
+                </div>
+                <div class="k-col">
+                  <span class="k-head">Won</span>
+                  <div class="k-slot"></div>
+                </div>
+              </div>
+              <div class="lead-card">
+                <div class="lead-card-name">Aarav — Website enquiry</div>
+                <div class="lead-card-tag">₹85,000 • just now</div>
+              </div>
+              <div class="toast-stack" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ MARQUEE ════════════ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item">Custom Websites</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">Technical SEO</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">WhatsApp Automation</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">Email Marketing</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">Social Media</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">Built-in CRM</span
+            ><span class="marquee-dot"></span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-item">Custom Websites</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">Technical SEO</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">WhatsApp Automation</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">Email Marketing</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">Social Media</span
+            ><span class="marquee-dot"></span>
+            <span class="marquee-item">Built-in CRM</span
+            ><span class="marquee-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════ S5 — WORKFLOW ════════════ -->
+      <section class="section bg-soft" id="how">
+        <div class="container">
+          <div class="sec-head center" data-reveal>
+            <span class="chip">How It Works</span>
+            <h2>From stranger to customer — on autopilot.</h2>
+            <p class="lead">
+              A visitor lands on your website and becomes a customer while you
+              focus on running your business.
+            </p>
+          </div>
+
+          <div class="flow" id="flow">
+            <svg
+              class="flow-track flow-track--h"
+              viewBox="0 0 100 2"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="gFlow" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#0096C7" />
+                  <stop offset="1" stop-color="#00D2FF" />
+                </linearGradient>
+              </defs>
+              <path
+                id="flowPathH"
+                d="M0 1 H100"
+                fill="none"
+                stroke="url(#gFlow)"
+                stroke-width="2"
+                pathLength="100"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <svg
+              class="flow-track flow-track--v"
+              viewBox="0 0 2 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="gFlowV" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0096C7" />
+                  <stop offset="1" stop-color="#00D2FF" />
+                </linearGradient>
+              </defs>
+              <path
+                id="flowPathV"
+                d="M1 0 V100"
+                fill="none"
+                stroke="url(#gFlowV)"
+                stroke-width="2"
+                pathLength="100"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <div class="flow-dot" id="flowDot" aria-hidden="true"></div>
+
+            <div class="flow-node" style="--x: 8.33%">
+              <span class="flow-circle"
+                ><svg aria-hidden="true"><use href="#i-home" /></svg
+              ></span>
+              <span class="flow-label">Visitor lands</span>
+              <span class="flow-caption">on your Build4U website</span>
+            </div>
+            <div class="flow-node" style="--x: 25%">
+              <span class="flow-circle"
+                ><svg aria-hidden="true"><use href="#i-chat" /></svg
+              ></span>
+              <span class="flow-label">Reaches out</span>
+              <span class="flow-caption">form fill or WhatsApp message</span>
+            </div>
+            <div class="flow-node" style="--x: 41.66%">
+              <span class="flow-circle"
+                ><svg aria-hidden="true"><use href="#i-inbox" /></svg
+              ></span>
+              <span class="flow-label">Lead enters CRM</span>
+              <span class="flow-caption"
+                >captured automatically, instantly</span
+              >
+            </div>
+            <div class="flow-node" style="--x: 58.33%">
+              <span class="flow-circle"
+                ><svg aria-hidden="true"><use href="#i-route" /></svg
+              ></span>
+              <span class="flow-label">Right person assigned</span>
+              <span class="flow-caption">auto-routed by rules you set</span>
+            </div>
+            <div class="flow-node" style="--x: 75%">
+              <span class="flow-circle"
+                ><svg aria-hidden="true"><use href="#i-refresh" /></svg
+              ></span>
+              <span class="flow-label">Auto follow-ups</span>
+              <span class="flow-caption"
+                >WhatsApp + email until they reply</span
+              >
+            </div>
+            <div class="flow-node" style="--x: 91.66%">
+              <span class="flow-circle"
+                ><svg aria-hidden="true"><use href="#i-trophy" /></svg
+              ></span>
+              <span class="flow-label">Deal won</span>
+              <span class="flow-caption">revenue, on repeat</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ S6 — WHY CUSTOM-BUILT ════════════ -->
+      <section class="section bg-white" id="why">
+        <div class="container">
+          <div class="sec-head center" data-reveal>
+            <span class="chip">The Build4U Difference</span>
+            <h2>We don’t assemble. We engineer.</h2>
+            <p class="lead">
+              No market apps. No rented plugins. No template ceilings.
+            </p>
+          </div>
+
+          <div class="compare" data-reveal>
+            <article class="card compare-card compare-card--muted">
+              <h3>Marketplace way</h3>
+              <div class="compare-rows">
+                <div class="compare-row">
+                  <span class="row-icon row-icon--x"
+                    ><svg aria-hidden="true"><use href="#i-x" /></svg
+                  ></span>
+                  <p>Generic templates everyone recognizes</p>
+                </div>
+                <div class="compare-row">
+                  <span class="row-icon row-icon--x"
+                    ><svg aria-hidden="true"><use href="#i-x" /></svg
+                  ></span>
+                  <p>Plugin soup — slow, fragile, update roulette</p>
+                </div>
+                <div class="compare-row">
+                  <span class="row-icon row-icon--x"
+                    ><svg aria-hidden="true"><use href="#i-x" /></svg
+                  ></span>
+                  <p>Your data scattered across 6 tools</p>
+                </div>
+                <div class="compare-row">
+                  <span class="row-icon row-icon--x"
+                    ><svg aria-hidden="true"><use href="#i-x" /></svg
+                  ></span>
+                  <p>Support = a forum from 2019</p>
+                </div>
+              </div>
+              <span class="glare" aria-hidden="true"></span>
+            </article>
+
+            <article class="card compare-card compare-card--grad">
+              <h3>The Build4U way</h3>
+              <div class="compare-rows">
+                <div class="compare-row">
+                  <span class="row-icon row-icon--check"
+                    ><svg aria-hidden="true"><use href="#i-check" /></svg
+                  ></span>
+                  <p>Design system crafted only for you</p>
+                </div>
+                <div class="compare-row">
+                  <span class="row-icon row-icon--check"
+                    ><svg aria-hidden="true"><use href="#i-check" /></svg
+                  ></span>
+                  <p>Own plugins — lean, fast, unbreakable</p>
+                </div>
+                <div class="compare-row">
+                  <span class="row-icon row-icon--check"
+                    ><svg aria-hidden="true"><use href="#i-check" /></svg
+                  ></span>
+                  <p>One CRM — every lead in one brain</p>
+                </div>
+                <div class="compare-row">
+                  <span class="row-icon row-icon--check"
+                    ><svg aria-hidden="true"><use href="#i-check" /></svg
+                  ></span>
+                  <p>One team, one call, zero blame games</p>
+                </div>
+              </div>
+              <span class="glare" aria-hidden="true"></span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ S7 — CTA ════════════ -->
+      <section class="cta" id="contact">
+        <div class="cta-glow cta-glow--tr" aria-hidden="true"></div>
+        <div class="cta-glow cta-glow--bl" aria-hidden="true"></div>
+        <div class="container cta-inner" data-reveal>
+          <span class="chip chip--dark">Ready when you are</span>
+          <h2>Stop losing leads. Start connecting everything.</h2>
+          <p class="lead">
+            Get a free 20-minute growth audit — we’ll show you exactly where
+            your leads are leaking.
+          </p>
+          <a
+            href="mailto:hello@build4u.in?subject=Free%20Growth%20Audit"
+            class="btn btn-primary btn--lg magnetic"
+            >Get Your Free Growth Audit
+            <svg aria-hidden="true"><use href="#i-arrow-r" /></svg
+          ></a>
+          <p class="cta-micro">
+            Free 20-min audit • No obligations • Response within 24 hours
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ════════════ S8 — FOOTER ════════════ -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <a href="#top" class="logo logo--light" aria-label="Build4U home">
+            <svg class="mark" aria-hidden="true"><use href="#i-logo" /></svg>
+            <span>Build<span class="grad-text">4U</span></span>
+          </a>
+          <p class="footer-tag">One ecosystem. Zero missed leads.</p>
+          <div class="social-row">
+            <a href="#" aria-label="Instagram"
+              ><svg aria-hidden="true"><use href="#i-insta" /></svg
+            ></a>
+            <a href="#" aria-label="LinkedIn"
+              ><svg aria-hidden="true"><use href="#i-linkedin" /></svg
+            ></a>
+            <a href="#" aria-label="X"
+              ><svg aria-hidden="true"><use href="#i-x-social" /></svg
+            ></a>
+            <a href="#" aria-label="YouTube"
+              ><svg aria-hidden="true"><use href="#i-youtube" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">Services</h3>
+          <ul class="footer-list">
+            <li><a href="#website4u">Website4U</a></li>
+            <li><a href="#seo4u">SEO4U</a></li>
+            <li><a href="#marketing4u">Marketing4U</a></li>
+            <li><a href="#whatsapp4u">WhatsApp4U</a></li>
+            <li><a href="#crm">CRM</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">Company</h3>
+          <ul class="footer-list">
+            <li><a href="#top">About</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#why">Why Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-head">Contact</h3>
+          <ul class="footer-list footer-contact">
+            <li>
+              <svg aria-hidden="true"><use href="#i-mail" /></svg
+              ><a href="mailto:hello@build4u.in">hello@build4u.in</a>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#i-phone" /></svg
+              ><a href="tel:+919876543210">+91 98765 43210</a>
+            </li>
+            <li>
+              <svg aria-hidden="true"><use href="#i-pin" /></svg
+              ><span>Lucknow, India</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-divider"></div>
+      <div class="container footer-bottom">
+        <p>
+          © <span id="year">2025</span> Build4U.in — Everything connected. Zero
+          missed leads.
+        </p>
+        <p>Made with obsession, not templates.</p>
+      </div>
+    </footer>
+
+    <!-- ════════════ SCRIPTS ════════════ -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const $ = (s, c) => (c || document).querySelector(s);
+        const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+        const reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const finePointer = window.matchMedia("(pointer: fine)").matches;
+        gsap.registerPlugin(ScrollTrigger);
+
+        /* ── Lenis smooth scroll + GSAP ticker sync ── */
+        let lenis = null;
+        if (!reduced && window.Lenis) {
+          lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+          lenis.on("scroll", ScrollTrigger.update);
+          gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        /* ── Header scrolled state ── */
+        const header = $("#siteHeader");
+        const onScroll = () =>
+          header.classList.toggle("scrolled", window.scrollY > 8);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        /* ── Mobile menu ── */
+        const menuBtn = $("#menuBtn"),
+          menuClose = $("#menuClose"),
+          mobileMenu = $("#mobileMenu");
+        function setMenu(open) {
+          mobileMenu.classList.toggle("open", open);
+          mobileMenu.setAttribute("aria-hidden", String(!open));
+          menuBtn.setAttribute("aria-expanded", String(open));
+          if (open) {
+            $$("nav a", mobileMenu).forEach((a, i) => {
+              a.style.transitionDelay = i * 60 + "ms";
+            });
+            if (lenis) lenis.stop();
+          } else {
+            if (lenis) lenis.start();
+          }
+        }
+        menuBtn.addEventListener("click", () => setMenu(true));
+        menuClose.addEventListener("click", () => setMenu(false));
+
+        /* ── Anchor smooth scrolling ── */
+        $$('a[href^="#"]').forEach((a) => {
+          a.addEventListener("click", (e) => {
+            const id = a.getAttribute("href");
+            if (id && id.length > 1) {
+              const target = $(id);
+              if (target) {
+                e.preventDefault();
+                setMenu(false);
+                if (lenis)
+                  lenis.scrollTo(target, { offset: -72, duration: 1.2 });
+                else
+                  target.scrollIntoView({
+                    behavior: reduced ? "auto" : "smooth",
+                  });
+              }
+            }
+          });
+        });
+
+        /* ── Magnetic buttons (desktop only) ── */
+        if (finePointer && !reduced) {
+          $$(".magnetic").forEach((btn) => {
+            const xTo = gsap.quickTo(btn, "x", {
+              duration: 0.4,
+              ease: "power3.out",
+            });
+            const yTo = gsap.quickTo(btn, "y", {
+              duration: 0.4,
+              ease: "power3.out",
+            });
+            btn.addEventListener("mousemove", (e) => {
+              const r = btn.getBoundingClientRect();
+              const dx = e.clientX - (r.left + r.width / 2);
+              const dy = e.clientY - (r.top + r.height / 2);
+              const dist = Math.hypot(dx, dy);
+              if (dist < 40) {
+                xTo(dx * 0.15);
+                yTo(dy * 0.15);
+              }
+            });
+            btn.addEventListener("mouseleave", () => {
+              gsap.to(btn, {
+                x: 0,
+                y: 0,
+                duration: 0.7,
+                ease: "elastic.out(1,0.4)",
+              });
+            });
+          });
+        }
+
+        /* ── Reveals: rotateX(6deg) / translateY(48px) / opacity, stagger .08 ── */
+        if (!reduced) {
+          $$("[data-reveal]").forEach((el) => {
+            gsap.from(el, {
+              y: 48,
+              rotationX: 6,
+              opacity: 0,
+              transformPerspective: 800,
+              duration: 0.6,
+              ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 85%", once: true },
+            });
+          });
+          $$("[data-reveal-group]").forEach((group) => {
+            gsap.from(group.children, {
+              y: 48,
+              rotationX: 6,
+              opacity: 0,
+              transformPerspective: 800,
+              duration: 0.6,
+              ease: "power3.out",
+              stagger: 0.08,
+              scrollTrigger: { trigger: group, start: "top 85%", once: true },
+            });
+          });
+        }
+
+        /* ── Number counters (count up once on enter, 1.2s) ── */
+        $$("[data-count]").forEach((el) => {
+          const end = parseFloat(el.dataset.count);
+          const pre = el.dataset.prefix || "",
+            suf = el.dataset.suffix || "",
+            fin = el.dataset.final;
+          if (reduced) {
+            el.textContent = fin || pre + end + suf;
+            return;
+          }
+          const obj = { v: 0 };
+          gsap.to(obj, {
+            v: end,
+            duration: 1.2,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 92%", once: true },
+            onUpdate: () => {
+              el.textContent = pre + Math.round(obj.v) + suf;
+            },
+            onComplete: () => {
+              if (fin) el.textContent = fin;
+            },
+          });
+        });
+
+        /* ── Hero entrance ── */
+        if (!reduced) {
+          gsap.from("[data-hero]", {
+            y: 32,
+            opacity: 0,
+            duration: 0.6,
+            ease: "power3.out",
+            stagger: 0.1,
+            delay: 0.1,
+          });
+          gsap.from("#commandZone", {
+            y: 48,
+            opacity: 0,
+            duration: 0.6,
+            ease: "power3.out",
+            delay: 0.4,
+          });
+        }
+
+        /* ════════════════════════════════════════════════════════════════
+   HERO DIAGRAM — pulses, particles, hover, tilt
+   ════════════════════════════════════════════════════════════════ */
+        const nodeCenters = [
+          { key: "web", cx: 360, cy: 56, path: "conn-web" },
+          { key: "seo", cx: 94, cy: 260, path: "conn-seo" },
+          { key: "mkt", cx: 626, cy: 260, path: "conn-mkt" },
+          { key: "wa", cx: 360, cy: 464, path: "conn-wa" },
+        ];
+
+        if (!reduced) {
+          /* Pulse dots: node → hub, 3s, staggered 0.75s, infinite */
+          $$(".pulse-dot").forEach((dot, i) => {
+            const path = document.getElementById(dot.dataset.path);
+            const len = path.getTotalLength();
+            const p0 = path.getPointAtLength(0);
+            dot.setAttribute("cx", p0.x);
+            dot.setAttribute("cy", p0.y);
+            const o = { t: 0 };
+            gsap.to(o, {
+              t: 1,
+              duration: 3,
+              repeat: -1,
+              ease: "none",
+              delay: i * 0.75,
+              onUpdate: () => {
+                const pt = path.getPointAtLength(o.t * len);
+                dot.setAttribute("cx", pt.x);
+                dot.setAttribute("cy", pt.y);
+              },
+              onRepeat: () => {
+                gsap.fromTo(
+                  "#hubIcon",
+                  { opacity: 0.2 },
+                  { opacity: 1, duration: 0.2 },
+                );
+              },
+            });
+          });
+
+          /* Lead particles: 12 — spawn at edges, drift to nearest node, ride path to hub */
+          const pLayer = $("#particleLayer");
+          const NS = "http://www.w3.org/2000/svg";
+          for (let i = 0; i < 12; i++) {
+            const c = document.createElementNS(NS, "circle");
+            c.setAttribute("r", (1.5 + Math.random()).toFixed(1));
+            c.setAttribute("class", "particle");
+            pLayer.appendChild(c);
+            const run = () => {
+              const side = Math.floor(Math.random() * 4);
+              let sx, sy;
+              if (side === 0) {
+                sx = 40 + Math.random() * 640;
+                sy = 10;
+              } else if (side === 1) {
+                sx = 40 + Math.random() * 640;
+                sy = 510;
+              } else if (side === 2) {
+                sx = 10;
+                sy = 40 + Math.random() * 440;
+              } else {
+                sx = 710;
+                sy = 40 + Math.random() * 440;
+              }
+              let best = nodeCenters[0],
+                bd = Infinity;
+              nodeCenters.forEach((n) => {
+                const d = (n.cx - sx) * (n.cx - sx) + (n.cy - sy) * (n.cy - sy);
+                if (d < bd) {
+                  bd = d;
+                  best = n;
+                }
+              });
+              const path = document.getElementById(best.path);
+              const len = path.getTotalLength();
+              const o = { t: 0 };
+              gsap
+                .timeline({
+                  onComplete: () => gsap.delayedCall(Math.random() * 1.5, run),
+                })
+                .set(c, { attr: { cx: sx, cy: sy }, opacity: 0 })
+                .to(c, { opacity: 0.6, duration: 0.3 })
+                .to(c, {
+                  attr: { cx: best.cx, cy: best.cy },
+                  duration: 1,
+                  ease: "power1.inOut",
+                })
+                .to(o, {
+                  t: 1,
+                  duration: 1.4,
+                  ease: "power1.in",
+                  onUpdate: () => {
+                    const pt = path.getPointAtLength(o.t * len);
+                    c.setAttribute("cx", pt.x);
+                    c.setAttribute("cy", pt.y);
+                  },
+                })
+                .to(c, { opacity: 0, duration: 0.2 });
+            };
+            gsap.delayedCall(Math.random() * 3, run);
+          }
+        }
+
+        /* Node hover / focus: scale, marching ants, dim others, tooltip */
+        const tip = $("#diagramTip");
+        const wrap = $("#diagramWrap");
+        function showTip(node) {
+          const d = nodeCenters.find((n) => n.key === node.dataset.node);
+          const wr = wrap.getBoundingClientRect();
+          const x = (d.cx / 720) * wr.width;
+          const y = (d.cy / 520) * wr.height;
+          tip.textContent = node.dataset.tip;
+          tip.style.left = Math.min(Math.max(x, 118), wr.width - 118) + "px";
+          tip.classList.add("show");
+          const tipH = tip.offsetHeight;
+          tip.style.top = Math.max(y - 16 - tipH, 8) + "px";
+        }
+        function hideTip() {
+          tip.classList.remove("show");
+        }
+        $$(".node").forEach((node) => {
+          const path = document.getElementById("conn-" + node.dataset.node);
+          const enter = () => {
+            gsap.to(node, { scale: 1.06, duration: 0.3, ease: "power3.out" });
+            gsap.to(path, { opacity: 1, duration: 0.3 });
+            gsap.to(path, {
+              strokeDashoffset: -14,
+              duration: 0.6,
+              repeat: -1,
+              ease: "none",
+            });
+            $$(".node").forEach((o) => {
+              if (o !== node) gsap.to(o, { opacity: 0.5, duration: 0.3 });
+            });
+            showTip(node);
+          };
+          const leave = () => {
+            gsap.killTweensOf(path, "strokeDashoffset");
+            gsap.set(path, { strokeDashoffset: 0 });
+            gsap.to(node, { scale: 1, duration: 0.3, ease: "power3.out" });
+            gsap.to(path, { opacity: 0.35, duration: 0.3 });
+            $$(".node").forEach((o) =>
+              gsap.to(o, { opacity: 1, duration: 0.3 }),
+            );
+            hideTip();
+          };
+          node.addEventListener("mouseenter", enter);
+          node.addEventListener("mouseleave", leave);
+          node.addEventListener("focus", enter);
+          node.addEventListener("blur", leave);
+        });
+
+        /* 3D tilt + parallax depth (desktop, pointer fine) */
+        if (finePointer && !reduced) {
+          const zone = $("#commandZone");
+          const q = (target, prop) =>
+            gsap.quickTo(target, prop, { duration: 0.6, ease: "power3.out" });
+          const dRx = q("#diagram", "rotationX"),
+            dRy = q("#diagram", "rotationY");
+          const bX = q(".layer-back", "x"),
+            bY = q(".layer-back", "y");
+          const mX = q(".layer-mid", "x"),
+            mY = q(".layer-mid", "y");
+          const pX = q(".layer-particles", "x"),
+            pY = q(".layer-particles", "y");
+          const rX = q(".rail", "x"),
+            rY = q(".rail", "y");
+          zone.addEventListener("mousemove", (e) => {
+            const r = zone.getBoundingClientRect();
+            const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+            const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+            dRy(nx * 6);
+            dRx(-ny * 6); /* diagram tilt ±6deg */
+            bX(nx * 4);
+            bY(ny * 4); /* back layer 0.2 rate */
+            mX(nx * 10);
+            mY(ny * 10); /* nodes 0.5 rate */
+            pX(nx * 16);
+            pY(ny * 16); /* particles 0.8 rate */
+            rX(nx * 6);
+            rY(ny * 6); /* stat rails 0.3 rate */
+          });
+          zone.addEventListener("mouseleave", () => {
+            [dRx, dRy, bX, bY, mX, mY, pX, pY, rX, rY].forEach((fn) => fn(0));
+          });
+        }
+
+        /* ── Live ticker: cycle every 2.5s with slide-fade ── */
+        const tickMsgs = [
+          { icon: "#i-zap", text: "New lead from Website4U → CRM" },
+          { icon: "#i-user-check", text: "Auto-assigned to Riya (Sales)" },
+          { icon: "#i-chat", text: "Follow-up sent on WhatsApp • 42s" },
+          { icon: "#i-star", text: "Deal won • ₹85,000" },
+        ];
+        if (!reduced) {
+          let ti = 0;
+          const tickerMsg = $("#tickerMsg"),
+            tickerUse = $("#tickerIconUse"),
+            tickerText = $("#tickerText");
+          setInterval(() => {
+            ti = (ti + 1) % tickMsgs.length;
+            gsap.to(tickerMsg, {
+              y: -8,
+              opacity: 0,
+              duration: 0.3,
+              ease: "power2.in",
+              onComplete: () => {
+                tickerUse.setAttribute("href", tickMsgs[ti].icon);
+                tickerText.textContent = tickMsgs[ti].text;
+                gsap.fromTo(
+                  tickerMsg,
+                  { y: 8, opacity: 0 },
+                  { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" },
+                );
+              },
+            });
+          }, 2500);
+        }
+
+        /* ════════════════════════════════════════════════════════════════
+   S3 — CONNECTOR LINE + CARD ACTIVATION
+   ════════════════════════════════════════════════════════════════ */
+        const mm = gsap.matchMedia();
+        mm.add("(min-width:1024px)", () => {
+          const path = $("#problemPath");
+          const cards = $$(".problem-card");
+          gsap.set(path, { strokeDasharray: 100, strokeDashoffset: 100 });
+          ScrollTrigger.create({
+            trigger: "#problemGrid",
+            start: "top 75%",
+            end: "bottom 45%",
+            scrub: 1,
+            onUpdate: (self) => {
+              gsap.set(path, { strokeDashoffset: 100 * (1 - self.progress) });
+              cards.forEach((c, i) =>
+                c.classList.toggle(
+                  "active",
+                  self.progress >= i * 0.2 + 0.1 - 0.02,
+                ),
+              );
+            },
+          });
+        });
+        mm.add("(max-width:1023px)", () => {
+          const pathV = $("#problemPathV");
+          gsap.set(pathV, { strokeDasharray: 100, strokeDashoffset: 100 });
+          ScrollTrigger.create({
+            trigger: "#problemGrid",
+            start: "top 70%",
+            end: "bottom 60%",
+            scrub: 1,
+            onUpdate: (self) =>
+              gsap.set(pathV, { strokeDashoffset: 100 * (1 - self.progress) }),
+          });
+          $$(".problem-card").forEach((c) => {
+            ScrollTrigger.create({
+              trigger: c,
+              start: "top 75%",
+              toggleClass: { targets: c, className: "active" },
+            });
+          });
+        });
+
+        /* ════════════════════════════════════════════════════════════════
+   S4 — DIAGRAMS
+   ════════════════════════════════════════════════════════════════ */
+        /* Media frames: rotateX(8deg) / translateY(48px) / opacity entrance */
+        if (!reduced) {
+          $$(".media-frame").forEach((f) => {
+            gsap.from(f, {
+              rotationX: 8,
+              y: 48,
+              opacity: 0,
+              transformPerspective: 1000,
+              duration: 0.6,
+              ease: "power3.out",
+              scrollTrigger: { trigger: f, start: "top 85%", once: true },
+            });
+          });
+        }
+
+        /* S4a — Browser assembly */
+        if (!reduced) {
+          const frame = $(".browser-frame"),
+            btn = $(".b-btn"),
+            cur = $(".cursor-dot");
+          gsap.set(cur, { xPercent: -50, yPercent: -50, x: 24, y: 24 });
+          const bTl = gsap.timeline({
+            scrollTrigger: { trigger: frame, start: "top 80%", once: true },
+          });
+          bTl
+            .from(".b-nav", {
+              y: -16,
+              opacity: 0,
+              duration: 0.5,
+              ease: "power3.out",
+            })
+            .from(
+              ".b-hero > *",
+              {
+                y: 16,
+                opacity: 0,
+                duration: 0.5,
+                stagger: 0.08,
+                ease: "power3.out",
+              },
+              "-=.2",
+            )
+            .from(
+              ".b-img",
+              {
+                clipPath: "inset(0 100% 0 0)",
+                duration: 0.6,
+                ease: "power3.out",
+              },
+              "-=.3",
+            )
+            .from(
+              ".b-field",
+              {
+                y: 12,
+                opacity: 0,
+                rotationX: 35,
+                duration: 0.4,
+                stagger: 0.06,
+                ease: "power3.out",
+              },
+              "-=.2",
+            )
+            .from(
+              ".frame-badge-wrap .chip",
+              { scale: 0.8, opacity: 0, duration: 0.4, ease: "back.out(1.7)" },
+              "-=.1",
+            )
+            .add(() => {
+              const fr = frame.getBoundingClientRect(),
+                br = btn.getBoundingClientRect();
+              gsap.to(cur, {
+                x: br.left - fr.left + br.width / 2,
+                y: br.top - fr.top + br.height / 2,
+                duration: 0.8,
+                ease: "power2.inOut",
+              });
+              gsap.to(cur, {
+                scale: 1.4,
+                duration: 0.5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+                delay: 0.8,
+              });
+            });
+        }
+
+        /* S4b — SEO chart draw + SERP #18 → #1 */
+        if (!reduced) {
+          const line = $("#seoLine");
+          const L = line.getTotalLength();
+          gsap.set(line, { strokeDasharray: L, strokeDashoffset: L });
+          const target = $(".serp-card--target");
+          const rankEl = $("#serpRank");
+          const sTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: ".seo-frame",
+              start: "top 80%",
+              once: true,
+            },
+          });
+          sTl
+            .to(line, {
+              strokeDashoffset: 0,
+              duration: 1.2,
+              ease: "power2.inOut",
+            })
+            .from("#seoArea", { opacity: 0, duration: 0.6 }, "-=.4")
+            .from(
+              "#seoDot",
+              { scale: 0, duration: 0.4, ease: "back.out(2)" },
+              "-=.2",
+            )
+            .to(target, { y: -144, duration: 1, ease: "power2.inOut" }, "-=.6")
+            .to(
+              ".serp-card--c1",
+              { y: 72, duration: 1, ease: "power2.inOut" },
+              "<",
+            )
+            .to(
+              ".serp-card--c2",
+              { y: 144, duration: 1, ease: "power2.inOut" },
+              "<",
+            )
+            .to(
+              { v: 18 },
+              {
+                v: 1,
+                duration: 1,
+                ease: "power2.inOut",
+                onUpdate: function () {
+                  rankEl.textContent = Math.round(this.targets()[0].v);
+                },
+              },
+              "<",
+            )
+            .add(() => target.classList.add("rank1"), ">-.1");
+        }
+
+        /* S4c — Fan cards: idle float (120° phase offsets) + live counters */
+        if (!reduced) {
+          $$(".fan-inner").forEach((el, i) => {
+            gsap.to(el, {
+              y: -8,
+              duration: 3,
+              delay: i * 2,
+              yoyo: true,
+              repeat: -1,
+              ease: "sine.inOut",
+            });
+          });
+          $$("[data-tick]").forEach((el) => {
+            let v = parseInt(el.dataset.tick, 10);
+            setInterval(
+              () => {
+                v += Math.floor(Math.random() * 12) + 3;
+                el.textContent = v.toLocaleString("en-IN");
+              },
+              1800 + Math.random() * 1500,
+            );
+          });
+        }
+
+        /* S4d — Phone float + looping chat */
+        if (!reduced) {
+          gsap.set(".phone-float", { xPercent: -50, yPercent: -50 });
+          gsap.to(".phone-float", {
+            y: -8,
+            duration: 3,
+            yoyo: true,
+            repeat: -1,
+            ease: "sine.inOut",
+          });
+          gsap.to(".phone-shadow", {
+            scaleX: 0.85,
+            opacity: 0.4,
+            duration: 3,
+            yoyo: true,
+            repeat: -1,
+            ease: "sine.inOut",
+          });
+          gsap
+            .timeline({
+              repeat: -1,
+              repeatDelay: 2,
+              scrollTrigger: {
+                trigger: ".phone-frame",
+                start: "top 80%",
+                once: true,
+              },
+            })
+            .from(".msg-in", {
+              x: -16,
+              opacity: 0,
+              duration: 0.4,
+              ease: "power3.out",
+            })
+            .from(".typing", { opacity: 0, duration: 0.3 }, "+=.3")
+            .to(".typing", { opacity: 1, duration: 0.3 }, "<")
+            .to(".typing", { opacity: 0, duration: 0.3 }, "+=1")
+            .from(".msg-out", {
+              x: 16,
+              opacity: 0,
+              duration: 0.4,
+              ease: "power3.out",
+            })
+            .from(
+              ".msg-card",
+              {
+                y: 12,
+                opacity: 0,
+                scale: 0.95,
+                duration: 0.4,
+                ease: "power3.out",
+              },
+              "+=.3",
+            )
+            .from(".sys-line", { opacity: 0, duration: 0.4 }, "+=.3");
+        }
+
+        /* S4e — Kanban lead loop + toasts + confetti */
+        (function () {
+          const kFrame = $(".kanban-frame");
+          const kCard = $(".lead-card");
+          const kCols = $$(".k-col", kFrame);
+          const stack = $(".toast-stack", kFrame);
+          function positions() {
+            const fr = kFrame.getBoundingClientRect();
+            return kCols.map((c) => {
+              const r = c.getBoundingClientRect();
+              return { x: r.left - fr.left + r.width / 2, w: r.width };
+            });
+          }
+          function toast(text) {
+            const t = document.createElement("div");
+            t.className = "toast";
+            t.textContent = text;
+            stack.appendChild(t);
+            gsap.fromTo(
+              t,
+              { x: 24, opacity: 0 },
+              { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+            );
+            gsap.to(t, {
+              x: 24,
+              opacity: 0,
+              duration: 0.4,
+              delay: 2.5,
+              onComplete: () => t.remove(),
+            });
+          }
+          function confetti() {
+            const p = positions()[3];
+            for (let i = 0; i < 12; i++) {
+              const s = document.createElement("span");
+              s.className = "confetti";
+              s.style.left = p.x + "px";
+              s.style.top = "80px";
+              s.style.background = i % 2 ? "#0096C7" : "#00D2FF";
+              kFrame.appendChild(s);
+              gsap.to(s, {
+                x: (Math.random() - 0.5) * 160,
+                y: Math.random() * 120 + 40,
+                rotation: Math.random() * 360,
+                opacity: 0,
+                duration: 1.2,
+                ease: "power2.out",
+                onComplete: () => s.remove(),
+              });
+            }
+          }
+          if (reduced) {
+            const p0 = positions()[0];
+            gsap.set(kCard, { left: p0.x, width: p0.w - 16, xPercent: -50 });
+            return;
+          }
+          gsap
+            .timeline({
+              repeat: -1,
+              repeatDelay: 1.5,
+              scrollTrigger: { trigger: kFrame, start: "top 80%", once: true },
+            })
+            .set(kCard, {
+              left: () => positions()[0].x,
+              width: () => positions()[0].w - 16,
+              xPercent: -50,
+            })
+            .to(
+              kCard,
+              {
+                left: () => positions()[1].x,
+                duration: 1.2,
+                ease: "power2.inOut",
+              },
+              "+=1",
+            )
+            .add(() => toast("Assigned to Riya • just now"))
+            .to(
+              kCard,
+              {
+                left: () => positions()[2].x,
+                duration: 1.2,
+                ease: "power2.inOut",
+              },
+              "+=1",
+            )
+            .add(() => toast("Follow-up sent via WhatsApp • 42s"))
+            .to(
+              kCard,
+              {
+                left: () => positions()[3].x,
+                duration: 1.2,
+                ease: "power2.inOut",
+              },
+              "+=1",
+            )
+            .add(() => {
+              toast("Deal moved to Won • ₹85,000");
+              confetti();
+            });
+        })();
+
+        /* ════════════════════════════════════════════════════════════════
+   S5 — WORKFLOW (pinned horizontal / vertical mobile)
+   ════════════════════════════════════════════════════════════════ */
+        mm.add("(min-width:1024px)", () => {
+          const path = $("#flowPathH");
+          const dot = $("#flowDot");
+          const nodes = $$(".flow-node");
+          gsap.set(path, { strokeDasharray: 100, strokeDashoffset: 100 });
+          ScrollTrigger.create({
+            trigger: "#how",
+            start: "top top",
+            end: "+=1200",
+            scrub: 1,
+            pin: true,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              const p = self.progress;
+              gsap.set(path, { strokeDashoffset: 100 * (1 - p) });
+              dot.style.left = 8.33 + p * 83.33 + "%";
+              nodes.forEach((n, i) =>
+                n.classList.toggle("active", p >= i / 5 - 0.02),
+              );
+            },
+          });
+        });
+        mm.add("(max-width:1023px)", () => {
+          const path = $("#flowPathV");
+          const dot = $("#flowDot");
+          const nodes = $$(".flow-node");
+          gsap.set(path, { strokeDasharray: 100, strokeDashoffset: 100 });
+          ScrollTrigger.create({
+            trigger: "#how",
+            start: "top 70%",
+            end: "bottom 60%",
+            scrub: 1,
+            onUpdate: (self) => {
+              const p = self.progress;
+              gsap.set(path, { strokeDashoffset: 100 * (1 - p) });
+              dot.style.top = "calc(28px + " + p + " * (100% - 56px))";
+              nodes.forEach((n, i) =>
+                n.classList.toggle("active", p >= i / 5 - 0.02),
+              );
+            },
+          });
+        });
+
+        /* ════════════════════════════════════════════════════════════════
+   S6 — 3D TILT + GLARE (desktop only)
+   ════════════════════════════════════════════════════════════════ */
+        if (finePointer && !reduced) {
+          $$(".compare-card").forEach((card) => {
+            const rx = gsap.quickTo(card, "rotationX", {
+              duration: 0.6,
+              ease: "power3.out",
+            });
+            const ry = gsap.quickTo(card, "rotationY", {
+              duration: 0.6,
+              ease: "power3.out",
+            });
+            card.addEventListener("mousemove", (e) => {
+              const r = card.getBoundingClientRect();
+              const px = (e.clientX - r.left) / r.width;
+              const py = (e.clientY - r.top) / r.height;
+              ry((px - 0.5) * 10); /* ±5deg */
+              rx(-(py - 0.5) * 10);
+              card.style.setProperty("--mx", px * 100 + "%");
+              card.style.setProperty("--my", py * 100 + "%");
+            });
+            card.addEventListener("mouseleave", () => {
+              rx(0);
+              ry(0);
+            });
+          });
+        }
+
+        /* ── Footer year + refresh ── */
+        $("#year").textContent = new Date().getFullYear();
+        window.addEventListener("load", () => ScrollTrigger.refresh());
+      })();
+    </script>
+  </body>
+</html>
